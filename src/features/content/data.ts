@@ -609,3 +609,15 @@ export function getPublicDetailHref(
 
   return `${getPublicListHref(section, locale)}/${slug}`;
 }
+
+const anniversaryOutlinkPattern = /^https:\/\/(?:www\.)?querypie\.(?:com|ai)\/(?:(?:en|ko|ja)\/)?10th\/?$/;
+
+export function getLocalizedExternalHref(externalUrl: string, locale: Locale) {
+  if (!anniversaryOutlinkPattern.test(externalUrl)) {
+    return externalUrl;
+  }
+
+  return locale === "ja"
+    ? "https://querypie.ai/10th"
+    : `https://www.querypie.com/${locale}/10th`;
+}

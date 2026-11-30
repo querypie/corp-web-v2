@@ -5,6 +5,7 @@ import NewsListClientPage from "@/components/pages/news/NewsListClientPage";
 import { getNewsPageCopy } from "@/copy/company";
 import {
   formatPublicDate,
+  getLocalizedExternalHref,
   getLocalizedContent,
   getPublicDetailHref,
   getPublicListHref,
@@ -30,7 +31,7 @@ export default async function NewsPage({ params }: Props) {
     .filter((item) => isPublishedContentVisible(item, locale))
     .map((item) => ({
       date: formatPublicDate(locale, item.dateIso),
-      href: item.contentType === "outlink" ? item.externalUrl : getPublicDetailHref("news", locale, item.id),
+      href: item.contentType === "outlink" ? getLocalizedExternalHref(item.externalUrl, locale) : getPublicDetailHref("news", locale, item.id),
       imageSrc: item.imageSrc,
       isExternal: item.contentType === "outlink",
       summary: getLocalizedContent(item.summary, locale),

@@ -1,0 +1,49 @@
+{
+  "authorName": "Official Announcement",
+  "authorProfileImageSrc": "",
+  "authorRole": "",
+  "categorySlug": "news",
+  "contentType": "outlink",
+  "dateIso": "2026-12-01",
+  "downloadCoverImageSrc": "",
+  "downloadPdfFileName": "",
+  "downloadPdfFileNameByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
+  "downloadPdfMode": "none",
+  "downloadPdfSrc": "",
+  "downloadPdfSrcByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
+  "enableDownloadButton": false,
+  "externalUrl": "https://www.querypie.com/ko/10th",
+  "gatingLevel": "none",
+  "hideHeroImage": false,
+  "id": "10th",
+  "imageSrc": "/news/10th-2.webp",
+  "relatedIds": [],
+  "section": "news",
+  "sortOrder": 1,
+  "status": "published",
+  "storageId": "cnt_000292",
+  "summary": {
+    "en": "How can we make data easier and safer to use?\nFor ten years, we’ve worked with customers to find answers.\nNow we’re building a future where people and AI can work with confidence.",
+    "ko": "데이터를 더 쉽고 안전하게 다룰 수 없을까?\n10년간 고객의 목소리를 들으며 함께 답을 찾아왔습니다.\n이제 사람과 AI가 안심하고 일할 미래를 준비합니다.",
+    "ja": "データをもっと簡単に、安全に扱うには？\nお客様とともに答えを探した10年。\n次は、人とAIが安心して働ける未来へ。"
+  },
+  "title": {
+    "en": "QueryPie celebrates its 10th anniversary",
+    "ko": "쿼리파이가 10주년을 맞이했습니다.",
+    "ja": "QueryPieが10周年を迎えました"
+  },
+  "visibleLocales": [
+    "en",
+    "ko",
+    "ja"
+  ],
+  "locales": {}
+}

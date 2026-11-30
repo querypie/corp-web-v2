@@ -3,10 +3,100 @@ import type { AnniversaryMilestoneTitle } from "./anniversaryHistory";
 type Story = readonly [title: string, description: string];
 type LocalizedStory = { en: Story; ja: Story };
 
-export const megazonePhotoAlt = {
-  ko: "체커 황인서 대표와 메가존클라우드 이주완 대표가 협약 체결 후 기념 촬영하는 모습",
-  en: "CHEQUER CEO Brant Hwang and MegazoneCloud CEO Joo-wan Lee pose after signing the agreement",
-  ja: "業務協約の締結後に記念撮影するCHEQUERのBrant Hwang代表とMegazoneCloudのイ・ジュワン代表",
+export const vodafonePhotoAlt = {
+  ko: "Vodafone ScaleupX 행사장에서 QueryPie 부스를 찾은 참가자들에게 제품을 소개하는 모습",
+  en: "QueryPie team presenting the product to visitors at the Vodafone ScaleupX event",
+  ja: "Vodafone ScaleupXの会場で、QueryPieブースを訪れた参加者に製品を紹介する様子",
+};
+
+export const iso42001PhotoAlt = {
+  ko: "LRQA 관계자와 함께 ISO/IEC 42001 인증서를 들고 기념 촬영하는 쿼리파이 임직원",
+  en: "QueryPie team holding the ISO/IEC 42001 certificate with LRQA representatives",
+  ja: "LRQAの関係者とともにISO/IEC 42001認証書を手に記念撮影するQueryPieのメンバー",
+};
+
+export const yCombinatorPhotoAlt = {
+  ko: "Y Combinator 로고",
+  en: "Y Combinator logo",
+  ja: "Y Combinatorのロゴ",
+};
+
+export const dataGovernancePhotoAlt = {
+  ko: "사용자가 QueryPie DAC를 거쳐 데이터베이스에 접근하는 구조를 보여주는 다이어그램",
+  en: "Diagram showing users connecting to a database through QueryPie DAC",
+  ja: "ユーザーがQueryPie DACを経由してデータベースにアクセスする構成図",
+};
+
+export const oktaPhotoAlt = {
+  ko: "QueryPie와 Okta의 로고, 'Supercharge your Identity Governance with Okta' 문구가 담긴 이미지",
+  en: "QueryPie and Okta visual with the text “Supercharge your Identity Governance with Okta”",
+  ja: "QueryPieとOktaのロゴ、「Supercharge your Identity Governance with Okta」の文字をあしらった画像",
+};
+
+export const koditPhotoAlt = {
+  ko: "신용보증기금 혁신아이콘 로고",
+  en: "Korea Credit Guarantee Fund Innovation Icon logo",
+  ja: "韓国信用保証基金のInnovation Iconロゴ",
+};
+
+export const sacPhotoAlt = {
+  ko: "사용자가 QueryPie SAC를 거쳐 서버에 접근하는 구조를 보여주는 다이어그램",
+  en: "Diagram showing users connecting to a server through QueryPie SAC",
+  ja: "ユーザーがQueryPie SACを経由してサーバーにアクセスする構成図",
+};
+
+export const superGapPhotoAlt = {
+  ko: "초격차 스타트업 1000+ 프로젝트를 상징하는 일러스트",
+  en: "Illustration for the Super Gap Startup 1000+ project",
+  ja: "超格差スタートアップ1000+プロジェクトを象徴するイラスト",
+};
+
+export const kacPhotoAlt = {
+  ko: "사용자가 QueryPie KAC를 거쳐 쿠버네티스 클러스터에 접근하는 구조를 보여주는 다이어그램",
+  en: "Diagram showing users connecting to a Kubernetes cluster through QueryPie KAC",
+  ja: "ユーザーがQueryPie KACを経由してKubernetesクラスターにアクセスする構成図",
+};
+
+export const wacPhotoAlt = {
+  ko: "사용자가 QueryPie WAC를 거쳐 웹 애플리케이션에 접근하는 구조를 보여주는 다이어그램",
+  en: "Diagram showing users connecting to web applications through QueryPie WAC",
+  ja: "ユーザーがQueryPie WACを経由してWebアプリケーションにアクセスする構成図",
+};
+
+export const procurementPhotoAlt = {
+  ko: "QueryPie Cloud-native Security Solution 제품 패키지 이미지",
+  en: "QueryPie Cloud-native Security Solution product package",
+  ja: "QueryPie Cloud-native Security Solutionの製品パッケージ",
+};
+
+export const ismsPhotoAlt = {
+  ko: "정보보호 및 개인정보보호 관리체계 인증 ISMS-P 로고",
+  en: "ISMS-P personal information and information security management system certification logo",
+  ja: "個人情報保護・情報セキュリティ管理システム認証ISMS-Pのロゴ",
+};
+
+export const aiddPhotoAlt = {
+  ko: "AI Data Discovery가 데이터 소스를 스캔하고 DAC·SAC·KAC를 통해 보안 정책을 적용하는 흐름을 보여주는 다이어그램",
+  en: "Diagram showing AI Data Discovery scanning data sources and enforcing policies through DAC, SAC, and KAC",
+  ja: "AI Data Discoveryがデータソースをスキャンし、DAC・SAC・KACを通じてポリシーを適用する流れを示す図",
+};
+
+export const kakaoPhotoAlt = {
+  ko: "카카오인베스트먼트 로고",
+  en: "kakao investment logo",
+  ja: "kakao investmentのロゴ",
+};
+
+export const lgPhotoAlt = {
+  ko: "LG전자의 ‘Welcome to the Mission’ 행사 비주얼",
+  en: "Key visual for LG Electronics’ “Welcome to the Mission” event",
+  ja: "LGエレクトロニクスの「Welcome to the Mission」イベントのキービジュアル",
+};
+
+export const fdePhotoAlt = {
+  ko: "회의실에서 노트북과 화이트보드를 두고 고객과 논의하는 QueryPie 엔지니어",
+  en: "QueryPie engineers discussing a project with a customer beside a laptop and whiteboard",
+  ja: "会議室でノートPCとホワイトボードを前に顧客と打ち合わせをするQueryPieのエンジニア",
 };
 
 export const softwareCeoPhotoAlt = {
@@ -16,9 +106,9 @@ export const softwareCeoPhotoAlt = {
 };
 
 export const anniversaryHistoryLocales = {
-  "체커 설립": {
-    en: ["CHEQUER is founded", "CHEQUER, the company that would become QueryPie, opens its doors."],
-    ja: ["CHEQUER設立", "現在のQueryPieの前身となるCHEQUERを設立しました。"],
+  "QueryPie 설립": {
+    en: ["QueryPie is founded", "QueryPie opens its doors as the first company on the path to who we are today."],
+    ja: ["QueryPie設立", "現在のQueryPieにつながる最初の法人として、QueryPieを設立しました。"],
   },
   "카카오인베스트먼트 투자 유치": {
     en: ["Investment from Kakao Investment", "We secured funding from Kakao Investment and began building an SQL client for developers."],
@@ -48,17 +138,9 @@ export const anniversaryHistoryLocales = {
     en: ["$17.75 million in seed funding", "Atinum Investment and Murex Partners co-led the seed round, which raised about KRW 21 billion."],
     ja: ["シードラウンドで1,775万ドルを調達", "Atinum InvestmentとMurex Partnersが共同で主導したラウンドで、約210億ウォンを調達しました。"],
   },
-  "고위드에 데이터 거버넌스 구축": {
-    en: ["Gowid adopts QueryPie", "Gowid, a financial platform for startups, gained a single place to manage access to data on its own servers and in the cloud."],
-    ja: ["Gowidのデータガバナンス基盤を構築", "スタートアップ向け金融プラットフォームGowidは、社内サーバーとクラウドに分散するデータのアクセス権限を一元管理できるようになりました。"],
-  },
   "신용보증기금 혁신아이콘 선정": {
     en: ["Named a KODIT Innovation Icon", "The Korea Credit Guarantee Fund selected us for Innovation Icon, its program for startups with high growth potential."],
     ja: ["韓国信用保証基金の「Innovation Icon」に選定", "成長が期待されるスタートアップを支援する韓国信用保証基金の「Innovation Icon」に選ばれました。"],
-  },
-  "메가존클라우드와 데이터 보안 업무협약": {
-    en: ["Data security agreement with MegazoneCloud", "We agreed to bring QueryPie to enterprise customers with MegazoneCloud, helping them manage data access permissions and track usage."],
-    ja: ["MegazoneCloudとデータセキュリティで業務協約", "データのアクセス権限と利用履歴を管理するQueryPieを、MegazoneCloudとともに企業向けに提供することで合意しました。"],
   },
   "DAC에 이어 서버 접근 제어 제품 SAC 출시": {
     en: ["From DAC to SAC: access control expands to servers", "After building DAC to manage database access, we released SAC to control server access and record user activity."],
@@ -87,6 +169,10 @@ export const anniversaryHistoryLocales = {
   "레알 마드리드 액셀러레이터 선정": {
     en: ["Selected for the Real Madrid accelerator", "The Real Madrid Next Accelerator for Asia selected QueryPie for a program that brings Asian startups and the sports industry together."],
     ja: ["レアル・マドリードのアクセラレーターに採択", "アジアのスタートアップとスポーツ業界との技術連携を目指す「Real Madrid Next Accelerator for Asia」に選ばれました。"],
+  },
+  "Vodafone ScaleupX 선정": {
+    en: ["Selected for Vodafone ScaleupX", "We were selected for ScaleupX, Vodafone’s startup growth program, opening the door to introduce our data security technology to companies in Europe."],
+    ja: ["Vodafone ScaleupXに選定", "グローバル通信企業Vodafoneのスタートアップ成長プログラム「ScaleupX」に選ばれ、欧州企業にデータセキュリティ技術を紹介する機会を得ました。"],
   },
   "글로벌 소프트웨어 기업 100곳에 이름을 올리다": {
     en: ["Named a top 100 software company", "The Software Report included QueryPie in its Top 100 Software Companies of 2024."],
@@ -124,13 +210,13 @@ export const anniversaryHistoryLocales = {
     en: ["TerraSky chooses AIP for mitoco Buddy", "Japanese cloud provider TerraSky announced mitoco Buddy, an AI agent for work. It uses QueryPie AIP to connect AI with enterprise tools and data."],
     ja: ["テラスカイがmitoco BuddyにAIPを採用", "テラスカイが業務向けAIエージェント「mitoco Buddy」を発表しました。AIを企業のツールやデータにつなぐQueryPie AIPが基盤となっています。"],
   },
-  "AIP 주소록 앱 LinkPie 미리보기": {
-    en: ["Preview of LinkPie, the AIP contacts app", "We introduced LinkPie in an AIP apps preview. It lets teams organize business cards and contacts, share them with colleagues, and use them in AIP conversations."],
-    ja: ["AIPの連絡先管理アプリLinkPieをプレビュー", "AIPアプリのプレビューでLinkPieを紹介しました。名刺や連絡先を整理し、同僚と共有したり、AIPのチャットで活用したりできます。"],
+  "AIP, 국내 AI 서비스 중 최초 ISMS-P 인증": {
+    en: ["AIP earns Korea’s first ISMS-P certification for an AI service", "AIP became the first AI service in Korea to earn ISMS-P certification, which evaluates both personal data protection and information security management."],
+    ja: ["AIP、韓国のAIサービスとして初のISMS-P認証を取得", "AIサービスAIPが、韓国のAIサービスとして初めてISMS-P認証を取得しました。個人情報保護と情報セキュリティ管理の両方を評価する国内最高水準の認証です。"],
   },
-  "AI 경영시스템 국제표준 인증 취득": {
-    en: ["ISO/IEC 42001 certification", "We earned ISO/IEC 42001 certification for our system for identifying and managing risks in AI development and operations."],
-    ja: ["AIマネジメントシステムの国際認証を取得", "AIの開発・運用に伴うリスクを特定し管理する体制について、ISO/IEC 42001認証を取得しました。"],
+  "AIP, LRQA 한국 1호 고객으로 ISO/IEC 42001 인증 획득": {
+    en: ["AIP becomes LRQA Korea’s first ISO/IEC 42001 client", "AIP earned ISO/IEC 42001 certification as LRQA Korea’s first client, recognizing its system for identifying and managing risks in AI development and operations."],
+    ja: ["AIP、LRQA韓国の第1号顧客としてISO/IEC 42001認証を取得", "AIPがLRQA韓国の第1号顧客としてISO/IEC 42001認証を取得しました。AIの開発・運用に伴うリスクを特定し管理する体制が国際標準に沿っていると認められました。"],
   },
   "실시간 통역 서비스 Lingo 공개": {
     en: ["Lingo introduces real-time interpretation", "Lingo provides live captions and translation for multilingual meetings, then helps teams summarize the discussion and follow up afterward."],
@@ -172,12 +258,8 @@ export const anniversaryHistoryLocales = {
     en: ["CorpNavi financial data integration unveiled", "We shared how to connect CorpNavi via MCP so AIP chats and agents can use disclosures, financial statements, prices, and investor materials from listed Japanese companies."],
     ja: ["企業財務データ基盤CorpNaviの連携を公開", "日本の上場企業の開示情報、財務諸表、株価、IR資料をAIPのチャットやエージェントで使えるよう、CorpNaviのMCP連携方法を公開しました。"],
   },
-  "일본 기업 대상 AI 모의침투 테스트 시작": {
-    en: ["AI Penetration Testing launches in Japan", "We began assessing the security of Japanese companies’ websites and APIs. Our in-house security AI model QLM supports reporting, remediation, and retesting."],
-    ja: ["日本企業向けにAIペネトレーションテストを提供開始", "日本企業のWebサービスやAPIのセキュリティ診断を開始しました。自社のセキュリティAIモデルQLMを活用し、結果報告から修正支援、再検証まで対応します。"],
-  },
-  "Hito-Q 전사 파일럿 시작": {
-    en: ["Company-wide Hito-Q pilot begins", "We began an internal pilot of Hito-Q, which uses employee surveys and interviews to help teams understand how their organizations are doing."],
-    ja: ["Hito-Qの全社パイロットを開始", "従業員アンケートや面談を通じて、組織やチームの状態の把握を支援するHito-Qの社内試験運用を始めました。"],
+  "AI 모의해킹 서비스 공개": {
+    en: ["AI penetration testing service unveiled", "We unveiled an AI-powered penetration testing service. Our in-house security AI model QLM helps assess websites and APIs, from reporting and remediation support to retesting."],
+    ja: ["AIペネトレーションテストサービスを公開", "AIを活用したペネトレーションテストサービスを公開しました。自社のセキュリティAIモデルQLMを活用し、WebサービスやAPIの診断から結果報告、修正支援、再検証まで対応します。"],
   },
 } satisfies Record<AnniversaryMilestoneTitle, LocalizedStory>;

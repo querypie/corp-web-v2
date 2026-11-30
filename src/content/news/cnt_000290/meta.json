@@ -6,10 +6,18 @@
   "dateIso": "2026-11-23",
   "downloadCoverImageSrc": "",
   "downloadPdfFileName": "",
-  "downloadPdfFileNameByLocale": { "en": "", "ko": "", "ja": "" },
+  "downloadPdfFileNameByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
   "downloadPdfMode": "none",
   "downloadPdfSrc": "",
-  "downloadPdfSrcByLocale": { "en": "", "ko": "", "ja": "" },
+  "downloadPdfSrcByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
   "enableDownloadButton": false,
   "externalUrl": "https://www.mt.co.kr/stock/2026/11/23/2026112315041533940",
   "gatingLevel": "none",
@@ -18,7 +26,7 @@
   "imageSrc": "/news/querypie-kakao-acp-v2.webp",
   "relatedIds": [],
   "section": "news",
-  "sortOrder": 0,
+  "sortOrder": 1,
   "status": "published",
   "storageId": "cnt_000290",
   "summary": {
@@ -31,6 +39,8 @@
     "ko": "쿼리파이, 카카오와 접근제어 플랫폼 통합 구매 계약 체결",
     "ja": ""
   },
-  "visibleLocales": ["ko"],
+  "visibleLocales": [
+    "ko"
+  ],
   "locales": {}
 }
