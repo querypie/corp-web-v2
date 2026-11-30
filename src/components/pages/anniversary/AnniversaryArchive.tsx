@@ -51,7 +51,7 @@ export default function AnniversaryArchive({ entries, label }: {
                         src={milestone.photo.src}
                         width={milestone.photo.width}
                         height={milestone.photo.height}
-                        sizes="(max-width: 767px) min(520px, calc(100vw - 88px)), 340px"
+                        sizes="(max-width: 767px) min(520px, calc(100vw - 88px)), 420px"
                         loading="lazy"
                         alt={milestone.photo.alt}
                       />

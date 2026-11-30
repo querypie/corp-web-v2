@@ -402,7 +402,7 @@
   margin-inline-start: auto;
 }
 .entryPhoto {
-  max-width: 340px;
+  max-width: 420px;
   margin-bottom: clamp(10px, 1.2vw, 14px);
 }
 .entryImage {
