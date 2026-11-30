@@ -10,6 +10,7 @@ import {
   getContentDownloadPdfSrc,
   getContentThumbnailSrc,
   getLocalizedContent,
+  getLocalizedExternalHref,
   getNewsFormatLabel,
   getPublicDetailHref,
   getPublicListHref,
@@ -206,6 +207,20 @@ describe("public content hrefs", () => {
   it("news 공개 목록과 상세 경로는 /news를 사용한다", () => {
     expect(getPublicListHref("news", "ko")).toBe("/ko/news");
     expect(getPublicDetailHref("news", "ko", "launch-update")).toBe("/ko/news/launch-update");
+  });
+
+  it("10주년 아웃링크는 현재 locale에 맞는 주소로 변환한다", () => {
+    const configuredUrl = "https://www.querypie.com/ko/10th";
+
+    expect(getLocalizedExternalHref(configuredUrl, "ko")).toBe("https://www.querypie.com/ko/10th");
+    expect(getLocalizedExternalHref(configuredUrl, "en")).toBe("https://www.querypie.com/en/10th");
+    expect(getLocalizedExternalHref(configuredUrl, "ja")).toBe("https://querypie.ai/10th");
+    expect(getLocalizedExternalHref("https://querypie.ai/10th", "ko")).toBe("https://www.querypie.com/ko/10th");
+  });
+
+  it("10주년이 아닌 아웃링크는 그대로 반환한다", () => {
+    const url = "https://example.com/announcement";
+    expect(getLocalizedExternalHref(url, "ko")).toBe(url);
   });
 });
 

@@ -7,6 +7,7 @@ import {
   compareDateIsoDesc,
   getContentThumbnailSrc,
   getManagedCategoryLabel,
+  getLocalizedExternalHref,
   getLocalizedContent,
   getPublicDetailHref,
   getPublicListHref,
@@ -79,7 +80,7 @@ export async function getHomePageProps(locale: Locale): Promise<HomePageProps> {
 
         return {
           category: getManagedCategoryLabel(item.section, item.categorySlug, locale),
-          href: isExternal ? item.externalUrl : getPublicDetailHref(item.section, locale, item.id, item.categorySlug),
+          href: isExternal ? getLocalizedExternalHref(item.externalUrl, locale) : getPublicDetailHref(item.section, locale, item.id, item.categorySlug),
           imageSrc: getContentThumbnailSrc(item.imageSrc),
           isExternal,
           title,
@@ -108,7 +109,7 @@ export async function getHomePageProps(locale: Locale): Promise<HomePageProps> {
 
         return {
           category: getManagedCategoryLabel(item.section, item.categorySlug, locale),
-          href: isExternal ? item.externalUrl : getPublicDetailHref(item.section, locale, item.id, item.categorySlug),
+          href: isExternal ? getLocalizedExternalHref(item.externalUrl, locale) : getPublicDetailHref(item.section, locale, item.id, item.categorySlug),
           imageSrc: getContentThumbnailSrc(item.imageSrc),
           isExternal,
           title,
@@ -501,7 +502,7 @@ export async function getHomePageProps(locale: Locale): Promise<HomePageProps> {
       .filter((item) => item.section === "news")
       .slice(0, 3)
       .map((item) => ({
-        href: item.contentType === "outlink" ? item.externalUrl : getPublicDetailHref("news", locale, item.id),
+        href: item.contentType === "outlink" ? getLocalizedExternalHref(item.externalUrl, locale) : getPublicDetailHref("news", locale, item.id),
         imageSrc: getContentThumbnailSrc(item.imageSrc),
         isExternal: item.contentType === "outlink",
         title: getLocalizedContent(item.title, locale),

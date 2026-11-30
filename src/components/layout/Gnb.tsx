@@ -18,6 +18,7 @@ import {
   type NavigationSubItem,
 } from "@/constants/navigation";
 import { getLocalePath, getLocaleSwitchPath, type Locale } from "@/constants/i18n";
+import { getAnniversaryPath } from "@/features/anniversary/routing";
 import { setLocalePreferenceCookie } from "@/features/routing/localePreference.client";
 
 type GnbProps = {
@@ -36,6 +37,12 @@ function cx(...values: Array<string | false | null | undefined>) {
 
 const mobileMenuBackdropClassName = "bg-bg";
 const desktopPopoverCloseDelayMs = 160;
+
+const anniversaryLinkLabel = {
+  en: "QueryPie 10th anniversary page (opens in a new tab)",
+  ko: "쿼리파이 10주년 페이지 (새 탭)",
+  ja: "QueryPie 10周年ページ（新しいタブで開きます）",
+} as const;
 
 function getLocaleHref(pathname: string, locale: string, search: string) {
   const nextPathname = getLocaleSwitchPath(pathname, locale as Locale);
@@ -254,20 +261,31 @@ export default function Gnb({
         )}
       >
         <div className="flex h-16 w-full max-w-[1200px] items-center justify-between gap-6 text-fg transition-colors duration-300">
-          <Link
-            aria-label="QueryPie AI"
-            className="inline-flex h-5 w-[116px] shrink-0 items-center text-fg transition-colors duration-300"
-            href={homeHref}
-            onClick={() => {
-              setMobileMenuOpen(false);
-            }}
-          >
-            <img
-              alt="QueryPie AI"
-              className="theme-icon block h-5 w-[116px] transition-[filter,opacity] duration-300"
-              src="/assets/brand/logos/querypie-ai-logo.svg"
-            />
-          </Link>
+          <div className="flex shrink-0 items-center gap-2.5">
+            <Link
+              aria-label="QueryPie AI"
+              className="inline-flex h-5 w-[116px] shrink-0 items-center text-fg transition-colors duration-300"
+              href={homeHref}
+              onClick={() => {
+                setMobileMenuOpen(false);
+              }}
+            >
+              <img
+                alt="QueryPie AI"
+                className="theme-icon block h-5 w-[116px] transition-[filter,opacity] duration-300"
+                src="/assets/brand/logos/querypie-ai-logo.svg"
+              />
+            </Link>
+            <a
+              aria-label={anniversaryLinkLabel[locale as Locale]}
+              className="inline-flex h-5 shrink-0 items-center type-body-md text-[#E8C27D] transition-opacity hover:opacity-70"
+              href={getAnniversaryPath(locale as Locale)}
+              rel="noreferrer noopener"
+              target="_blank"
+            >
+              <strong>10th</strong>
+            </a>
+          </div>
           <div className="flex items-center gap-[10px] lg:gap-5 xl:gap-[30px]">
             {/* 데스크톱 전용 글로벌 네비게이션 */}
             <nav aria-label="Global" className="hidden items-center gap-5 lg:flex xl:gap-[30px]">

@@ -7,10 +7,18 @@
   "publishAt": "2026-11-06T08:00:00+09:00",
   "downloadCoverImageSrc": "",
   "downloadPdfFileName": "",
-  "downloadPdfFileNameByLocale": { "en": "", "ko": "", "ja": "" },
+  "downloadPdfFileNameByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
   "downloadPdfMode": "none",
   "downloadPdfSrc": "",
-  "downloadPdfSrcByLocale": { "en": "", "ko": "", "ja": "" },
+  "downloadPdfSrcByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
   "enableDownloadButton": false,
   "externalUrl": "",
   "gatingLevel": "none",
@@ -19,7 +27,7 @@
   "imageSrc": "/news/ai-pentesting/thumbnail.png",
   "relatedIds": [],
   "section": "news",
-  "sortOrder": 0,
+  "sortOrder": 1,
   "status": "published",
   "storageId": "cnt_000239",
   "summary": {
@@ -32,7 +40,9 @@
     "ko": "",
     "ja": "QueryPie AI、AIが攻撃者の視点で侵入リスクを検証する「AIペネトレーションテストサービス」を提供開始"
   },
-  "visibleLocales": ["ja"],
+  "visibleLocales": [
+    "ja"
+  ],
   "locales": {
     "ja": {
       "htmlPath": "src/content/news/cnt_000239/ja.html",

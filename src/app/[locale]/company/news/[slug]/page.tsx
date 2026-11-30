@@ -7,6 +7,7 @@ import {
   formatPublicDate,
   getAdjacentContentLabel,
   getContentThumbnailSrc,
+  getLocalizedExternalHref,
   getLocalizedContent,
   getNewsFormatLabel,
   getPublicDetailHref,
@@ -50,7 +51,7 @@ export default async function NewsDetailRoute({ params }: Props) {
   }
 
   if (currentEntry.contentType === "outlink") {
-    redirect(currentEntry.externalUrl);
+    redirect(getLocalizedExternalHref(currentEntry.externalUrl, locale));
   }
 
   const contentLocale = getResolvedContentLocale(currentEntry, locale);
@@ -64,7 +65,7 @@ export default async function NewsDetailRoute({ params }: Props) {
       ? {
           category: getAdjacentContentLabel("previous", locale),
           href: previousItem.contentType === "outlink"
-            ? previousItem.externalUrl
+            ? getLocalizedExternalHref(previousItem.externalUrl, locale)
             : getPublicDetailHref("news", locale, previousItem.id),
           imageSrc: getContentThumbnailSrc(previousItem.imageSrc),
           isExternal: previousItem.contentType === "outlink",
@@ -75,7 +76,7 @@ export default async function NewsDetailRoute({ params }: Props) {
       ? {
           category: getAdjacentContentLabel("next", locale),
           href: nextItem.contentType === "outlink"
-            ? nextItem.externalUrl
+            ? getLocalizedExternalHref(nextItem.externalUrl, locale)
             : getPublicDetailHref("news", locale, nextItem.id),
           imageSrc: getContentThumbnailSrc(nextItem.imageSrc),
           isExternal: nextItem.contentType === "outlink",

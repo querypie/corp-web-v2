@@ -6,10 +6,18 @@
   "dateIso": "2026-10-07",
   "downloadCoverImageSrc": "",
   "downloadPdfFileName": "",
-  "downloadPdfFileNameByLocale": { "en": "", "ko": "", "ja": "" },
+  "downloadPdfFileNameByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
   "downloadPdfMode": "none",
   "downloadPdfSrc": "",
-  "downloadPdfSrcByLocale": { "en": "", "ko": "", "ja": "" },
+  "downloadPdfSrcByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
   "enableDownloadButton": false,
   "externalUrl": "",
   "gatingLevel": "none",
@@ -18,7 +26,7 @@
   "imageSrc": "/news/aru-launch/thumbnail.png",
   "relatedIds": [],
   "section": "news",
-  "sortOrder": 0,
+  "sortOrder": 1,
   "status": "published",
   "storageId": "cnt_000227",
   "summary": {
@@ -31,7 +39,9 @@
     "ko": "",
     "ja": "QueryPie AI、デスクトップAIエージェント「Aru」を提供開始"
   },
-  "visibleLocales": ["ja"],
+  "visibleLocales": [
+    "ja"
+  ],
   "locales": {
     "ja": {
       "htmlPath": "src/content/news/cnt_000227/ja.html",

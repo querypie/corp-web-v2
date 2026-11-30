@@ -173,6 +173,19 @@ describe("Gnb", () => {
     expect(routerPush).toHaveBeenCalledWith("/ko", { scroll: false });
   });
 
+  it.each([
+    ["en", "/en/10th", "QueryPie 10th anniversary page (opens in a new tab)"],
+    ["ko", "/ko/10th", "쿼리파이 10주년 페이지 (새 탭)"],
+    ["ja", "/ja/10th", "QueryPie 10周年ページ（新しいタブで開きます）"],
+  ])("%s GNB는 로고 옆 10주년 링크를 새 탭으로 연다", (locale, href, label) => {
+    render(<Gnb locale={locale} />);
+
+    const link = screen.getByRole("link", { name: label });
+    expect(link).toHaveAttribute("href", href);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noreferrer noopener");
+  });
+
   it.each(["en", "ko"])("%s에서는 데스크톱·모바일 언어 메뉴에 영어와 한국어만 표시한다", (locale) => {
     render(<Gnb locale={locale} />);
     expect(screen.getAllByRole("button", { name: "Change language" })).toHaveLength(2);

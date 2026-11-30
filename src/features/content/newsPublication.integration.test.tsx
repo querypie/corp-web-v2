@@ -38,8 +38,9 @@ describe("AI pentesting news publication across public surfaces", () => {
 
     vi.setSystemTime(new Date("2026-11-05T23:00:00Z"));
     const afterList = await NewsListRoute({ params });
-    expect(afterList.props.fallbackItems[0].href).toContain(slug);
-    expect(afterList.props.fallbackItems[0].imageSrc).toBe("/news/ai-pentesting/thumbnail.png");
+    const publishedItem = afterList.props.fallbackItems.find((item: { href: string }) => item.href.includes(slug));
+    expect(publishedItem).toBeDefined();
+    expect(publishedItem.imageSrc).toBe("/news/ai-pentesting/thumbnail.png");
     const detail = await NewsDetailRoute({ params });
     expect(detail.props.bodyHtml).toContain("■ 代表コメント");
     expect(detail.props.bodyHtml).not.toContain("【会社概要】");

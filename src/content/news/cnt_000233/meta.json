@@ -6,19 +6,29 @@
   "dateIso": "2026-10-19",
   "downloadCoverImageSrc": "",
   "downloadPdfFileName": "",
-  "downloadPdfFileNameByLocale": { "en": "", "ko": "", "ja": "" },
+  "downloadPdfFileNameByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
   "downloadPdfMode": "none",
   "downloadPdfSrc": "",
-  "downloadPdfSrcByLocale": { "en": "", "ko": "", "ja": "" },
+  "downloadPdfSrcByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
   "enableDownloadButton": false,
   "externalUrl": "",
   "gatingLevel": "none",
   "hideHeroImage": true,
   "id": "qev-decision-ai-dlp-press-release",
   "imageSrc": "/resources/blogs/qev-decision-ai/thumbnail.png",
-  "relatedIds": ["qev-decision-ai-dlp-detection"],
+  "relatedIds": [
+    "qev-decision-ai-dlp-detection"
+  ],
   "section": "news",
-  "sortOrder": 0,
+  "sortOrder": 1,
   "status": "published",
   "storageId": "cnt_000233",
   "summary": {
@@ -31,7 +41,9 @@
     "ko": "",
     "ja": "QueryPie AI、機密情報の検知に特化した意思決定AIモデル「QEV」を開発"
   },
-  "visibleLocales": ["ja"],
+  "visibleLocales": [
+    "ja"
+  ],
   "locales": {
     "ja": {
       "htmlPath": "src/content/news/cnt_000233/ja.html",
