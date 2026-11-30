@@ -29,8 +29,8 @@ describe("10주년 연혁 뉴스 썸네일", () => {
     const photoFor = (id: string) => history.find((milestone) => milestone.id === id)?.photo?.src;
     expect(photoFor("Okta Integration Network 합류")).toBe("/assets/pages/anniversary/okta-integration.webp");
     expect(photoFor("1,775만 달러 시드 투자 유치")).toBe("/news/updated-seed.webp");
-    expect(photoFor("실시간 통역 서비스 Lingo 공개")).toBeUndefined();
-    expect(photoFor("문서 기반 AI 어시스턴트 NotePie 공개")).toBeUndefined();
+    expect(photoFor("실시간 통역 서비스 Lingo 공개")).toBe("/assets/pages/anniversary/localized/lingo-ja.webp");
+    expect(photoFor("문서 기반 AI 어시스턴트 NotePie 공개")).toBe("/assets/pages/anniversary/localized/notepie-ja.webp");
     expect(photoFor("데이터 거버넌스 솔루션 출시")).toBe("/assets/pages/anniversary/data-governance-dac.webp");
     expect(photoFor("Vodafone ScaleupX 선정")).toBe("/assets/pages/anniversary/vodafone-scaleupx.webp");
     expect(photoFor("AIP, LRQA 한국 1호 고객으로 ISO/IEC 42001 인증 획득")).toBe("/assets/pages/anniversary/iso-42001-lrqa.webp");

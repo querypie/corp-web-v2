@@ -1,5 +1,6 @@
 import type { Locale } from "@/constants/i18n";
 import { groupMilestones } from "@/features/anniversary/archive";
+import { anniversaryProductPhotos } from "./anniversaryImages";
 import { anniversaryHistoryLocales, aiddPhotoAlt, dataGovernancePhotoAlt, fdePhotoAlt, ismsPhotoAlt, iso42001PhotoAlt, kacPhotoAlt, kakaoPhotoAlt, koditPhotoAlt, lgPhotoAlt, oktaPhotoAlt, procurementPhotoAlt, sacPhotoAlt, softwareCeoPhotoAlt, superGapPhotoAlt, vodafonePhotoAlt, wacPhotoAlt, yCombinatorPhotoAlt } from "./anniversaryHistoryLocales";
 
 const company = "https://www.querypie.com/ko/about-us";
@@ -12,7 +13,7 @@ const japanNews = "https://www.querypie.com/ja/news/";
 function event<Title extends string>(date: string, category: string, title: Title, body: string,
   source: string, href?: string, options?: {
     newsPhotoAlt?: Record<Locale, string>;
-    photo?: { src: string; alt: Record<Locale, string>; credit: string; width: number; height: number };
+    photo?: { src: string; srcByLocale?: Record<Locale, string>; alt: Record<Locale, string>; credit: string; width: number; height: number };
     plainTitleNames?: readonly string[];
   }) {
   return { date, year: Number(date.slice(0, 4)), category, title, body, source, href, ...options };
@@ -159,7 +160,7 @@ const milestones = [
     },
   }),
   event("2025-11", "파트너십", "TerraSky, mitoco Buddy에 AIP 채택", "일본 클라우드 기업 TerraSky가 업무용 AI 에이전트 mitoco Buddy를 발표했습니다. AI가 기업의 업무 도구와 데이터를 사용할 수 있게 연결하는 QueryPie AIP를 기반으로 합니다.", "TerraSky · 공식 발표", "https://www.terrasky.co.jp/news/2025/11/mitoco-buddy.php/"),
-  event("2025-12", "인증", "AIP, 국내 AI 서비스 중 최초 ISMS-P 인증", "AI 서비스 AIP가 국내 AI 서비스 가운데 처음으로 ISMS-P 인증을 획득했습니다. 개인정보 처리와 정보보호 관리 체계를 함께 평가하는 국내 최고 수준의 인증입니다.", "쿼리파이 · 인증 발표", undefined, {
+  event("2025-12", "인증", "AIP, 한국 AI 서비스 중 최초 ISMS-P 인증", "AI 서비스 AIP가 한국 AI 서비스 가운데 처음으로 ISMS-P 인증을 획득했습니다. 개인정보 처리와 정보보호 관리 체계를 함께 평가하는 국내 최고 수준의 인증입니다.", "쿼리파이 · 인증 발표", undefined, {
     photo: {
       src: "/assets/pages/anniversary/isms-p-certification.webp",
       width: 600,
@@ -177,16 +178,16 @@ const milestones = [
       credit: "사진 제공: QueryPie",
     },
   }),
-  event("2026-06", "제품 출시", "실시간 통역 서비스 Lingo 공개", "서로 다른 언어로 말하는 회의에서 실시간 자막과 번역을 제공하고, 회의가 끝나면 요약과 후속 업무로 이어지도록 했습니다.", "쿼리파이 · Lingo 출시 발표", news + "lingo-launch"),
-  event("2026-06", "제품 출시", "문서 기반 AI 어시스턴트 NotePie 공개", "사용자가 고른 문서와 웹 자료에서 답을 찾고, 근거를 확인하며 보고서나 슬라이드로 정리할 수 있는 NotePie를 선보였습니다.", "쿼리파이 · NotePie 출시 발표", news + "notepie-launch"),
-  event("2026-06", "제품 출시", "ACP AI Pack 출시", "데이터베이스와 서버, 쿠버네티스의 접근 권한을 관리하는 ACP에 AI 기능을 더했습니다. AI 에이전트도 기존 승인과 감사 정책 안에서 데이터를 분석하고 시스템을 운영할 수 있습니다.", "쿼리파이 · ACP 발표", news + "querypie-expands-access-control-platform-ai-capabilities"),
-  event("2026-07", "시장 진출", "일본에서 FDE 기반 AI 전환 지원 확대", "일본 기업의 현장에 엔지니어를 배치해 업무에 맞는 AI 환경을 설계·구축하고 정착까지 돕는 현지 지원 사업을 본격화했습니다.", "쿼리파이 일본 · 공식 발표", japanNews + "fde-ai-transformation-support-japan"),
+  event("2026-06", "제품 출시", "실시간 통역 서비스 Lingo 공개", "서로 다른 언어로 말하는 회의에서 실시간 자막과 번역을 제공하고, 회의가 끝나면 요약과 후속 업무로 이어지도록 했습니다.", "쿼리파이 · Lingo 출시 발표", news + "lingo-launch", { photo: anniversaryProductPhotos.lingo }),
+  event("2026-06", "제품 출시", "문서 기반 AI 어시스턴트 NotePie 공개", "사용자가 고른 문서와 웹 자료에서 답을 찾고, 근거를 확인하며 보고서나 슬라이드로 정리할 수 있는 NotePie를 선보였습니다.", "쿼리파이 · NotePie 출시 발표", news + "notepie-launch", { photo: anniversaryProductPhotos.notepie }),
+  event("2026-06", "제품 출시", "ACP AI Pack 출시", "데이터베이스와 서버, 쿠버네티스의 접근 권한을 관리하는 ACP에 AI 기능을 더했습니다. AI 에이전트도 기존 승인과 감사 정책 안에서 데이터를 분석하고 시스템을 운영할 수 있습니다.", "쿼리파이 · ACP 발표", news + "querypie-expands-access-control-platform-ai-capabilities", { photo: anniversaryProductPhotos.acpAiPack }),
+  event("2026-07", "시장 진출", "일본에서 FDE 기반 AI 전환 지원 확대", "일본 기업의 현장에 엔지니어를 배치해 업무에 맞는 AI 환경을 설계·구축하고 정착까지 돕는 현지 지원 사업을 본격화했습니다.", "쿼리파이 일본 · 공식 발표", japanNews + "fde-ai-transformation-support-japan", { photo: anniversaryProductPhotos.fdeJapan }),
   event("2026-08", "파트너십", "AI Terasu와 일본 기업의 AI 도입 지원", "일본 AI 컨설팅 기업 AI Terasu와 기업의 업무 도구를 AI 에이전트에 연결하는 플랫폼 AIP를 함께 판매하고 구축하기로 했습니다.", "쿼리파이 · 협력 발표", news + "querypie-ai-ashisuto-ai-terasu-partnership"),
   event("2026-09", "기술 공개", "다국어 DLP 모델 공개", "여러 언어의 텍스트에서 민감정보를 식별하는 데이터 유출 방지(DLP) 모델을 Hugging Face에 공개했습니다.", "쿼리파이 · 연구 발표", news + "querypie-open-multilingual-dlp-ai-models"),
-  event("2026-10", "제품 출시", "데스크톱 AI 에이전트 Aru 제공 시작", "일본 공식 발표를 통해 데스크톱 AI 에이전트 Aru의 제공을 시작했습니다. 사용자는 자신의 컴퓨터에서 자료 조사, 문서 작성, 개발 작업을 자연어로 맡길 수 있습니다.", "쿼리파이 일본 · 공식 발표", japanNews + "aru-desktop-ai-agent-launch"),
-  event("2026-10", "기술 공개", "민감정보를 판별하는 AI 모델 QEV 발표", "텍스트 속 정보가 노출되면 안 되는 민감정보인지 판별하는 자체 AI 모델 QEV와 평가 결과를 공개했습니다.", "쿼리파이 · 기술 해설", "https://www.querypie.com/ko/blog/qev-decision-ai-dlp-detection"),
-  event("2026-10", "제품 발표", "AI Gateway 독립 제품화 계획 공개", "AIP에 포함된 AI Gateway를 별도 제품으로 제공할 계획을 공개했습니다. 기업이 AI 모델과 에이전트의 연결을 한곳에서 관리할 수 있도록 설계했습니다.", "쿼리파이 · 경영진 인터뷰", "https://www.querypie.com/en/news/querypie-ceo-cto-interview-ai-security-2026"),
-  event("2026", "연동 공개", "기업 재무 데이터 플랫폼 CorpNavi 연동 공개", "일본 상장기업의 공시와 재무제표, 주가, IR 자료를 AIP 채팅과 에이전트에서 활용할 수 있도록 CorpNavi의 MCP 연동 방법을 공개했습니다.", "QueryPie AIP · 공식 연동 가이드", "https://aip-docs.app.querypie.com/ko/user-guide/mcps/corpnavi"),
+  event("2026-10", "제품 출시", "데스크톱 AI 에이전트 'Aru' 출시", "사용자의 컴퓨터에서 업무를 수행하는 데스크톱 AI 에이전트 Aru를 출시했습니다. 자연어로 요청하면 자료 조사부터 문서 작성, 데이터 분석, 개발 작업까지 다양한 업무를 수행하고, 연결된 업무 도구를 활용해 실행으로 이어갑니다.", "쿼리파이 일본 · 공식 발표", japanNews + "aru-desktop-ai-agent-launch", { photo: anniversaryProductPhotos.aru }),
+  event("2026-10", "기술 공개", "자체 의사결정 AI 모델 QEV 발표", "QueryPie가 자체 개발한 의사결정 AI 모델 QEV를 공개했습니다. 요청의 문맥과 목적을 이해해 민감정보 포함 여부를 판단하고, 업무에 적합한 AI 모델을 선택할 수 있습니다.", "쿼리파이 · 기술 해설", "https://www.querypie.com/ko/blog/qev-decision-ai-dlp-detection"),
+  event("2026-10", "제품 출시", "기업 AI 통합 관리 솔루션 AI Gateway 출시", "AI 모델과 MCP 도구를 한곳에서 연결하고 관리하는 AI Gateway를 출시했습니다. API 키와 접근 권한, 보안 정책을 통합 관리하고, 사용량과 비용, 이용 기록을 확인할 수 있어 기업의 안전하고 효율적인 AI 운영을 지원합니다.", "쿼리파이 · 경영진 인터뷰", "https://www.querypie.com/en/news/querypie-ceo-cto-interview-ai-security-2026"),
+  event("2026-11", "제품 출시", "자체 개발 LLM 'QLM' 출시", "QueryPie가 자체 개발한 프런티어급 성능의 LLM으로, 자체 데이터센터에서 운영하여 데이터의 외부 유출 위험을 최소화합니다. 기업의 보안 정책을 준수하면서도 합리적인 비용으로 뛰어난 AI 성능을 제공합니다.", "쿼리파이 · QLM 소개", "https://www.querypie.com/ko/qlm", { photo: anniversaryProductPhotos.qlm }),
   event("2026-11", "서비스 출시", "AI 모의해킹 서비스 공개", "AI 기반 모의해킹 서비스를 공개했습니다. 자체 보안 AI 모델 QLM을 활용해 웹 서비스와 API의 취약점을 진단하고, 결과 보고부터 수정 지원과 재검증까지 돕습니다.", "쿼리파이 일본 · 공식 발표", japanNews + "ai-penetration-testing-service-launch"),
 ];
 
@@ -203,7 +204,7 @@ const matchingNewsIds: Partial<Record<AnniversaryMilestoneTitle, string>> = {
   "접근 제어 커뮤니티 버전 공개": "쿼리파이-ai-기반-데이터-보안-솔루션-버전-공개1년간-무료-사용-가능",
   "일본 HR 기업 Payroll과 보안 협력": "payroll-partners-with-querypie-on-ai-security-solutions",
   "TerraSky, mitoco Buddy에 AIP 채택": "terrasky-and-querypie-ai-unveil-mitoco-buddy-for-work",
-  "민감정보를 판별하는 AI 모델 QEV 발표": "qev-decision-ai-dlp-press-release",
+  "자체 의사결정 AI 모델 QEV 발표": "qev-decision-ai-dlp-press-release",
 };
 const companyNewsHref = /^https:\/\/www\.querypie\.com\/(?:en|ko|ja)\/news\/([^/?#]+)/;
 
@@ -217,7 +218,7 @@ export function getAnniversaryHistory(locale: Locale, newsThumbnails?: ReadonlyM
     const newsId = matchingNewsIds[title] ?? href?.match(companyNewsHref)?.[1];
     const thumbnail = newsId ? newsThumbnails?.get(newsId) : undefined;
     const localizedPhoto = photo
-      ? { ...photo, alt: photo.alt[locale] }
+      ? { ...photo, src: photo.srcByLocale?.[locale] ?? photo.src, alt: photo.alt[locale] }
       : thumbnail && { ...thumbnail, alt: newsPhotoAlt?.[locale] ?? thumbnail.alt };
 
     return {
