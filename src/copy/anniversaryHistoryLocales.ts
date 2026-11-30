@@ -210,9 +210,9 @@ export const anniversaryHistoryLocales = {
     en: ["TerraSky chooses AIP for mitoco Buddy", "Japanese cloud provider TerraSky announced mitoco Buddy, an AI agent for work. It uses QueryPie AIP to connect AI with enterprise tools and data."],
     ja: ["テラスカイがmitoco BuddyにAIPを採用", "テラスカイが業務向けAIエージェント「mitoco Buddy」を発表しました。AIを企業のツールやデータにつなぐQueryPie AIPが基盤となっています。"],
   },
-  "AIP, 국내 AI 서비스 중 최초 ISMS-P 인증": {
+  "AIP, 한국 AI 서비스 중 최초 ISMS-P 인증": {
     en: ["AIP earns Korea’s first ISMS-P certification for an AI service", "AIP became the first AI service in Korea to earn ISMS-P certification, which evaluates both personal data protection and information security management."],
-    ja: ["AIP、韓国のAIサービスとして初のISMS-P認証を取得", "AIサービスAIPが、韓国のAIサービスとして初めてISMS-P認証を取得しました。個人情報保護と情報セキュリティ管理の両方を評価する国内最高水準の認証です。"],
+    ja: ["AIP、韓国のAIサービスとして初のISMS-P認証を取得", "AIサービスAIPが、韓国のAIサービスとして初めてISMS-P認証を取得しました。個人情報保護と情報セキュリティ管理の両方を評価する韓国最高水準の認証です。"],
   },
   "AIP, LRQA 한국 1호 고객으로 ISO/IEC 42001 인증 획득": {
     en: ["AIP becomes LRQA Korea’s first ISO/IEC 42001 client", "AIP earned ISO/IEC 42001 certification as LRQA Korea’s first client, recognizing its system for identifying and managing risks in AI development and operations."],
@@ -242,21 +242,21 @@ export const anniversaryHistoryLocales = {
     en: ["Multilingual DLP models released", "We published data loss prevention models on Hugging Face that identify sensitive information in text across multiple languages."],
     ja: ["多言語DLPモデルを公開", "複数の言語のテキストから機密情報を識別するデータ漏えい防止（DLP）モデルを、Hugging Faceで公開しました。"],
   },
-  "데스크톱 AI 에이전트 Aru 제공 시작": {
-    en: ["Aru launches as a desktop AI agent", "Announced in Japan, Aru lets users delegate research, writing, and development tasks in natural language on their own computers."],
-    ja: ["デスクトップAIエージェントAruの提供開始", "調査、文書作成、開発作業などを自然言語で頼めるデスクトップAIエージェントAruの提供開始を、日本で発表しました。"],
+  "데스크톱 AI 에이전트 'Aru' 출시": {
+    en: ["Desktop AI agent 'Aru' launched", "We launched Aru, a desktop AI agent that performs tasks on the user’s computer. With natural language requests, it handles research, document creation, data analysis, and development, using connected work tools to carry tasks through to execution."],
+    ja: ["デスクトップAIエージェント「Aru」をリリース", "ユーザーのコンピューター上で業務を実行するデスクトップAIエージェントAruをリリースしました。自然言語で依頼すると、調査から文書作成、データ分析、開発まで幅広い業務を行い、連携した業務ツールを活用して実行につなげます。"],
   },
-  "민감정보를 판별하는 AI 모델 QEV 발표": {
-    en: ["QEV announced for sensitive-data detection", "We unveiled QEV, our AI model for deciding whether text contains information that should be protected, and released its evaluation results."],
-    ja: ["機密情報を判定するAIモデルQEVを発表", "テキスト中の情報を保護すべきか判定する自社開発AIモデルQEVと、その評価結果を公開しました。"],
+  "자체 의사결정 AI 모델 QEV 발표": {
+    en: ["In-house decision AI model QEV announced", "QueryPie unveiled QEV, its in-house decision AI model. By understanding the context and purpose of a request, QEV can determine whether it contains sensitive information and select an AI model suited to the task."],
+    ja: ["自社開発の意思決定AIモデルQEVを発表", "QueryPieが自社開発した意思決定AIモデルQEVを公開しました。リクエストの文脈と目的を理解し、機密情報が含まれているかを判断するとともに、業務に適したAIモデルを選択できます。"],
   },
-  "AI Gateway 독립 제품화 계획 공개": {
-    en: ["Plans for a standalone AI Gateway", "We announced plans to offer AIP’s AI Gateway as a standalone product. It gives organizations one place to manage connections between AI models and agents."],
-    ja: ["AI Gatewayの単独製品化計画を発表", "AIPに組み込まれていたAI Gatewayを、AIモデルやエージェントとの接続を一元管理する独立した製品として提供する計画を公表しました。"],
+  "기업 AI 통합 관리 솔루션 AI Gateway 출시": {
+    en: ["AI Gateway launches as a unified enterprise AI management solution", "We launched AI Gateway to connect and manage AI models and MCP tools in one place. It centralizes API key management, access permissions, and security policies, while providing visibility into usage, costs, and activity logs to support secure and efficient enterprise AI operations."],
+    ja: ["企業向けAI統合管理ソリューションAI Gatewayをリリース", "AIモデルとMCPツールを一か所で接続・管理するAI Gatewayをリリースしました。APIキー、アクセス権限、セキュリティポリシーを一元管理し、使用量、コスト、利用履歴を確認できるため、企業の安全で効率的なAI運用を支援します。"],
   },
-  "기업 재무 데이터 플랫폼 CorpNavi 연동 공개": {
-    en: ["CorpNavi financial data integration unveiled", "We shared how to connect CorpNavi via MCP so AIP chats and agents can use disclosures, financial statements, prices, and investor materials from listed Japanese companies."],
-    ja: ["企業財務データ基盤CorpNaviの連携を公開", "日本の上場企業の開示情報、財務諸表、株価、IR資料をAIPのチャットやエージェントで使えるよう、CorpNaviのMCP連携方法を公開しました。"],
+  "자체 개발 LLM 'QLM' 출시": {
+    en: ["In-house LLM 'QLM' launched", "QLM is a frontier-class LLM developed in-house by QueryPie and operated in our own data centers, minimizing the risk of data leaving the company. It delivers excellent AI performance at a reasonable cost while complying with enterprise security policies."],
+    ja: ["自社開発LLM「QLM」を提供開始", "QueryPieが自社開発したフロンティア級の性能を持つLLMです。自社データセンターで運用することで、データの外部流出リスクを最小限に抑えます。企業のセキュリティポリシーを遵守しながら、合理的なコストで優れたAI性能を提供します。"],
   },
   "AI 모의해킹 서비스 공개": {
     en: ["AI penetration testing service unveiled", "We unveiled an AI-powered penetration testing service. Our in-house security AI model QLM helps assess websites and APIs, from reporting and remediation support to retesting."],
