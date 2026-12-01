@@ -70,6 +70,14 @@ export default function Anniversary({ copy, entries }: Props) {
       </nav>
       <AnniversaryAutoplay labels={copy.autoplay} />
       <AnniversaryArchive entries={entries} label={copy.archive} />
+      <section id="closing" className={styles.closing} aria-labelledby="anniversary-closing-heading">
+        <span className={`${styles.heroLogo} ${styles.closingLogo}`} aria-hidden="true" />
+        <h2 id="anniversary-closing-heading" className={styles.closingLead}>{copy.closing.lead}</h2>
+        <div className={styles.closingBody}>
+          {copy.closing.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+        <p className={styles.closingPromise}>{copy.closing.promise}</p>
+      </section>
       <AnniversaryMotion id={pageId} />
     </main>
   );
