@@ -442,6 +442,15 @@
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
+@media (min-width: 1024px) {
+  .page:lang(en) .closingLead {
+    font-size: clamp(18px, 1.5vw, 20px);
+    letter-spacing: -0.025em;
+  }
+  .page:lang(en) .closingBody {
+    font-size: 15px;
+  }
+}
 @media (max-width: 767px) {
   .closing {
     width: calc(100% - var(--mobile-archive-gutter) - var(--mobile-rail-space));
