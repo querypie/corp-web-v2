@@ -1,0 +1,49 @@
+{
+  "authorName": "",
+  "authorProfileImageSrc": "",
+  "authorRole": "",
+  "categorySlug": "manuals",
+  "contentType": "outlink",
+  "dateIso": "2026-12-01",
+  "downloadCoverImageSrc": "",
+  "downloadPdfFileName": "",
+  "downloadPdfFileNameByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
+  "downloadPdfMode": "none",
+  "downloadPdfSrc": "",
+  "downloadPdfSrcByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
+  "enableDownloadButton": false,
+  "externalUrl": "https://ai-gateway-docs.querypie.com/",
+  "gatingLevel": "none",
+  "hideHeroImage": false,
+  "id": "aig-manual",
+  "imageSrc": "/resources/manuals/aig-manual-2.webp",
+  "relatedIds": [],
+  "section": "resources",
+  "sortOrder": 1,
+  "status": "published",
+  "storageId": "cnt_000293",
+  "summary": {
+    "en": "Learn how to install and manage AI Gateway on-premises and connect AI agents and MCP clients.",
+    "ko": "AI Gateway를 온프레미스 환경에 설치하고 운영하는 방법과 AI 에이전트 및 MCP 클라이언트를 연결하는 방법을 안내합니다.",
+    "ja": "AI Gatewayをオンプレミス環境に導入・運用する方法と、AIエージェントやMCPクライアントを接続する方法を紹介します。"
+  },
+  "title": {
+    "en": "AI Gateway Manual",
+    "ko": "AI Gateway 매뉴얼",
+    "ja": "AI Gateway マニュアル"
+  },
+  "visibleLocales": [
+    "en",
+    "ko",
+    "ja"
+  ],
+  "locales": {}
+}
