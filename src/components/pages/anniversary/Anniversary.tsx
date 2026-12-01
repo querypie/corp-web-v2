@@ -32,8 +32,22 @@ const resetScrollOnReload = `(() => {
   }), { once: true });
 })();`;
 
+function AnniversaryMark() {
+  return (
+    <>
+      <span className={styles.heroLogo} aria-hidden="true" />
+      <span lang="en" aria-hidden="true" className={`${styles.heroCaption} type-body-sm`}>
+        {Array.from(anniversaryEdition, (letter, index) => (
+          <span key={index}>{letter}</span>
+        ))}
+      </span>
+    </>
+  );
+}
+
 export default function Anniversary({ copy, entries }: Props) {
   const introLines = copy.description.split("\n");
+  const closingCopyClassName = `${styles.closingCopy} type-h3`;
   return (
     <main className={`${styles.page} text-fg`} id={pageId}>
       <script dangerouslySetInnerHTML={{ __html: resetScrollOnReload }} />
@@ -42,14 +56,9 @@ export default function Anniversary({ copy, entries }: Props) {
           <canvas className={styles.sky} />
         </div>
         <div className={`${styles.introCopy} text-white`}>
-          <h1 id="anniversary-heading" className={styles.heroLogoGroup}>
+          <h1 id="anniversary-heading" className={`${styles.logoGroup} ${styles.heroLogoGroup}`}>
             <span className="sr-only">{copy.heroTitle}</span>
-            <span className={styles.heroLogo} aria-hidden="true" />
-            <span lang="en" aria-hidden="true" className={`${styles.heroCaption} type-body-sm`}>
-              {Array.from(anniversaryEdition, (letter, index) => (
-                <span key={index}>{letter}</span>
-              ))}
-            </span>
+            <AnniversaryMark />
           </h1>
           <p className={`${styles.introLines} mt-5 type-body-md text-fg md:mt-6 md:type-body-lg`}>
             {introLines.map((line, index) => (
@@ -71,12 +80,12 @@ export default function Anniversary({ copy, entries }: Props) {
       <AnniversaryAutoplay labels={copy.autoplay} />
       <AnniversaryArchive entries={entries} label={copy.archive} />
       <section id="closing" className={styles.closing} aria-labelledby="anniversary-closing-heading">
-        <span className={`${styles.heroLogo} ${styles.closingLogo}`} aria-hidden="true" />
-        <h2 id="anniversary-closing-heading" className={styles.closingLead}>{copy.closing.lead}</h2>
-        <div className={styles.closingBody}>
-          {copy.closing.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
-        <p className={styles.closingPromise}>{copy.closing.promise}</p>
+        <span className={`${styles.logoGroup} ${styles.closingLogo}`} aria-hidden="true">
+          <AnniversaryMark />
+        </span>
+        <h2 id="anniversary-closing-heading" className={closingCopyClassName}>{copy.closing.lead}</h2>
+        {copy.closing.paragraphs.map((paragraph) => <p className={closingCopyClassName} key={paragraph}>{paragraph}</p>)}
+        <p className={`${closingCopyClassName} ${styles.closingPromise}`}>{copy.closing.promise}</p>
       </section>
       <AnniversaryMotion id={pageId} />
     </main>
