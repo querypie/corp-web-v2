@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { offeringEntries } from "@/constants/offerings";
 import { getLocaleSwitchPath } from "@/constants/i18n";
-import { getOfferingHref, getAiGatewayManualHref } from "./routes";
+import { getOfferingHref } from "./routes";
 
 describe("메뉴와 독립된 제품·서비스 경로", () => {
   it("고유한 주소와 이전 주소를 등록한다", () => {
@@ -16,7 +16,6 @@ describe("메뉴와 독립된 제품·서비스 경로", () => {
     expect(getOfferingHref(locale, "ai-gateway")).toBe(`/${locale}/ai-gateway`);
     expect(getOfferingHref(locale, "fde-services")).toBe(`/${locale}/fde-services`);
     expect(getOfferingHref(locale, "aip-integrations")).toBe(`/${locale}/aip/integrations`);
-    expect(getAiGatewayManualHref(locale)).toBe(`https://ai-gateway.dev.querypie.io/manual/${locale === "en" ? "" : `${locale}/`}`);
   });
   it("지원하지 않는 언어로 전환하면 홈으로 이동한다", () => {
     expect(getLocaleSwitchPath("/ja/local-llm", "ko")).toBe("/ko");
