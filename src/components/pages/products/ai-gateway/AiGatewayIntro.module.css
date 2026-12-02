@@ -1,0 +1,35 @@
+.dialog {
+  /* Match the standalone player and reserve 48px for the heading plus 24px for the outer gutter. */
+  --indicator-height: 40px;
+  --player-edge: #000;
+  --player-width: min(calc(100vw - 24px), 1200px, calc((100dvh - 72px - var(--indicator-height)) * 16 / 9));
+  inset: 50dvh auto auto 50vw;
+  translate: -50% -50%;
+  width: var(--player-width);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: var(--player-edge);
+  color: var(--color-fg);
+  box-shadow: 0 0 0 1px var(--color-border), 0 24px 80px rgb(var(--color-shadow-rgb) / 50%);
+}
+
+.dialog::backdrop {
+  background: rgb(3 5 9 / 82%);
+}
+
+.player {
+  display: block;
+  width: 100%;
+  height: calc(var(--player-width) * 9 / 16 + var(--indicator-height));
+  border: 0;
+  background: var(--player-edge);
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}

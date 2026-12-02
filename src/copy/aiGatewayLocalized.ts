@@ -70,6 +70,11 @@ const ko: Content = {
 
 export const aiGatewayCopy: Record<Locale, Content> = { en, ko, ja: aiGatewayContentCopy };
 export const aiGatewayManualLabel: Record<Locale, string> = { en: "AI Gateway Manual", ko: "AI Gateway 매뉴얼", ja: "AI Gateway マニュアル" };
+export const aiGatewayIntroCopy = {
+  en: { action: "Watch the AI Gateway tour", title: "AI Gateway tour", close: "Close tour" },
+  ko: { action: "AI Gateway 소개 보기", title: "AI Gateway 소개", close: "소개 닫기" },
+  ja: { action: "AI Gatewayの紹介を見る", title: "AI Gatewayの紹介", close: "紹介を閉じる" },
+} satisfies Record<Locale, { action: string; title: string; close: string }>;
 type Architecture = Pick<typeof aiGatewayVisualCopy.architecture, "diagramLabel" | "agents" | "organization" | "sso" | "sync" | "rbac" | "key" | "modules" | "providerLabel" | "localLlm" | "remote" | "saas" | "internalTools">;
 export const aiGatewayArchitectureCopy: Record<Locale, Architecture> = {
   ja: aiGatewayVisualCopy.architecture,
