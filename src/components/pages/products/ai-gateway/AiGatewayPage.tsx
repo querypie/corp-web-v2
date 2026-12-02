@@ -2,11 +2,12 @@ import Cta from "@/components/sections/common/Cta";
 import type { Locale } from "@/constants/i18n";
 import { pageContentWidthClassName, pageSectionGapClassName, pageXPaddingClassName } from "@/constants/layout";
 import { aiProductsCopy, aiProductAction } from "@/copy/aiProducts";
-import { aiGatewayManualLabel } from "@/copy/aiGatewayLocalized";
+import { aiGatewayIntroCopy, aiGatewayManualLabel } from "@/copy/aiGatewayLocalized";
 import { getContactHref } from "@/features/contact/prefill";
 import { getAiGatewayManualHref } from "@/features/offerings/routes";
 import AiGatewayDiagram from "./AiGatewayDiagram";
 import AiGatewayContent from "./AiGatewayContent";
+import AiGatewayIntro from "./AiGatewayIntro";
 
 export default function AiGatewayPage({ locale }: { locale: Locale }) {
   const copy = aiProductsCopy[locale]["ai-gateway"];
@@ -17,6 +18,7 @@ export default function AiGatewayPage({ locale }: { locale: Locale }) {
         <div className="min-w-0 space-y-3 type-body-lg text-fg">{copy.hero.description.map(text => <p className="m-0" key={text}>{text}</p>)}</div>
       </header>
       <div className="mt-12 md:mt-16"><AiGatewayDiagram locale={locale} /></div>
+      <div className="mt-5 flex justify-center md:mt-6"><AiGatewayIntro copy={aiGatewayIntroCopy[locale]} locale={locale} /></div>
     </section>
     <AiGatewayContent locale={locale} />
     <Cta

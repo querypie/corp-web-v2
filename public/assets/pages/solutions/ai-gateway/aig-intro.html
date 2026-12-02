@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Gateway 소개 · 실제 화면</title>
+<style>
+/* A 1600×900 stage for the AI Gateway product tour. */
+:root {
+  --ink: #07090D; --film-edge: #000; --fg: #E7ECF3;
+  /* Site dark tokens as fallbacks when this file is opened on its own. */
+  --color-bg-modal: #0f0f0f; --color-bg-hover: #2a2a2a;
+  --color-border: #2b2b2b; --color-border-strong: #555;
+  --color-fg: #eee; --color-mute: #909090; --color-brand: #ef7442;
+  --indicator-height: 40px;
+  --gate: #F4B23E; --flow: #5CC6C1; --pen: #FF7566;
+  --display: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+:root:lang(en) { --display: system-ui, sans-serif; }
+:root:lang(ja) { --display: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
+@property --sx { syntax: '<length>'; inherits: false; initial-value: 700px; }
+@property --sy { syntax: '<length>'; inherits: false; initial-value: 400px; }
+@property --sr { syntax: '<length>'; inherits: false; initial-value: 2000px; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--film-edge); color: var(--fg); font-family: var(--display); overflow: hidden; display: grid; place-content: center; justify-items: center; }
+.viewport { position: relative; width: min(100vw, calc((100dvh - var(--indicator-height)) * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; container-type: inline-size; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%, -50%) scale(var(--s, .5)); transform-origin: center; background: var(--ink); overflow: hidden; }
+
+/* cinema dressing */
+.bars::before, .bars::after { content: ""; position: absolute; left: 0; right: 0; height: 0; background: var(--film-edge); z-index: 6; transition: height .8s cubic-bezier(.6,0,.2,1); }
+.bars::before { top: 0; } .bars::after { bottom: 0; }
+.stage.film .bars::before, .stage.film .bars::after { height: 64px; }
+.vignette { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.6) 100%); opacity: 0; transition: opacity .6s; }
+.stage.film .vignette { opacity: 1; }
+.grain { position: absolute; inset: -200px; z-index: 5; pointer-events: none; opacity: 0; mix-blend-mode: overlay; transition: opacity .6s; }
+.stage.film .grain { opacity: .45; }
+.stage.paused *, .stage.paused *::before, .stage.paused *::after { animation-play-state: paused !important; }
+
+/* captions */
+.cap { position: absolute; inset: auto 6.875% 12.44%; isolation: isolate; pointer-events: none; display: grid; gap: clamp(2px, .75cqw, 12px); }
+.cap .h { font-size: clamp(13px, 3.25cqw, 52px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; max-width: 32ch; text-shadow: 0 2px 24px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.95); }
+.cap .h em { font-style: normal; color: var(--color-brand); }
+.cap .p { font-size: clamp(10px, 1.56cqw, 25px); font-weight: 400; color: var(--fg); opacity: .88; line-height: 1.45; max-width: 52ch; text-shadow: 0 2px 18px rgba(0,0,0,.95), 0 0 2px rgba(0,0,0,.9); }
+.cap:lang(ko) { word-break: keep-all; }
+.cap :is(.h, .p) { overflow-wrap: anywhere; }
+.cap .k { font-family: var(--mono); font-size: clamp(9px, .94cqw, 15px); letter-spacing: .14em; text-transform: uppercase; color: var(--color-brand); }
+.cap::before { content: ""; position: absolute; left: -7cqw; right: -7cqw; top: -7.5cqw; bottom: -7cqw; z-index: -1; background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.55) 65%, transparent); }
+@container (max-width: 480px) {
+  .cap { inset: auto 34px 8%; }
+  .cap::before { inset-inline: -34px; }
+}
+
+/* ---------- film scenes: a 3D room with one real screen in it ---------- */
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .28s, visibility 0s linear .28s; z-index: 2; overflow: hidden; }
+.scene.active { opacity: 1; visibility: visible; transition: opacity .28s; }
+.scene .bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 110%, color-mix(in srgb, var(--glow, var(--gate)) 28%, transparent), transparent 70%), radial-gradient(ellipse 50% 40% at 50% -10%, color-mix(in srgb, var(--glow, var(--gate)) 10%, transparent), transparent 70%), var(--ink); }
+.world { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 50% 50%; }
+.set { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.floor { position: absolute; left: -1200px; right: -1200px; top: 700px; height: 1600px; transform: rotateX(78deg); transform-origin: top; background-image: linear-gradient(color-mix(in srgb, var(--glow, var(--gate)) 35%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--glow, var(--gate)) 35%, transparent) 1px, transparent 1px); background-size: 120px 120px; opacity: .28; mask-image: radial-gradient(ellipse 55% 60% at 50% 0%, #000 20%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 0%, #000 20%, transparent 70%); }
+.dust { position: absolute; inset: 0; pointer-events: none; }
+.dust i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--glow, var(--gate)); opacity: .35; animation: dust var(--d) linear infinite; animation-delay: var(--dl); }
+@keyframes dust { from { transform: translate3d(0, 40px, var(--z)); opacity: 0; } 20% { opacity: .5; } 80% { opacity: .35; } to { transform: translate3d(var(--x), -80px, var(--z)); opacity: 0; } }
+
+/* the screen: an app window that mirrors the real AI Gateway UI (dark theme, header, tabs, sidebar, tables) */
+.win { position: absolute; left: 100px; top: 48px; width: 1400px; height: 810px; background: #0b0b0d; border-radius: 14px; border: 1px solid #2b2b31; box-shadow: 0 50px 140px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.03) inset; overflow: hidden; font-family: var(--display); color: #e6e6ea; font-size: 14px; transform-style: preserve-3d; }
+.win .chrome { height: 40px; background: #151518; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #26262b; }
+.dots { display: flex; gap: 7px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: #3a3a41; } .dots i:nth-child(1) { background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+.url { flex: 1; height: 26px; background: #0e0e10; border-radius: 7px; font: 12.5px var(--mono); color: #9a9aa2; display: flex; align-items: center; padding: 0 12px; }
+.url b { color: #d6d6dc; font-weight: 400; }
+.app { position: absolute; top: 40px; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; }
+.top { height: 48px; flex: none; display: flex; align-items: center; padding: 0 20px; gap: 14px; border-bottom: 1px solid #222227; }
+.logo { width: 22px; height: 22px; border-radius: 6px; background: conic-gradient(from 200deg, #7c5cff, #3ec7ff, #ff7ad9, #7c5cff); flex: none; }
+.brand { font-weight: 600; font-size: 15px; }
+.sep { width: 1px; height: 20px; background: #2a2a30; }
+.proj { display: flex; align-items: center; gap: 8px; color: #d0d0d6; font-size: 14px; }
+.proj::after { content: "⌄"; color: #8a8a92; }
+.user { margin-left: auto; display: flex; align-items: center; gap: 8px; background: #1a1a1f; border-radius: 999px; padding: 3px 12px 3px 3px; font-size: 13px; }
+.avatar { width: 24px; height: 24px; border-radius: 50%; background: #2f2f36; display: grid; place-items: center; font-size: 11px; color: #cfcfd6; }
+.tabs { height: 42px; flex: none; display: flex; gap: 24px; padding: 0 20px; border-bottom: 1px solid #222227; font-size: 13px; color: #9a9aa2; }
+.tabs span { display: flex; align-items: center; height: 100%; border-bottom: 2px solid transparent; gap: 6px; }
+.tabs .on { color: #fff; border-color: #fff; }
+.body { flex: 1; display: flex; min-height: 0; }
+.side { width: 210px; flex: none; border-right: 1px solid #222227; padding: 14px 10px; font-size: 13px; overflow: hidden; }
+.side h6 { margin: 10px 10px 6px; font-size: 11px; color: #7c7c86; font-weight: 500; }
+.side div { padding: 7px 10px; border-radius: 8px; color: #c4c4cc; }
+.side .on { background: #1f1f25; color: #fff; }
+.main { flex: 1; padding: 28px 36px; position: relative; overflow: hidden; }
+.pt { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.pd { color: #8f8f98; font-size: 13px; margin: 8px 0 22px; }
+.hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 7px; background: #26262c; border: 1px solid #36363e; font-size: 13px; color: #fff; white-space: nowrap; }
+.btn.pri { background: #ececf1; color: #111; border-color: #fff; }
+.btn.dn { background: #3a1a1a; color: #ff8a8a; border-color: #5a2626; }
+.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+.t th { text-align: left; font-weight: 500; color: #9a9aa2; padding: 10px 12px; border-bottom: 1px solid #26262b; white-space: nowrap; }
+.t td { padding: 11px 12px; border-bottom: 1px solid #1c1c21; vertical-align: middle; white-space: nowrap; }
+.t tr.ok td:first-child { box-shadow: inset 3px 0 0 #3ddc84; }
+.t tr.no td:first-child { box-shadow: inset 3px 0 0 #ff5c5c; }
+.t .sub { display: block; color: #8a8a92; font-size: 12px; margin-top: 2px; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #26262c; font-size: 12px; line-height: 18px; white-space: nowrap; }
+.pill.ok { background: #16351f; color: #7ee0a0; } .pill.no { background: #3b1a1a; color: #ff8a8a; } .pill.wn { background: #3d2e10; color: #f4b23e; }
+.mono { font-family: var(--mono); font-size: 12.5px; }
+.tg { width: 34px; height: 18px; border-radius: 9px; background: #3a3a42; position: relative; display: inline-block; vertical-align: middle; transition: background .3s; }
+.tg::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: left .3s, background .3s; }
+.tg.on { background: #e8e8ee; } .tg.on::after { left: 18px; background: #111; }
+.inp { height: 34px; border: 1px solid #36363e; border-radius: 7px; background: #121215; padding: 0 12px; display: flex; align-items: center; font-size: 13px; color: #e6e6ea; gap: 8px; }
+.inp.ph { color: #6f6f78; }
+.lbl { font-size: 12px; color: #a7a7b0; margin: 12px 0 6px; font-weight: 500; }
+.lbl b { color: #ff7566; }
+.card { border: 1px solid #26262b; border-radius: 10px; padding: 16px 18px; background: #101013; }
+.row { display: flex; align-items: center; gap: 12px; }
+.grow { flex: 1; }
+.cards { display: grid; gap: 14px; }
+.kpi { border: 1px solid #26262b; border-radius: 10px; padding: 12px 16px; background: #101013; min-height: 72px; }
+.kpi .k { font-size: 12px; color: #9a9aa2; } .kpi .v { font-size: 26px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.kpi .d { font-size: 12px; color: #7ee0a0; margin-top: 4px; }
+.bar { height: 6px; border-radius: 3px; background: #26262b; overflow: hidden; }
+.bar i { display: block; height: 100%; width: var(--w, 0%); background: var(--c, #fff); transition: width 1.4s cubic-bezier(.2,.7,.2,1); }
+.caret::after { content: ""; display: inline-block; width: 2px; height: 16px; background: #fff; margin-left: 2px; vertical-align: -3px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.cursor { position: absolute; left: 0; top: 0; width: 26px; height: 30px; z-index: 30; pointer-events: none; transition: left .6s cubic-bezier(.3,.7,.2,1), top .6s cubic-bezier(.3,.7,.2,1), opacity .25s; opacity: 0; filter: drop-shadow(0 2px 4px rgba(0,0,0,.8)); }
+.cursor.show { opacity: 1; }
+.cursor.click { animation: click .35s ease-out; }
+@keyframes click { 40% { transform: scale(.78); } }
+.ring { position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; left: -8px; top: -8px; opacity: 0; }
+.cursor.click .ring { animation: ring .55s ease-out; }
+@keyframes ring { from { transform: scale(.3); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+.spot { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: radial-gradient(circle at var(--sx) var(--sy), transparent var(--sr), rgba(0,0,0,.64) calc(var(--sr) + 140px)); transition: --sx 1s cubic-bezier(.2,.7,.2,1), --sy 1s cubic-bezier(.2,.7,.2,1), --sr 1s cubic-bezier(.2,.7,.2,1); }
+.dlg-bg { position: absolute; inset: 0; z-index: 25; background: rgba(0,0,0,.55); display: grid; place-items: center; }
+.dlg { width: 520px; background: #141418; border: 1px solid #2d2d34; border-radius: 12px; padding: 22px 24px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.dlg h4 { margin: 0 0 4px; font-size: 16px; } .dlg .pd { margin-bottom: 8px; }
+.drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 560px; background: #141418; border-left: 1px solid #2d2d34; box-shadow: -30px 0 80px rgba(0,0,0,.55); padding: 22px 26px; z-index: 25; transform: translateX(100%); transition: transform .7s cubic-bezier(.2,.7,.2,1); box-sizing: border-box; overflow: hidden; }
+.drawer h4 { margin: 0 0 4px; font-size: 16px; }
+.drawer .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 26px; border-top: 1px solid #26262b; display: flex; justify-content: flex-end; gap: 10px; background: #141418; }
+.toast { position: absolute; right: 24px; bottom: 24px; z-index: 28; background: #1c1c22; border: 1px solid #34343c; border-radius: 10px; padding: 12px 16px; font-size: 13px; box-shadow: 0 20px 60px rgba(0,0,0,.6); display: flex; gap: 10px; align-items: center; }
+.toast.ok { border-color: #2f6b45; } .toast.no { border-color: #7a2d2d; }
+.mini { position: absolute; width: 480px; border-radius: 12px; background: #15151a; border: 1px solid #2d2d34; box-shadow: 0 30px 80px rgba(0,0,0,.6); overflow: hidden; font-size: 13px; color: #d8d8de; animation: drift var(--d, 9s) ease-in-out infinite alternate; }
+.mini .bar2 { height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: #1d1d23; color: #9a9aa2; font-size: 12px; border-bottom: 1px solid #2a2a31; }
+.mini .bd { padding: 12px 14px; display: grid; gap: 7px; }
+.mini .ln { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini .ln.m { font-family: var(--mono); font-size: 12px; color: #9a9aa2; }
+.mini .key { font-family: var(--mono); font-size: 12px; color: #f4b23e; }
+@keyframes drift { from { transform: translate3d(var(--x), var(--y), var(--z)) rotateY(var(--ry)) rotateX(var(--rx)); } to { transform: translate3d(calc(var(--x) + 18px), calc(var(--y) - 22px), var(--z)) rotateY(calc(var(--ry) + 3deg)) rotateX(var(--rx)); } }
+.login { position: absolute; left: 50%; top: 50%; width: 420px; transform: translate(-50%, -50%); text-align: center; display: grid; gap: 14px; justify-items: center; }
+.login .logo { width: 44px; height: 44px; border-radius: 12px; }
+.login h2 { margin: 6px 0 0; font-size: 24px; } .login p { margin: 0; color: #9a9aa2; font-size: 14px; }
+.login .btn { height: 40px; padding: 0 22px; font-size: 14px; margin-top: 8px; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tool { border: 1px solid #26262b; border-radius: 10px; padding: 14px 16px; background: #101013; display: grid; gap: 8px; }
+.tool b { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.tool .ic { width: 22px; height: 22px; border-radius: 6px; background: var(--c, #2d2d36); display: inline-block; }
+.tool .st { font-size: 12px; color: #9a9aa2; display: flex; gap: 10px; }
+.tool .st i { font-style: normal; } .tool .st i::before { content: "○ "; color: #6f6f78; }
+.at-on .tool .st i::before { content: "✓ "; color: #7ee0a0; }
+.scene .rv { opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * .07s + var(--dl, 0s)); }
+.scene.at1 .rv.a1, .scene.at2 .rv.a2, .scene.at3 .rv.a3, .scene.at4 .rv.a4, .scene .rv.a0 { opacity: 1; transform: none; }
+.scene .hv { opacity: 1; transition: opacity .5s; }
+.scene.at1 .hv.h1, .scene.at2 .hv.h2, .scene.at3 .hv.h3 { opacity: 0; }
+.scene.at1 .drawer.d1, .scene.at2 .drawer.d2 { transform: none; }
+.scene.at2 .drawer.d1.c2, .scene.at3 .drawer.d2.c3 { transform: translateX(100%); }
+.scene .dlg-bg { opacity: 0; transition: opacity .4s; }
+.scene.at1 .dlg-bg.g1, .scene.at2 .dlg-bg.g2 { opacity: 1; }
+.scene.at2 .dlg-bg.g1.c2, .scene.at3 .dlg-bg.g2.c3 { opacity: 0; }
+.scene .mini { transition: opacity .8s, filter .8s; }
+.scene.at1 .mini { opacity: .12; filter: blur(3px); }
+.scene .login-win { opacity: 0; transition: opacity .55s .12s; }
+.scene.at1 .login-win { opacity: 1; }
+.scene.at2 .login-win .login { opacity: 0; transition: opacity .3s; }
+.scene .page2 { opacity: 0; transition: opacity .5s; position: absolute; inset: 0; }
+.scene.at2 .page2 { opacity: 1; }
+.scene.at1 .tg.t1, .scene.at2 .tg.t2 { background: #e8e8ee; } .scene.at1 .tg.t1::after, .scene.at2 .tg.t2::after { left: 18px; background: #111; }
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #c4c4cc; border: 1px solid #2d2d34; border-radius: 999px; padding: 3px 10px; }
+.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; animation: blink 1.4s steps(2) infinite; }
+.chart { display: flex; align-items: flex-end; gap: 10px; height: 104px; padding-top: 8px; }
+.chart i { flex: 1; background: var(--c, #4f8bff); border-radius: 3px 3px 0 0; height: var(--h, 10%); transform: scaleY(0); transform-origin: bottom; transition: transform .65s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * .035s); }
+.scene.at1 .chart i, .scene .chart.c0 i { transform: none; }
+.rank { display: grid; gap: 10px; }
+.rank .r { display: grid; grid-template-columns: 22px 1fr auto auto; gap: 10px; align-items: center; font-size: 13px; }
+.rank .r .n { width: 22px; height: 22px; border-radius: 6px; background: #26262c; display: grid; place-items: center; font-size: 11px; color: #c4c4cc; }
+.rank .r .bar { grid-column: 2 / 5; }
+.risk { display: flex; height: 8px; border-radius: 4px; overflow: hidden; }
+.risk i { display: block; height: 100%; }
+.net { position: absolute; inset: -60px; border: 2px dashed color-mix(in srgb, var(--flow) 55%, transparent); border-radius: 28px; pointer-events: none; }
+.net b { position: absolute; left: 24px; top: -16px; background: var(--ink); padding: 2px 10px; font-size: 16px; color: var(--flow); font-weight: 500; font-family: var(--mono); }
+.rack { position: absolute; width: 150px; height: 420px; border-radius: 10px; background: linear-gradient(#1a1d26, #0e1016); border: 1px solid #2a3140; display: grid; grid-auto-rows: 24px; gap: 6px; padding: 12px; box-sizing: border-box; align-content: start; }
+.rack i { display: block; border-radius: 3px; background: #1c2230; border: 1px solid #2c3446; position: relative; }
+.rack i::after { content: ""; position: absolute; right: 8px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 8px #3ddc84; animation: blink calc(1.2s + var(--k, 0) * .37s) steps(2) infinite; }
+
+/* Controls stay readable independently of the scaled stage. */
+.player-button { position: absolute; display: grid; place-items: center; padding: 0; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-fg); background: color-mix(in srgb, var(--color-bg-modal) 90%, transparent); cursor: pointer; }
+.player-button:hover { background: var(--color-bg-hover); border-color: var(--color-border-strong); }
+.step { top: 50%; translate: 0 -50%; width: clamp(36px, 7vw, 54px); aspect-ratio: 1; }
+.step img { width: clamp(24px, 4vw, 28px); aspect-ratio: 1; }
+#prev { left: clamp(4px, 1vw, 14px); }
+#prev img { rotate: 90deg; }
+#next { right: clamp(4px, 1vw, 14px); }
+#next img { rotate: -90deg; }
+.progress { display: flex; justify-content: center; width: 100%; height: var(--indicator-height); background: var(--film-edge); }
+.progress button { display: grid; place-items: center; width: min(24px, 9vw); border: 0; border-radius: 8px; padding: 0; background: transparent; cursor: pointer; }
+.progress button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--color-mute) 47%, var(--film-edge)); }
+.progress button:hover::before { background: var(--color-mute); }
+.progress button[aria-current="step"]::before { width: 8px; height: 8px; background: var(--color-brand); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--color-brand) 40%, transparent); }
+button:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="viewport" id="viewport">
+<div class="stage film" id="stage">
+  <div class="vignette"></div>
+  <div class="grain" id="grain"></div>
+  <div class="bars"></div>
+  <div id="scenes" inert></div>
+</div>
+  <div class="cap" id="cap"><span class="k" id="capK"></span><div class="h" id="capH"></div><div class="p" id="capP"></div></div>
+  <button class="player-button step" id="prev" type="button" aria-label="이전 장면"><img src="../../../ui/icons/chevron-down.svg" alt=""></button>
+  <button class="player-button step" id="next" type="button" aria-label="다음 장면"><img src="../../../ui/icons/chevron-down.svg" alt=""></button>
+</div>
+<div class="progress" id="progress" role="group" aria-label="장면 선택"></div>
+<style>
+.pg { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; background: #0b0b0d; }
+.scene.at1 .pg.p1, .scene.at2 .pg.p2, .scene.at3 .pg.p3 { opacity: 1; }
+.scene.at3 .tool .st i::before { content: "✓ "; color: #7ee0a0; }
+.scene.at3 .tool .pill { opacity: 1; }
+.tool .pill { opacity: 0; transition: opacity .5s; }
+.fl { width: 230px; flex: none; border-right: 1px solid #222227; padding: 20px 18px; font-size: 13px; }
+.fl + .main .t :is(th, td) { padding: 6px 8px; line-height: 1.25; }
+.fl + .main .t :is(th, td, .pill) { white-space: normal; overflow-wrap: anywhere; }
+[data-name="s11"] .main > .cards .card { padding-block: 10px; }
+[data-name="s11"] .main { padding-block: 20px; }
+[data-name="s11"] .main .hd .pd { margin-bottom: 14px; }
+[data-name="s11"] .fl + .main .t :is(th, td) { padding-block: 4px; }
+[data-name="s11"] .rank { gap: 6px; }
+[data-name="s11"] .rank .r { grid-template-columns: 22px minmax(0, 1fr) auto auto 52px; gap: 6px; }
+[data-name="s11"] .rank .r .n { height: 18px; }
+[data-name="s11"] .rank .r .bar { grid-column: auto; height: 4px; }
+.fl h5 { margin: 0 0 14px; font-size: 14px; display: flex; justify-content: space-between; color: #e6e6ea; }
+.fl h5 span { color: #8f8f98; font-weight: 400; font-size: 12px; }
+.fl .lbl { margin-top: 14px; }
+.ck { display: flex; align-items: center; gap: 8px; padding: 5px 0; color: #c4c4cc; }
+.ck::before { content: ""; width: 14px; height: 14px; border-radius: 4px; border: 1px solid #4a4a54; background: #121215; }
+.ck.on::before { background: #e8e8ee; border-color: #e8e8ee; box-shadow: inset 0 0 0 3px #121215; }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 10px 14px; font-size: 13px; }
+.kv b { color: #8f8f98; font-weight: 500; }
+.sect { border: 1px solid #26262b; border-radius: 10px; padding: 14px 18px; background: #101013; margin-bottom: 12px; }
+.sect h5 { margin: 0 0 4px; font-size: 14px; } .sect .pd { margin: 0 0 10px; }
+.sel { height: 32px; border: 1px solid #36363e; border-radius: 7px; background: #121215; padding: 0 10px; display: inline-flex; align-items: center; font-size: 13px; gap: 8px; }
+.sel::after { content: "⌄"; color: #8a8a92; }
+.srv { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #1c1c21; }
+.srv .ic { width: 36px; height: 36px; border-radius: 9px; background: var(--c, #2a2a33); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+.srv .nm { font-weight: 600; font-size: 14px; } .srv .ds { color: #8f8f98; font-size: 12px; margin-top: 2px; } .srv .ur { font-family: var(--mono); font-size: 11.5px; color: #9a9aa2; margin-top: 4px; }
+.srv .mt { font-size: 12px; color: #9a9aa2; margin-top: 4px; }
+.scene.at2 .risk i { width: var(--w); }
+.tsc { max-height: 0; padding: 0; border-bottom-width: 0; overflow: hidden; transition: max-height .9s cubic-bezier(.2,.7,.2,1), padding .5s, opacity .55s .4s, transform .55s .4s; }
+.scene.at3 .tsc { max-height: 140px; padding: 12px 0; border-bottom-width: 1px; }
+.risk i { width: 0; transition: width 1.2s cubic-bezier(.2,.7,.2,1); }
+.scene.at0 .risk i, .scene.at1 .risk i, .scene.at2 .risk i, .scene.at3 .risk i { width: var(--w); }
+</style>
+<script src="./aig-intro-copy.js"></script>
+<script>
+(() => {
+'use strict';
+const { locale, controls, translate, localizeMarkup } = aiGatewayTourCopy;
+document.documentElement.lang = locale;
+document.title = controls.title;
+const stage = document.getElementById('stage'), viewport = document.getElementById('viewport');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const playbackSpeed = 1.2;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+// ---------- UI kit: HTML snippets that mirror the real AI Gateway screens ----------
+const CUR = '<svg viewBox="0 0 26 30" width="26" height="30"><path d="M3 2 L3 24 L9 18.5 L13 28 L17.2 26.2 L13.2 17.2 L21 17 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="ring"></span>';
+const ME = 'minji.kim@우리회사.com';
+const topU = proj => `<div class="top"><span class="logo"></span><span class="brand">AI Gateway</span>${proj ? `<span class="sep"></span><span class="proj">▣ ${proj}</span>` : ''}<span class="user"><span class="avatar">민</span>${ME}</span></div>`;
+const tabsU = on => `<div class="tabs">${['프로젝트', '조직 설정'].map(t => `<span class="${t === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const tabsP = on => `<div class="tabs">${['모델', 'MCP 카탈로그', '게이트웨이 키', '프로젝트 설정'].map(t => `<span class="${t === on ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+const topA = () => `<div class="top"><span class="logo"></span><span class="brand">AI Gateway</span><span class="user"><span class="avatar">관</span>admin@우리회사.com</span></div><div class="tabs"><span>프로젝트</span><span class="on">조직 설정</span></div>`;
+const sideOf = (groups, on) => `<div class="side">${groups.map(([h, items]) => `<h6>${h}</h6>${items.map(i => `<div class="${i === on ? 'on' : ''}">${i}</div>`).join('')}`).join('')}</div>`;
+const sideA = on => sideOf([['조직', ['멤버', '팀', '프로젝트']], ['AI 리소스', ['모델 프로바이더', 'MCP 서버']], ['접근 제어', ['역할 바인딩']], ['보안 · DLP', ['스캔 결과', '스캔 작업', '설정']], ['활동', ['대시보드', '모델 로그', 'MCP 로그']], ['감사', ['관리자 활동 로그']]], on);
+const sideP = on => sideOf([['프로젝트', ['일반', '게이트웨이 키', '할당량']], ['접근 제어', ['역할 할당', '모델 접근 제어', 'MCP 접근 제어']], ['활동', ['대시보드', '모델 로그', 'MCP 로그']], ['라우팅', ['규칙 기반']]], on);
+const win = o => `<div class="win ${o.cls || ''}" style="${o.style || ''}"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">https://ai-gateway.<b>우리회사.com</b>${o.url || ''}</span></div><div class="app">${o.top || ''}${o.tabs || ''}<div class="body">${o.side || ''}${o.filters || ''}<div class="main">${o.main || ''}</div></div></div>${o.extra || ''}<div class="spot"></div><div class="cursor">${CUR}</div></div>`;
+const ph = (t, d, act) => `<div class="hd"><div><h1 class="pt">${t}</h1><div class="pd">${d}</div></div>${act || ''}</div>`;
+const table = (cols, rows, cls) => `<table class="t"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr class="${(cls && cls(r, i)) || ''}" style="--i:${i}">${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const pill = (t, k) => `<span class="pill ${k || ''}">${t}</span>`;
+const tg = (on, cls) => `<span class="tg ${on ? 'on' : ''} ${cls || ''}"></span>`;
+const dust = n => `<div class="dust">${Array.from({ length: n }, (_, i) => `<i style="left:${(i * 137) % 1600}px;top:${(i * 89) % 900}px;--d:${9 + (i % 7)}s;--dl:-${(i * 1.7) % 9}s;--x:${(i % 3 - 1) * 60}px;--z:${-300 + (i * 53) % 600}px"></i>`).join('')}</div>`;
+const room = (id, glow, content) => `<section class="scene" data-name="${id}" style="--glow:${glow}"><div class="bg"></div><div class="world"><div class="set"><div class="floor"></div>${dust(28)}${content}</div></div></section>`;
+
+// ---------- scenes ----------
+const SCENES = [];
+
+// s3: tools scattered everywhere → one login
+SCENES.push({
+  id: 's3', glow: '#FF7566', beats: 2, dur: [4.1, 3.6],
+  caps: [
+    { k: '지금', h: '도구마다 키가 다르고, 모델도 비용도 제각각', p: '개인 키로 쓰는 Claude Code, 팀 공용 키의 Cursor, 개인 계정 ChatGPT. 누가 무엇을 얼마나 쓰는지 아무도 모릅니다.' },
+    { k: 'AI Gateway', h: '회사 계정 하나로 들어갑니다', p: '별도 가입도, 개인 API 키도 없습니다. 회사 SSO로 로그인하면 끝.' },
+  ],
+  cams: [{ px: 800, py: 420, s: .92, ry: -7, rx: 4 }, { px: 800, py: 450, s: 1.12, ry: 0, rx: 0 }],
+  build() {
+    const mini = (x, y, z, ry, rx, d, title, lines) => `<div class="mini" style="--x:${x}px;--y:${y}px;--z:${z}px;--ry:${ry}deg;--rx:${rx}deg;--d:${d}s"><div class="bar2">${title}</div><div class="bd">${lines.map(l => `<div class="ln ${l[0]}">${l[1]}</div>`).join('')}</div></div>`;
+    return mini(30, 70, -120, 14, 2, 9, '▮ Claude Code — 결제 서비스', [['', '› 환불 처리 로직에 테스트를 추가해 줘'], ['m', 'ANTHROPIC_API_KEY=sk-ant-…9f2a'], ['m', '개인 키 · 모델 claude-opus-4-6']])
+      + mini(1090, 60, -60, -12, 3, 11, '◧ Cursor — settings.json', [['m', '"openai.apiKey": "sk-proj-…c41b"'], ['m', '"model": "gpt-5"'], ['', '팀 공용 키 · 누가 쓰는지 모름']])
+      + mini(560, 20, -200, 4, 6, 10, '◉ ChatGPT', [['', '고객 명단 엑셀을 정리해 줘'], ['', '📎 customers_2026.xlsx'], ['m', '개인 계정 · 회사 밖으로 나감']])
+      + mini(290, 330, -40, 10, -3, 12, '▦ API 키 관리.xlsx', [['key', 'sk-ant-api03-…  데이터팀  만료?'], ['key', 'sk-proj-…  마케팅  공용'], ['key', 'AIza…  누구 키인지 모름']])
+      + mini(850, 350, -150, -9, -2, 8, '▤ 11월 청구서', [['', 'OpenAI  US$ 4,210'], ['', 'Anthropic  US$ 2,980'], ['', 'Google  US$ 1,140'], ['m', '팀별로 얼마인지 알 수 없음']])
+      + win({ cls: 'login-win', url: '/login', extra: `<div class="login"><span class="logo"></span><h2>AI Gateway 로그인</h2><p>Okta 계정으로 계속 진행하세요.</p><span class="btn pri" id="okta">Okta로 계속하기</span></div>` });
+  },
+  on(b, el) { if (b === 1) { cursor(el, 700, 520, .5); cursor(el, 700, 470, 1.5, true); } },
+});
+
+// s4: projects → the model catalog
+const MODELS = [['anthropic', 'anthropic', 'claude-sonnet-4-6'], ['anthropic', 'anthropic', 'claude-opus-4-6'], ['anthropic', 'anthropic', 'claude-haiku-4-5'], ['openai', 'openai', 'gpt-5'], ['openai', 'openai', 'gpt-5-mini'], ['bedrock', 'bedrock', 'claude-sonnet-4-6'], ['gemini', 'gemini', 'gemini-2.5-pro'], ['gemini', 'gemini', 'gemini-2.5-flash'], ['사내-llm', 'custom', 'qwen3-32b']];
+SCENES.push({
+  id: 's4', glow: '#F4B23E', beats: 3, dur: [3.3, 3.8, 3.8],
+  caps: [
+    { k: '프로젝트', h: '프로젝트에 들어가면', p: '팀마다 프로젝트 하나. 모델, 키, 한도, 비용이 이 단위로 관리됩니다.' },
+    { k: '모델 카탈로그', h: '회사가 허용한 모델만 보입니다', p: 'Anthropic, OpenAI, Bedrock, Gemini, 사내 LLM. 프로바이더가 달라도 목록은 하나.' },
+    { k: '모델 카탈로그', h: '어느 모델이든 같은 주소, 같은 방식', p: '모든 모델이 OpenAI 호환 API로 열립니다. 도구에서는 모델 이름만 고르면 됩니다.' },
+  ],
+  cams: [{ px: 800, py: 420, s: 1, ry: -9, rx: 3 }, { px: 800, py: 450, s: 1.1, ry: 0, rx: 0 }, { px: 820, py: 560, s: 1.55, ry: 0, rx: 0 }],
+  build() {
+    const projects = [['결제팀', '결제·정산 서비스 개발'], ['데이터플랫폼', '데이터 파이프라인과 분석'], ['고객지원', '상담 보조와 FAQ 자동화'], ['마케팅', '콘텐츠와 캠페인 제작'], ['신규사업 TF', '']];
+    const list = `<div class="cards">${projects.map(([n, d], i) => `<div class="card row rv a0" style="--i:${i}"><span style="color:#8a8a92">▣</span><div class="grow"><b>${n}</b>${d ? `<div class="pd" style="margin:2px 0 0">${d}</div>` : ''}</div><span style="color:#6f6f78">›</span></div>`).join('')}</div>`;
+    const filters = `<div class="row" style="gap:16px;margin-bottom:22px"><div class="grow"><div class="lbl">모델 키워드</div><div class="inp ph">⌕ 모델 이름으로 필터링</div></div><div class="grow"><div class="lbl">프로바이더</div><div class="inp">모든 프로바이더<span class="grow"></span>⌄</div></div><div class="grow"><div class="lbl">유형</div><div class="inp">모든 유형<span class="grow"></span>⌄</div></div></div>`;
+    const rows = MODELS.map(([p, t, m]) => [p, t, `<span class="mono">${m} ⧉</span>`, pill('OpenAI-compatible'), '<span style="color:#8a8a92">⇆</span>']);
+    const models = `<div class="pg p1">${topU('결제팀')}${tabsP('모델')}<div class="body"><div class="main">${ph('모델', '이 프로젝트에서 사용할 수 있는 모델과 Gateway 엔드포인트를 확인합니다.')}${filters}<div style="font-weight:600;font-size:15px">사용 가능한 모델</div><div class="pd" style="margin:4px 0 10px">전체 12개 모델 중 12개</div>${table(['프로바이더', '유형', '모델', 'Gateway API', '설치 안내'], rows, () => 'rv a1')}</div></div></div>`;
+    return win({ url: '/projects', top: topU(''), tabs: tabsU('프로젝트'), main: ph('프로젝트', '워크스페이스를 열 프로젝트를 선택하세요.') + list, extra: models });
+  },
+  on(b, el) {
+    if (b === 0) { cursor(el, 900, 600, .2); cursor(el, 520, 262, 1.8, true); }
+    if (b === 1) { cursor(el, 520, 262, 0); spot(el, 700, 400, 2000); }
+    if (b === 2) { spot(el, 900, 560, 220); cursor(el, 0, 0, 0); }
+  },
+});
+
+// s5: issue a gateway key, then connect the tools you already use
+SCENES.push({
+  id: 's5', glow: '#5CC6C1', beats: 4, dur: [3, 3.6, 3.6, 4.1],
+  caps: [
+    { k: '게이트웨이 키', h: '키는 본인이 직접 발급합니다', p: '프로바이더 키를 나눠 받을 필요가 없습니다. 프로젝트에서 내 키를 만들면 끝.' },
+    { k: '게이트웨이 키', h: '이름만 정하면 됩니다', p: '만료일을 두면 기한이 지난 키는 저절로 꺼집니다.' },
+    { k: '게이트웨이 키', h: '시크릿은 지금 한 번만 보입니다', p: '누구 키인지, 언제 마지막으로 썼는지 목록에 남고, 필요하면 바로 폐기합니다.' },
+    { k: '연결', h: '쓰던 도구 그대로', p: '주소와 키, 두 칸만 바꾸면 Claude Code, Codex, Cursor, ChatGPT 앱이 모두 게이트웨이를 지납니다.' },
+  ],
+  cams: [{ px: 800, py: 430, s: 1, ry: -8, rx: 3 }, { px: 800, py: 450, s: 1.22, ry: 0, rx: 0 }, { px: 800, py: 450, s: 1.22, ry: 0, rx: 0 }, { px: 800, py: 470, s: 1.05, ry: 5, rx: 0 }],
+  build() {
+    const rows = [['🔑 내 맥북', '<span class="mono">agw_demo…</span>', '2026. 11. 27.', '없음', '방금', pill('활성', 'ok'), '<span class="btn dn">⊘ 폐기</span>']];
+    const list = `<div class="rv hv h2" style="position:absolute;left:36px;right:36px;top:150px"></div>${table(['키 이름', '미리보기', '생성일', '만료일', '마지막 사용', '상태', '작업'], rows, () => 'rv a2')}<div class="hv h2" style="text-align:center;color:#8f8f98;padding:70px 0;font-size:13px">발급된 키가 없습니다</div>`;
+    const dlg1 = `<div class="dlg-bg g1 c2"><div class="dlg"><h4>게이트웨이 키 발급</h4><div class="pd">이 프로젝트에서 쓸 내 키를 만듭니다.</div><div class="lbl">키 이름 <b>*</b></div><div class="inp"><span id="kname" class="caret"></span></div><div class="lbl">만료일</div><div class="inp">없음<span class="grow"></span>⌄</div><div class="row" style="justify-content:flex-end;margin-top:22px"><span class="btn">취소</span><span class="btn pri">키 발급</span></div></div></div>`;
+    const dlg2 = `<div class="dlg-bg g2 c3"><div class="dlg"><h4>키가 발급되었습니다</h4><div class="pd">이 값은 지금 한 번만 표시됩니다. 복사해 두세요.</div><div class="inp mono" style="height:40px;font-size:14px;letter-spacing:.02em">agw_demo_example_not_a_real_key<span class="grow"></span><span class="btn" style="height:26px">⧉ 복사</span></div><div class="row" style="justify-content:flex-end;margin-top:22px"><span class="btn pri">닫기</span></div></div></div>`;
+    const tools = [['Claude Code', '#d97757'], ['Codex CLI', '#10a37f'], ['Cursor', '#3b82f6'], ['ChatGPT 앱', '#74aa9c'], ['Claude Desktop', '#d97757'], ['OpenAI · Anthropic SDK', '#8b5cf6']];
+    const page3 = `<div class="pg p3">${topU('결제팀')}${tabsP('게이트웨이 키')}<div class="body"><div class="main">${ph('연결된 도구', '게이트웨이 키 하나로, 쓰던 도구를 그대로 연결합니다.')}<div class="tools">${tools.map(([n, c], i) => `<div class="tool rv a3" style="--i:${i}"><b><span class="ic" style="--c:${c}"></span>${n}</b><div class="st"><i>주소 ai-gateway.우리회사.com</i><i>내 키</i></div><div>${pill('연결됨', 'ok')}</div></div>`).join('')}</div></div></div></div>`;
+    return win({ url: '/projects/payments/gateway-keys', top: topU('결제팀'), tabs: tabsP('게이트웨이 키'), main: ph('게이트웨이 키', '이 프로젝트에서는 본인의 게이트웨이 키만 발급하고 폐기할 수 있습니다. 시크릿은 한 번만 표시됩니다.', '<span class="btn">+ 키 발급</span>') + list, extra: dlg1 + dlg2 + page3 });
+  },
+  on(b, el) {
+    if (b === 0) { cursor(el, 1000, 500, .2); cursor(el, 1312, 182, 1.7, true); }
+    if (b === 1) { cursor(el, 1312, 182, 0); typeIn(el.querySelector('#kname'), '내 맥북', 400); cursor(el, 925, 517, 2.2, true); }
+    if (b === 2) { cursor(el, 0, 0, 0); }
+    if (b === 3) { cursor(el, 0, 0, 0); }
+  },
+});
+
+// s6: rule-based routing
+SCENES.push({
+  id: 's6', glow: '#9B7BFF', beats: 3, dur: [3.8, 4.4, 3.8],
+  caps: [
+    { k: '라우팅', h: '요청을 어느 모델로 보낼지, 규칙으로 정합니다', p: '사용자는 평소처럼 요청합니다. 어디로 갈지는 관리자가 정한 규칙이 결정합니다.' },
+    { k: '라우팅', h: '조건은 고르기만 하면 됩니다', p: '"요청 모델이 gpt-5이고, 이번 달 예산을 80% 넘게 썼다면" → 저렴한 모델로 보낸다.' },
+    { k: '라우팅', h: '규칙 하나로 비용이 저절로 줄어듭니다', p: '우선순위 순으로 첫 번째 일치 규칙이 적용됩니다. 끄고 켜기는 스위치 하나.' },
+  ],
+  cams: [{ px: 800, py: 430, s: 1.02, ry: -6, rx: 2 }, { px: 1120, py: 470, s: 1.04, ry: 0, rx: 0 }, { px: 780, py: 420, s: 1.3, ry: 0, rx: 0 }],
+  build() {
+    const info = `<div class="card row" style="padding:10px 16px;margin-bottom:14px;font-size:13px"><span style="color:#7ee0a0">✓</span><span class="hv h2">활성 0 / 15</span><span class="rv a2" style="position:absolute">활성 1 / 15</span><span style="color:#8f8f98">· 낮은 우선순위 값부터 첫 번째 일치 규칙 선택</span></div>`;
+    const rows = [['10', '예산 80% 넘으면 절약', '요청 모델 = gpt-5 <span style="color:#8f8f98">AND</span> 이번 달 예산 사용률 &gt; 80%', '<span class="mono">bedrock · claude-haiku-4-5</span>', tg(true) + ' 활성', '✎'], ['기본', '기본', '<span class="mono">true</span>', '요청한 프로바이더의 모델', tg(true) + ' 활성', '✎']];
+    const cond = (a, op, v, i) => `<div class="row rv a1" style="--i:${i + 1};margin-bottom:8px"><span class="sel" style="width:200px">${a}</span><span class="sel" style="width:60px">${op}</span><span class="inp" style="width:140px;height:32px">${v}</span></div>`;
+    const drawer = `<div class="drawer d1 c2"><h4>라우팅 규칙 만들기</h4><div class="pd">규칙의 적용 조건과 일치하는 요청을 보낼 대상을 설정하세요.</div><div class="sect row"><div class="grow"><b style="font-size:13px">✓ 활성</b><div class="pd" style="margin:2px 0 0">이 규칙은 요청과 일치할 수 있습니다.</div></div>${tg(true)}</div><div class="lbl">우선순위 <b>*</b></div><div class="inp" style="width:120px">10</div><div class="sect" style="margin-top:14px"><h5>규칙 빌더</h5><div class="lbl">그룹 연산자</div><div class="row" style="margin-bottom:12px"><span class="btn pri" style="height:26px">AND</span><span class="btn" style="height:26px">OR</span></div>${cond('요청 모델', '=', 'gpt-5', 0)}${cond('이번 달 예산 사용률', '&gt;', '80 %', 1)}<span class="btn rv a1" style="--i:3;height:26px">+ 조건 추가</span></div><div class="sect"><h5>직접 대상</h5><div class="pd">이 규칙이 일치할 때 선택할 프로바이더와 모델을 지정하세요.</div><div class="row"><div class="grow"><div class="lbl">프로바이더 <b>*</b></div><span class="sel rv a1" style="--i:4;width:100%;box-sizing:border-box">bedrock</span></div><div class="grow"><div class="lbl">모델 <b>*</b></div><span class="sel rv a1" style="--i:5;width:100%;box-sizing:border-box">claude-haiku-4-5</span></div></div></div><div class="foot"><span class="btn">취소</span><span class="btn pri">규칙 저장</span></div></div>`;
+    return win({ url: '/admin/projects/payments/routing-rules', top: topU('결제팀'), tabs: tabsP('프로젝트 설정'), side: sideP('규칙 기반'), main: ph('규칙 기반 라우팅', '우선순위에 따라 조건으로 요청을 라우팅합니다.', '<span class="btn">+ 규칙 추가</span>') + info + table(['우선순위', '규칙', '조건', '대상', '상태', '작업'], rows, (r, i) => i === 0 ? 'rv a2' : ''), extra: drawer });
+  },
+  on(b, el) {
+    if (b === 0) { cursor(el, 900, 520, .2); cursor(el, 1306, 182, 1.9, true); }
+    if (b === 1) { cursor(el, 1306, 182, 0); cursor(el, 1340, 782, 2.4, true); }
+    if (b === 2) { cursor(el, 0, 0, 0); spot(el, 760, 330, 260); }
+  },
+});
+
+// s7: usage limits
+SCENES.push({
+  id: 's7', glow: '#FF8A5C', beats: 3, dur: [3.7, 3.8, 3.8],
+  caps: [
+    { k: '한도', h: '요청 수, 토큰, 예산. 한도는 세 가지로 겁니다', p: '분당 요청, 이번 달 토큰, 이번 달 예산. 프로젝트마다 따로 정합니다.' },
+    { k: '한도', h: '지금 얼마나 썼는지 바로 보입니다', p: '결제팀은 이번 달 예산의 82%. 한도에 가까워지면 미리 알 수 있습니다.' },
+    { k: '한도', h: '넘으면 요청은 여기서 멈춥니다', p: '프로바이더에 닿기 전에 게이트웨이가 거부합니다. 청구서가 예산을 넘는 일은 없습니다.' },
+  ],
+  cams: [{ px: 800, py: 470, s: 1.08, ry: -5, rx: 2 }, { px: 800, py: 420, s: 1.2, ry: 0, rx: 0 }, { px: 1000, py: 480, s: 1.3, ry: 0, rx: 0 }],
+  build() {
+    const sect = (t, d, rowsHtml, i) => `<div class="sect"><div class="row"><div class="grow"><h5>${t}</h5><div class="pd">${d}</div></div><span class="btn" style="height:26px">+ ${t} 추가</span></div>${rowsHtml}</div>`;
+    const lim = (per, val, i) => `<div class="row rv a0" style="--i:${i};--dl:.25s;margin-top:8px"><span class="sel" style="width:120px">${per}</span><span class="inp" style="width:220px;height:32px">${val}</span><span style="color:#8a8a92">🗑</span></div>`;
+    const edit = sect('요청', '분 단위의 연속 회복 한도와 기간별 요청 한도를 추가합니다.', lim('분당', '60 건', 1)) + sect('토큰', '기간별 토큰 한도를 추가합니다.', lim('이번 달', '300,000,000 토큰', 2)) + sect('예산', '기간별 또는 초기화 없는 USD 예산을 추가합니다.', lim('이번 달', 'US$ 2,000', 3)) + `<div class="row" style="justify-content:flex-end"><span class="btn">✕ 취소</span><span class="btn pri">💾 저장</span></div>`;
+    const g = (t, sub, now, max, pct, c, id) => `<div class="card"><div class="row"><div class="grow"><b style="font-size:14px">${t}</b><div class="pd" style="margin:2px 0 12px">${sub}</div></div><b style="font-size:22px;font-variant-numeric:tabular-nums" id="${id}">${pct}%</b></div><div class="bar" id="${id}b" style="--c:${c}"><i></i></div><div class="row" style="margin-top:8px;font-size:12px;color:#9a9aa2"><span>${now}</span><span class="grow"></span><span>한도 ${max}</span></div></div>`;
+    const view = `<div class="pg p1">${topU('결제팀')}${tabsP('프로젝트 설정')}<div class="body">${sideP('할당량')}<div class="main">${ph('사용량 한도', '이 프로젝트의 모델 요청·토큰·예산 한도를 구간별로 관리합니다.', '<span class="btn">✎ 한도 편집</span>')}<div class="cards" style="grid-template-columns:1fr 1fr 1fr">${g('요청', '분당 · 지금 1분', '41건', '60건', 68, '#5CC6C1', 'l1')}${g('토큰', '이번 달', '2.1억 토큰', '3억', 71, '#5CC6C1', 'l2')}${g('예산', '이번 달', 'US$1,640', 'US$2,000', 82, '#F4B23E', 'l3')}</div><div class="card" style="margin-top:16px;font-size:13px;color:#c4c4cc">한도를 넘으면 요청은 게이트웨이에서 멈추고, 모델 로그에 <span class="pill no">거부</span>로 남습니다.</div></div></div></div><div class="toast no rv a2" style="font-size:14px;top:150px;bottom:auto"><span style="color:#ff8a8a">✕ 거부</span><span>결제팀 · 이번 달 예산 100% 도달 — 요청이 게이트웨이에서 멈췄습니다</span><span class="pill no">429</span></div>`;
+    return win({ url: '/admin/projects/payments/limits/edit', top: topU('결제팀'), tabs: tabsP('프로젝트 설정'), side: sideP('할당량'), main: ph('사용량 한도 편집', '이 프로젝트의 모델 사용량 한도 정책을 교체합니다. 필요한 행을 추가하거나 삭제하세요.') + edit, extra: view });
+  },
+  on(b, el) {
+    if (b === 0) { cursor(el, 900, 520, .2); cursor(el, 1318, 620, 2.25, true); }
+    if (b === 1) { cursor(el, 0, 0, 0); [['l1', 68], ['l2', 71], ['l3', 82]].forEach(([id, p]) => { const bar = el.querySelector('#' + id + 'b i'); later(() => bar.style.setProperty('--w', p + '%'), 140); }); }
+    if (b === 2) { const bar = el.querySelector('#l3b i'), v = el.querySelector('#l3'); bar.style.setProperty('--w', '100%'); bar.style.setProperty('--c', '#ff5c5c'); countUp(v, 82, 100, '%', 1200); spot(el, 1180, 300, 300); }
+  },
+});
+
+// s8: model logs
+const LOGS = [['09:14:02', '결제팀', '김민지', '채팅 스트림', 'claude-sonnet-4-6', 'US$0.0089', '1.9s', 'ok'], ['09:13:40', '데이터플랫폼', '박준호', '채팅', 'gpt-5', 'US$0.0412', '4.2s', 'ok'], ['09:13:11', '고객지원', '이서연', '채팅 스트림', 'gemini-2.5-pro', 'US$0.0031', '1.1s', 'ok'], ['09:12:58', '결제팀', '김민지', '채팅 스트림', 'claude-haiku-4-5', 'US$0.0007', '0.6s', 'ok'], ['09:12:30', '마케팅', '최도윤', '채팅', 'gpt-5', '–', '0.1s', 'no'], ['09:12:04', '결제팀', '정하늘', '임베딩', 'text-embedding-3-small', 'US$0.0002', '0.3s', 'ok'], ['09:11:49', '데이터플랫폼', '박준호', '채팅 스트림', 'claude-opus-4-6', 'US$0.1120', '6.8s', 'ok'], ['09:11:20', '고객지원', '이서연', '채팅 스트림', 'gpt-5-mini', 'US$0.0011', '0.9s', 'ok'], ['09:10:57', '신규사업 TF', '한지우', '모델 목록', '–', '–', '0.0s', 'ok']];
+SCENES.push({
+  id: 's8', glow: '#5CC6C1', beats: 2, dur: [3.8, 4.1],
+  caps: [
+    { k: '로그', h: '모든 요청이 한 줄씩 남습니다', p: '누가, 어느 프로젝트에서, 어떤 모델에, 얼마짜리 요청을 보냈는지. 실시간으로.' },
+    { k: '로그', h: '한 줄을 열면 전부 보입니다', p: '어떤 도구로 보냈는지, 토큰은 몇 개였는지, 비용은 얼마였는지, 무슨 내용이었는지.' },
+  ],
+  cams: [{ px: 800, py: 440, s: 1.04, ry: -6, rx: 2 }, { px: 1120, py: 470, s: 1.04, ry: 0, rx: 0 }],
+  build() {
+    const fl = `<div class="fl"><h5>필터 <span>↺ 전체 초기화</span></h5><div class="lbl">프로젝트</div><div class="inp ph" style="height:30px">⌕ 옵션 검색</div><div class="ck on">결제팀</div><div class="ck">데이터플랫폼</div><div class="ck">고객지원</div><div class="ck">마케팅</div><div class="lbl">결과</div><div class="ck">성공</div><div class="ck">거부</div><div class="ck">취소</div><div class="ck">실패</div><div class="lbl">사용자 이메일</div><div class="inp ph" style="height:30px">입력 후 Enter로 추가</div><div class="lbl">프로바이더/모델</div><div class="inp ph" style="height:30px">입력 후 Enter로 추가</div></div>`;
+    const rows = LOGS.map(r => [`2026. 11. 27. ${r[0]}`, r[1], r[2], pill(r[3]), `<span class="mono">${r[4]}</span>`, r[5], r[6], r[7] === 'ok' ? pill('성공', 'ok') : pill('거부 · 한도 초과', 'no'), '<span style="color:#8a8a92">◉</span>']);
+    const drawer = `<div class="drawer d1"><h4>요청 상세</h4><div class="pd">2026. 11. 27. 09:14:02 · 결제팀</div><div class="kv"><b>행위자</b><span>김민지 <span style="color:#8f8f98">· ${ME}</span></span><b>프로젝트</b><span>결제팀</span><b>도구</b><span>Claude Code 2.1 <span style="color:#8f8f98">(User-Agent)</span></span><b>작업</b><span>채팅 스트림</span><b>모델</b><span class="mono">claude-sonnet-4-6 <span style="color:#8f8f98">· anthropic</span></span><b>결과</b><span>${pill('성공', 'ok')}</span><b>입력 토큰</b><span>1,284 <span style="color:#8f8f98">(캐시 960)</span></span><b>출력 토큰</b><span>312</span><b>예상 비용</b><span>US$0.0089</span><b>지연 시간</b><span>1.9s</span></div><div class="lbl" style="margin-top:18px">메시지</div><div class="card" style="font-size:13px;line-height:1.6;color:#d0d0d6"><div style="color:#8f8f98;font-size:11px;margin-bottom:4px">사용자</div>환불 처리 로직에 단위 테스트를 추가해 줘. 부분 환불과 중복 환불 요청 케이스를 포함해서.<div style="color:#8f8f98;font-size:11px;margin:10px 0 4px">모델</div>부분 환불, 중복 요청, 환불 한도 초과 세 가지 케이스로 테스트를 추가했습니다. …</div></div>`;
+    return win({ url: '/admin/llm-logs', top: topA(), side: sideA('모델 로그'), filters: fl, main: `<div class="hd"><h1 class="pt">모델 로그</h1></div><div class="row" style="margin:14px 0 16px"><span class="live">실시간 새로고침</span><span class="grow"></span><span class="btn" style="height:26px">📅 최근 24시간 ✕</span></div>` + table(['시간', '프로젝트', '행위자', '작업', '모델', '예상 비용', '지연 시간', '결과', '상세'], rows, (r, i) => (LOGS[i][7] === 'ok' ? 'ok' : 'no') + ' rv a0'), extra: drawer });
+  },
+  on(b, el) {
+    if (b === 0) { cursor(el, 1000, 600, .2); cursor(el, 1345, 258, 2.1, true); }
+    if (b === 1) { cursor(el, 0, 0, 0); }
+  },
+});
+
+// s9: dashboard
+SCENES.push({
+  id: 's9', glow: '#F4B23E', beats: 2, dur: [4, 3.4],
+  caps: [
+    { k: '대시보드', h: '이번 달 요청, 비용, 토큰이 한 화면에', p: '숫자는 로그에서 그대로 계산됩니다. 따로 집계할 필요가 없습니다.' },
+    { k: '대시보드', h: '어느 팀이, 어느 모델에 얼마를 썼는지', p: '청구서가 오기 전에 압니다. 프로젝트별로, 모델별로.' },
+  ],
+  cams: [{ px: 800, py: 400, s: 1.05, ry: -5, rx: 2 }, { px: 820, py: 700, s: 1.3, ry: 0, rx: 0 }],
+  build() {
+    const kpi = (k, id, d) => `<div class="kpi"><div class="k">${k}</div><div class="v" id="${id}">0</div><div class="d">${d}</div></div>`;
+    const bars = (vals, c) => `<div class="chart">${vals.map((h, i) => `<i style="--h:${h}%;--c:${c};--i:${i}"></i>`).join('')}</div>`;
+    const rank = (items, c) => `<div class="rank">${items.map(([n, v, w], i) => `<div class="r rv a1" style="--i:${i}"><span class="n">${i + 1}</span><span>${n}</span><b>${v}</b><span style="color:#8f8f98;font-size:12px">${w}%</span><div class="bar"><i style="--w:${w}%;--c:${c}"></i></div></div>`).join('')}</div>`;
+    const main = `<div class="hd"><h1 class="pt">대시보드</h1><span class="btn" style="height:26px">📅 이번 달 ✕</span></div><div class="tabs" style="padding:0;height:34px;margin:6px 0 14px"><span class="on">모델 로그</span><span>MCP 로그</span></div><div style="font-weight:600;font-size:15px">KPI 요약</div><div class="pd" style="margin:4px 0 10px">선택한 기간과 범위의 확인된 합계입니다.</div><div class="cards" style="grid-template-columns:repeat(4,1fr)">${kpi('요청 수', 'k1', '↗ 지난달 대비 +18%')}${kpi('예상 비용', 'k2', '예산 US$2,000의 82%')}${kpi('요청당 오류율', 'k3', '거부 31건 · 실패 9건')}${kpi('토큰', 'k4', '입력 1.9억 · 출력 0.2억')}</div><div class="cards" style="grid-template-columns:1fr 1fr;margin-top:14px"><div class="card" style="padding:12px 16px"><b style="font-size:13px">예상 비용</b><span class="pd" style="margin:0 0 0 10px">합계 US$1,642.18</span>${bars([12, 18, 15, 30, 42, 38, 55, 48, 60, 72, 66, 80, 74, 90], '#4f8bff')}</div><div class="card" style="padding:12px 16px"><b style="font-size:13px">토큰</b><span class="pd" style="margin:0 0 0 10px">입력 1.9억 · 출력 0.2억</span>${bars([10, 22, 14, 35, 40, 30, 58, 44, 62, 70, 64, 85, 78, 92], '#3ddc84')}</div></div><div class="cards" style="grid-template-columns:1fr 1fr;margin-top:14px"><div class="card"><b style="font-size:13px">프로젝트별 비용</b><div style="height:10px"></div>${rank([['결제팀', 'US$612', 37], ['데이터플랫폼', 'US$498', 30], ['고객지원', 'US$301', 18], ['마케팅', 'US$188', 11], ['신규사업 TF', 'US$43', 3]], '#F4B23E')}</div><div class="card"><b style="font-size:13px">모델별 비용</b><div style="height:10px"></div>${rank([['gpt-5', 'US$720', 44], ['claude-sonnet-4-6', 'US$540', 33], ['gemini-2.5-pro', 'US$210', 13], ['claude-haiku-4-5', 'US$98', 6], ['qwen3-32b (사내)', 'US$0', 0]], '#5CC6C1')}</div></div>`;
+    return win({ url: '/admin/dashboard', top: topA(), side: sideA('대시보드'), main });
+  },
+  on(b, el) {
+    if (b === 0) {
+      countUp(el.querySelector('#k1'), 0, 12480, '', 1600, v => Math.round(v).toLocaleString(locale));
+      countUp(el.querySelector('#k2'), 0, 1642.18, '', 1600, v => 'US$' + v.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+      countUp(el.querySelector('#k3'), 0, 0.8, '%', 1600, v => v.toFixed(1));
+      if (locale === 'en') countUp(el.querySelector('#k4'), 0, 210, 'M', 1600);
+      else countUp(el.querySelector('#k4'), 0, 2.1, locale === 'ja' ? '億' : '억', 1600, v => v.toFixed(1));
+      el.querySelectorAll('.chart').forEach(c => c.classList.add('c0'));
+    }
+    if (b === 1) spot(el, 820, 700, 420);
+  },
+});
+
+// s10: MCP servers (admin) → MCP catalog and a toolset (user)
+SCENES.push({
+  id: 's10', glow: '#3EC7FF', beats: 4, dur: [3.8, 3.8, 3.8, 4.1],
+  caps: [
+    { k: 'MCP', h: '사내 도구(MCP)도 관리자가 허용한 것만', p: 'GitHub, Jira, Confluence, Datadog, Notion. 한 번 등록하면 모든 프로젝트가 같은 서버를 씁니다.' },
+    { k: 'MCP', h: '사용자는 내 계정으로 연결만 합니다', p: 'OAuth로 한 번 로그인하면 토큰은 게이트웨이가 보관합니다. 키를 파일에 적을 일이 없습니다.' },
+    { k: 'MCP 툴셋', h: '필요한 도구만 골라 하나로 묶습니다', p: '코드 리뷰에 필요한 GitHub, Jira, Confluence 도구 12개를 툴셋 하나로.' },
+    { k: 'MCP 툴셋', h: '주소 하나로 AI 도구에 연결', p: 'Claude Code든 Cursor든, 툴셋 주소 하나만 등록하면 도구 12개가 한꺼번에 들어옵니다.' },
+  ],
+  cams: [{ px: 800, py: 440, s: 1.04, ry: -6, rx: 2 }, { px: 800, py: 440, s: 1.1, ry: 4, rx: 0 }, { px: 800, py: 450, s: 1.28, ry: 0, rx: 0 }, { px: 700, py: 380, s: 1.35, ry: 0, rx: 0 }],
+  build() {
+    const srv = (n, d, u, tools, auth, on, c, i) => `<div class="srv rv a0" style="--i:${i}"><span class="ic" style="--c:${c}">${n[0].toUpperCase()}</span><div class="grow"><div class="nm">${n}</div><div class="ds">${d}</div><div class="ur">${u}</div><div class="mt">도구 ${tools}개 · ${auth}</div></div>${tg(on)} <span style="font-size:13px;color:${on ? '#fff' : '#8f8f98'}">${on ? '사용 중' : '사용 안 함'}</span><span class="btn" style="height:26px">✎</span><span class="btn dn" style="height:26px">🗑</span></div>`;
+    const admin = ph('MCP 서버', '이 설치 환경에서 공유하는 원격 MCP 서버를 관리합니다.', '<span class="btn">+ MCP 서버 추가</span>') + srv('github', 'GitHub 저장소, 이슈, PR (OAuth)', 'https://api.githubcopilot.com/mcp/', 46, 'Managed OAuth', true, '#24292f', 0) + srv('jira', 'Atlassian Jira 이슈 검색·편집 (OAuth)', 'https://mcp.atlassian.com/v1/mcp', 32, 'Managed OAuth', true, '#0052cc', 1) + srv('confluence', 'Confluence 문서 검색·편집 (OAuth)', 'https://mcp.atlassian.com/v1/mcp', 32, 'Managed OAuth', true, '#1868db', 2) + srv('datadog', 'datadog MCP', 'https://mcp.datadoghq.com/v1/mcp', 37, 'Managed OAuth', true, '#632ca6', 3) + srv('notion', 'Notion 페이지·데이터베이스', 'https://mcp.notion.com/mcp', 55, 'Managed OAuth', true, '#2b2b2b', 4) + srv('slack', 'Slack 메시지 검색·전송', 'https://mcp.slack.com/mcp', 12, '인증 없음', false, '#4a154b', 5);
+    const cat = (n, st, d, auth, tools, connected, i, cls) => `<div class="srv ${cls || 'rv a1'}" style="--i:${i}"><span class="ic">${n[0].toUpperCase()}</span><div class="grow"><div class="nm">${n} ${pill(st, connected ? 'ok' : '')}</div><div class="ds">${d}</div><div class="mt">${auth} · 도구 ${tools}개</div><div class="ur">https://ai-gateway.우리회사.com/mcp/${cls ? 'toolsets' : 'servers'}/${n}</div></div>${cls ? '<span class="btn" style="height:26px">✎ 편집</span>' : ''}<span class="btn" style="height:26px">⧉ 클라이언트 설정</span>${connected ? '' : '<span class="btn pri" style="height:26px">OAuth 연결</span>'}</div>`;
+    const user = `<div class="pg p1">${topU('결제팀')}${tabsP('MCP 카탈로그')}<div class="body"><div class="main">${ph('MCP 카탈로그', '사용 가능한 MCP 서버를 확인하고 본인의 OAuth와 API 키 인증 정보만 관리할 수 있습니다.', '<span class="btn">+ MCP 툴셋 만들기</span>')}<div class="inp ph" style="width:320px;margin-bottom:10px">⌕ 서버와 툴셋 검색</div>${cat('code-review', '연결됨', '서버 3개 · 도구 12개 · github · jira · confluence', '툴셋', 12, true, 0, 'tsc rv a3')}${cat('github', '연결됨', 'GitHub 저장소, 이슈, PR (OAuth)', 'OAuth', 46, true, 1)}${cat('jira', '연결됨', 'Atlassian Jira 이슈 검색·편집 (OAuth)', 'OAuth', 32, true, 2)}${cat('confluence', '연결되지 않음', 'Confluence 문서 검색·편집 (OAuth)', 'OAuth', 32, false, 3)}${cat('datadog', '연결됨', 'datadog MCP', 'OAuth', 37, true, 4)}</div></div></div>`;
+    const dlg = `<div class="dlg-bg g2 c3"><div class="dlg"><h4>MCP 툴셋 만들기</h4><div class="pd">여러 서버의 도구를 골라 주소 하나로 묶습니다.</div><div class="lbl">툴셋 이름 <b>*</b></div><div class="inp"><span id="tsname" class="caret"></span></div><div class="lbl">서버 선택</div><div class="ck on rv a2" style="--i:1">github <span style="color:#8f8f98">· 도구 46개</span></div><div class="ck on rv a2" style="--i:2">jira <span style="color:#8f8f98">· 도구 32개</span></div><div class="ck on rv a2" style="--i:3">confluence <span style="color:#8f8f98">· 도구 32개</span></div><div class="ck" style="--i:4">datadog <span style="color:#8f8f98">· 도구 37개</span></div><div class="lbl">도구</div><div class="card rv a2" style="--i:5;padding:10px 14px;font-size:13px">선택한 서버의 도구 110개 중 <b>12개</b>를 골랐습니다 — create_pull_request, get_issue, search_pages …</div><div class="row" style="justify-content:flex-end;margin-top:20px"><span class="btn">취소</span><span class="btn pri">툴셋 만들기</span></div></div></div>`;
+    return win({ url: '/admin/mcp-servers', top: topA(), side: sideA('MCP 서버'), main: admin, extra: user + dlg });
+  },
+  on(b, el) {
+    if (b === 1) { cursor(el, 1000, 600, .2); cursor(el, 1290, 182, 2, true); }
+    if (b === 2) { cursor(el, 1290, 182, 0); typeIn(el.querySelector('#tsname'), 'code-review', 350); cursor(el, 912, 588, 2.25, true); }
+    if (b === 3) { cursor(el, 0, 0, 0); spot(el, 560, 290, 380); }
+    if (b === 0) cursor(el, 0, 0, 0);
+  },
+});
+
+// s11: DLP scan results
+SCENES.push({
+  id: 's11', glow: '#FF5C5C', beats: 3, dur: [4.1, 3.7, 4.4],
+  caps: [
+    { k: 'DLP', h: 'AI에 보낸 내용에서 민감정보를 찾습니다', p: '자격 증명, 고객 개인정보, 이메일, 전화번호. 누가 얼마나 보냈는지 한눈에.' },
+    { k: 'DLP', h: '요청마다 점수와 근거가 남습니다', p: 'AI 분류 점수와 패턴 일치 건수. 높은 점수부터 정렬됩니다.' },
+    { k: 'DLP', h: '원문은 마스킹된 채로 확인합니다', p: '어떤 정보가 어디에 있었는지는 보되, 민감정보 자체는 가려집니다.' },
+  ],
+  cams: [{ px: 800, py: 430, s: 1.04, ry: -6, rx: 2 }, { px: 820, py: 700, s: 1.3, ry: 0, rx: 0 }, { px: 1120, py: 470, s: 1.04, ry: 0, rx: 0 }],
+  build() {
+    const fl = `<div class="fl"><h5>필터 <span>↺ 초기화</span></h5><div class="lbl">스캔 작업</div><div class="inp" style="height:30px">모든 스캔 작업</div><div class="lbl">프로젝트</div><div class="inp" style="height:30px">모든 프로젝트</div><div class="lbl">카테고리</div><div class="inp" style="height:30px">모든 카테고리</div><div class="lbl">점수 범위</div><div class="row"><div class="inp" style="height:30px;flex:1">0.0</div><div class="inp" style="height:30px;flex:1">1.0</div></div><div class="lbl">패턴 일치</div><div class="row"><span class="btn pri" style="height:24px">전체</span><span class="btn" style="height:24px">일치 있음</span></div></div>`;
+    const rank = (items, c) => `<div class="rank">${items.map(([n, v, w], i) => `<div class="r"><span class="n">${i + 1}</span><span>${n}</span><b style="color:${c}">${v}건</b><span style="color:#8f8f98;font-size:12px">${w}%</span><div class="bar"><i style="--w:${w}%;--c:${c}"></i></div></div>`).join('')}</div>`;
+    const summary = `<div class="cards" style="grid-template-columns:1fr 1.3fr;margin-bottom:14px"><div class="card"><div class="kpi" style="border:0;padding:0;min-height:0"><div class="k">결과</div><div class="v" id="dlpN">0</div><div class="d" style="color:#8f8f98">사용자 4명 · 프로젝트 3개</div></div></div><div class="card"><div class="lbl" style="margin-top:0">위험도</div><div class="risk"><i style="--w:26%;background:#ff5c5c"></i><i style="--w:11%;background:#f4b23e"></i><i style="--w:63%;background:#3ddc84"></i></div><div class="row" style="margin-top:10px;font-size:12px;gap:16px"><span><span style="color:#ff5c5c">●</span> 0.9 이상 41건</span><span><span style="color:#f4b23e">●</span> 0.7 ~ 0.9 17건</span><span><span style="color:#3ddc84">●</span> 0.7 미만 101건</span></div></div></div><div class="cards" style="grid-template-columns:1fr 1fr;margin-bottom:14px"><div class="card"><div class="lbl" style="margin-top:0">상위 카테고리</div>${rank([['자격 증명', 68, 43], ['이메일', 58, 36], ['고객 개인정보', 28, 18], ['전화번호', 13, 8]], '#ff8a8a')}</div><div class="card"><div class="lbl" style="margin-top:0">상위 사용자</div>${rank([['최도윤 · 마케팅', 64, 40], ['박준호 · 데이터플랫폼', 41, 26], ['이서연 · 고객지원', 12, 8], ['김민지 · 결제팀', 5, 3]], '#ff8a8a')}</div></div>`;
+    const R = [['11. 27. 10:55', '마케팅', '최도윤', '고객 개인정보', '0.99', '5건 · 계좌번호 2건 외 2종'], ['11. 27. 10:41', '데이터플랫폼', '박준호', '자격 증명', '0.98', '1건 · API 키·토큰'], ['11. 27. 09:12', '고객지원', '이서연', '이메일', '0.91', '3건 · 이메일'], ['11. 27. 08:50', '마케팅', '최도윤', '전화번호', '0.87', '2건 · 전화번호'], ['11. 26. 18:02', '결제팀', '김민지', '대외비 문서', '0.74', '0건']];
+    const rows = R.map(r => [`2026. ${r[0]}`, r[1], r[2], `${r[3]} <b style="margin-left:6px;color:${+r[4] >= .9 ? '#ff8a8a' : '#f4b23e'}">${r[4]}</b>`, pill('완료'), r[5], '<span class="btn" style="height:24px">결과 상세 보기</span>']);
+    const drawer = `<div class="drawer d2"><h4>스캔 결과 상세</h4><div class="pd">2026. 11. 27. 10:55 · 마케팅 · 최도윤</div><div class="kv"><b>모델</b><span class="mono">gpt-5</span><b>AI 분류</b><span>고객 개인정보 <b style="color:#ff8a8a">0.99</b></span><b>패턴 일치</b><span>5건 — 계좌번호 2, 주민등록번호 1, 전화번호 2</span><b>AI 평가</b><span>${pill('완료', 'ok')}</span></div><div class="lbl" style="margin-top:18px">마스킹된 미리보기</div><div class="card mono" style="font-size:12.5px;line-height:1.8;color:#d0d0d6">고객 명단 정리해 줘.<br>홍*동 · 110-***-***812 · 010-****-5521<br>김*영 · 302-***-***094 · 010-****-8830<br>주민번호 9*****-*******</div><div class="pd" style="margin-top:12px">민감정보 자체는 저장되지 않고, 위치와 종류만 남습니다.</div></div>`;
+    return win({ url: '/admin/dlp/scans', top: topA(), side: sideA('스캔 결과'), filters: fl, main: ph('스캔 결과', '점수는 모델 추정값입니다. 미리보기는 마스킹됩니다. 정렬: 최고 점수↓ · 패턴 일치↓ · 최신순', '<span class="btn">📅 기간 선택</span>') + summary + table(['스캔 시각', '프로젝트', '사용자', 'AI 분류 점수', 'AI 평가', '패턴 일치', '상세'], rows, () => 'rv a1'), extra: drawer });
+  },
+  on(b, el) {
+    if (b === 0) { countUp(el.querySelector('#dlpN'), 0, 159, '', 1400, v => Math.round(v)); cursor(el, 0, 0, 0); }
+    if (b === 1) { cursor(el, 900, 640, .2); cursor(el, 1300, 668, 2, true); }
+    if (b === 2) cursor(el, 0, 0, 0);
+  },
+});
+
+// s12: members from the company directory, inside the company network
+SCENES.push({
+  id: 's12', glow: '#5CC6C1', beats: 2, dur: [3.4, 3.9],
+  caps: [
+    { k: 'SSO', h: '사람은 회사 디렉터리에서 옵니다', p: 'Okta와 동기화되어 입사와 퇴사가 그대로 반영됩니다. 역할은 팀 단위로.' },
+    { k: '온프레미스', h: '전부 회사 서버 안에서 돕니다', p: '로그, 키, 스캔 결과가 회사 밖으로 나가지 않습니다. 설치는 패키지 하나.' },
+  ],
+  cams: [{ px: 800, py: 440, s: 1.12, ry: -6, rx: 2 }, { px: 800, py: 450, s: .7, ry: -14, rx: 6 }],
+  build() {
+    const rows = [['김민지', 'minji.kim@우리회사.com', '결제팀', '멤버', pill('활성', 'ok')], ['박준호', 'junho.park@우리회사.com', '데이터플랫폼', '프로젝트 관리자', pill('활성', 'ok')], ['이서연', 'seoyeon.lee@우리회사.com', '고객지원', '멤버', pill('활성', 'ok')], ['최도윤', 'doyun.choi@우리회사.com', '마케팅', '멤버', pill('활성', 'ok')], ['정하늘', 'haneul.jung@우리회사.com', '보안팀', '감사 뷰어', pill('활성', 'ok')], ['한지우', 'jiwoo.han@우리회사.com', '신규사업 TF', '멤버', pill('초대됨', 'wn')]];
+    const rack = (x, k) => `<div class="rack" style="left:${x}px;top:230px;transform:translateZ(-260px) rotateY(${x < 800 ? 28 : -28}deg)">${Array.from({ length: 14 }, (_, i) => `<i style="--k:${(i + k) % 7}"></i>`).join('')}</div>`;
+    return `<div class="net rv a1" style="left:40px;top:0;right:40px;bottom:30px;transform:translateZ(-80px)"><b>우리회사 사내 네트워크 · ai-gateway.우리회사.com</b></div>` + rack(-120, 0) + rack(1570, 3) + win({ url: '/admin/memberships', top: topA(), side: sideA('멤버'), main: ph('멤버', '이 조직의 멤버를 확인합니다. 디렉터리 동기화: Okta · 마지막 동기화 2분 전', '<span class="btn">↻ 지금 동기화</span>') + `<div class="row" style="margin-bottom:14px"><span class="pill ok">Okta 디렉터리 동기화 켜짐</span><span class="pill">멤버 184명 · 팀 12개</span></div>` + table(['이름', '이메일', '팀', '역할', '상태'], rows, () => 'rv a0') });
+  },
+  on(b, el) { cursor(el, 0, 0, 0); },
+});
+
+// ---------- helpers used by scene hooks ----------
+let hookTimers = [];
+const later = (fn, ms) => { const t = setTimeout(fn, ms / playbackSpeed); hookTimers.push(t); return t; };
+function cursor(el, x, y, delay, click) {
+  const c = el.querySelector('.cursor'); if (!c) return;
+  if (!x && !y) { c.classList.remove('show', 'click'); return; }
+  later(() => { c.classList.add('show'); c.style.left = x + 'px'; c.style.top = y + 'px'; if (click) later(() => { c.classList.remove('click'); void c.offsetWidth; c.classList.add('click'); }, reduce ? 0 : 740); }, delay * 1000);
+}
+function spot(el, x, y, r) { const s = el.querySelector('.spot'); if (!s) return; s.style.setProperty('--sx', x + 'px'); s.style.setProperty('--sy', y + 'px'); s.style.setProperty('--sr', r + 'px'); }
+function typeIn(node, text, delay) { if (!node) return; node.textContent = ''; [...translate(text)].forEach((ch, i) => later(() => { node.textContent += ch; }, delay + i * (reduce ? 0 : 140))); }
+function countUp(node, from, to, suffix, ms, fmt) {
+  if (!node) return; const t0 = performance.now(); fmt = fmt || (v => Math.round(v));
+  const step = now => { const t = reduce ? 1 : clamp((now - t0) * playbackSpeed / ms, 0, 1), e = 1 - Math.pow(1 - t, 3); node.textContent = fmt(from + (to - from) * e) + suffix; if (t < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// ---------- player ----------
+const N = SCENES.length;
+const holder = document.getElementById('scenes');
+const sceneMarkup = SCENES.map(s => room(s.id, s.glow, localizeMarkup(s.build())));
+holder.innerHTML = sceneMarkup.join('');
+const rooms = [...holder.children];
+const sets = rooms.map(el => el.querySelector('.set'));
+const visited = new Set();
+const capH = document.getElementById('capH'), capP = document.getElementById('capP'), capK = document.getElementById('capK');
+const progress = document.getElementById('progress');
+const previousButton = document.getElementById('prev'), nextButton = document.getElementById('next');
+progress.setAttribute('aria-label', controls.select);
+previousButton.setAttribute('aria-label', controls.previous);
+nextButton.setAttribute('aria-label', controls.next);
+let cur = -1, beat = 0, autoTimer = 0;
+let frameId = 0, last = performance.now();
+const DEF = { px: 800, py: 450, s: 1, ry: 0, rx: 0 };
+const camNow = { ...DEF }, camTarget = { ...DEF };
+const indicators = SCENES.map((_, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', controls.scene(i + 1));
+  button.addEventListener('click', () => go(i));
+  progress.appendChild(button);
+  return button;
+});
+
+function fit() { stage.style.setProperty('--s', viewport.getBoundingClientRect().width / 1600); }
+addEventListener('resize', fit);
+fit();
+
+function showCaption({ k, h, p }) {
+  const lines = [[capK, k, 0, 1], [capH, h, 55, 1], [capP, p, 110, .88]];
+  for (const [element, text, delay, opacity] of lines) {
+    element.getAnimations().forEach(animation => animation.cancel());
+    element.textContent = translate(text);
+    if (!reduce) {
+      element.animate([
+        { opacity: 0, transform: 'translateY(8px)' },
+        { opacity, transform: 'translateY(0)' },
+      ], { duration: 680, delay, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+    }
+  }
+}
+
+function setBeat(b) {
+  beat = b;
+  const sc = SCENES[cur], el = rooms[cur];
+  showCaption(sc.caps[b]);
+  el.className = 'scene active at0 ' + Array.from({ length: b }, (_, i) => 'at' + (i + 1)).join(' ');
+  hookTimers.forEach(clearTimeout);
+  hookTimers = [];
+  sc.on?.(b, el);
+  Object.assign(camTarget, DEF, sc.cams?.[b]);
+  if (b === 0 || reduce) Object.assign(camNow, camTarget);
+  drawCamera(performance.now());
+  schedule();
+}
+
+function go(i) {
+  const nextIndex = (i + N) % N;
+  if (cur >= 0 && cur !== nextIndex) {
+    rooms[cur].classList.remove('active');
+    indicators[cur].removeAttribute('aria-current');
+  }
+  cur = nextIndex;
+  // Reset any values and cursor state changed by the scene's animations.
+  if (visited.has(cur)) {
+    const previousRoom = rooms[cur];
+    previousRoom.insertAdjacentHTML('afterend', sceneMarkup[cur]);
+    rooms[cur] = previousRoom.nextElementSibling;
+    sets[cur] = rooms[cur].querySelector('.set');
+    previousRoom.remove();
+  }
+  visited.add(cur);
+  indicators[cur].setAttribute('aria-current', 'step');
+  setBeat(0);
+}
+const next = () => go(cur + 1);
+const prev = () => go(cur - 1);
+
+function drawCamera(now) {
+  const set = sets[cur];
+  const t = now / 1000, drift = reduce ? 0 : 1;
+  const px = camNow.px + Math.sin(t * .23) * 6 * drift, py = camNow.py + Math.cos(t * .19) * 4 * drift, ry = camNow.ry + Math.sin(t * .17) * 1.2 * drift, rx = camNow.rx + Math.cos(t * .13) * .6 * drift;
+  set.style.transformOrigin = `${px}px ${py}px`;
+  set.style.transform = `translate(${800 - px}px, ${450 - py}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${camNow.s})`;
+}
+function frame(now) {
+  const dt = clamp((now - last) / 1000, 0, .1);
+  last = now;
+  const k = 1 - Math.exp(-dt * 1.4 * playbackSpeed);
+  for (const key in camNow) camNow[key] += (camTarget[key] - camNow[key]) * k;
+  drawCamera(now);
+  frameId = requestAnimationFrame(frame);
+}
+
+const grain = document.createElement('canvas');
+grain.width = grain.height = 160;
+const context = grain.getContext('2d');
+if (context) {
+  const image = context.createImageData(160, 160);
+  for (let i = 0; i < image.data.length; i += 4) {
+    image.data[i] = image.data[i + 1] = image.data[i + 2] = 90 + Math.random() * 110;
+    image.data[i + 3] = 255;
+  }
+  context.putImageData(image, 0, 0);
+  document.getElementById('grain').style.backgroundImage = `url(${grain.toDataURL()})`;
+}
+
+function schedule() {
+  clearTimeout(autoTimer);
+  if (document.hidden) return;
+  const sc = SCENES[cur];
+  autoTimer = setTimeout(() => {
+    if (beat < sc.beats - 1) setBeat(beat + 1);
+    else next();
+  }, sc.dur[beat] * 1000 / playbackSpeed);
+}
+function syncPlayback() {
+  stage.classList.toggle('paused', document.hidden);
+  cancelAnimationFrame(frameId);
+  if (!document.hidden && !reduce) {
+    last = performance.now();
+    frameId = requestAnimationFrame(frame);
+  }
+  schedule();
+}
+
+addEventListener('message', event => {
+  if (parent === window || event.source !== parent || event.origin !== location.origin || event.data?.type !== 'aig-intro:colors') return;
+  const colors = event.data.colors;
+  if (!colors || typeof colors !== 'object') return;
+  for (const token of ['--color-bg-modal', '--color-bg-hover', '--color-border', '--color-border-strong', '--color-fg', '--color-mute', '--color-brand']) {
+    const value = colors[token];
+    if (typeof value === 'string' && CSS.supports('color', value)) document.documentElement.style.setProperty(token, value);
+  }
+});
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && parent !== window) parent.postMessage('aig-intro:dismiss', '*');
+  else if (['ArrowRight', 'PageDown'].includes(event.key)) { event.preventDefault(); next(); }
+  else if (['ArrowLeft', 'PageUp'].includes(event.key)) { event.preventDefault(); prev(); }
+  else if (event.key === 'Home') go(0);
+  else if (event.key === 'End') go(N - 1);
+});
+nextButton.onclick = next;
+previousButton.onclick = prev;
+document.addEventListener('visibilitychange', syncPlayback);
+go(0);
+syncPlayback();
+})();
+</script>
+
+</body></html>
