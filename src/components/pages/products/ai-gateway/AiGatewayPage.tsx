@@ -27,7 +27,7 @@ export default function AiGatewayPage({ locale }: { locale: Locale }) {
       hideEyebrow
       locale={locale}
       preserveActionOrder
-      secondaryActionHref={getAiGatewayManualHref()}
+      secondaryActionHref={getAiGatewayManualHref(locale)}
       secondaryActionLabel={aiGatewayManualLabel[locale]}
       title={copy.cta.title}
     />

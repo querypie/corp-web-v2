@@ -1,5 +1,6 @@
 import type { Locale } from "@/constants/i18n";
 import { getAcpLabNotesCopy } from "@/copy/acpLabNotes";
+import { getAiGatewayManualHref } from "@/features/offerings/routes";
 import {
   demoCategoryConfigs,
   docsCategoryConfigs,
@@ -611,8 +612,13 @@ export function getPublicDetailHref(
 }
 
 const anniversaryOutlinkPattern = /^https:\/\/(?:www\.)?querypie\.(?:com|ai)\/(?:(?:en|ko|ja)\/)?10th\/?$/;
+const aiGatewayManualOutlinkPattern = /^https:\/\/ai-gateway-docs\.querypie\.com(?:\/self-hosted(?:\/(?:ko|ja))?)?\/?$/i;
 
 export function getLocalizedExternalHref(externalUrl: string, locale: Locale) {
+  if (aiGatewayManualOutlinkPattern.test(externalUrl)) {
+    return getAiGatewayManualHref(locale);
+  }
+
   if (!anniversaryOutlinkPattern.test(externalUrl)) {
     return externalUrl;
   }
