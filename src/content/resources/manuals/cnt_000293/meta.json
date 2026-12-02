@@ -20,7 +20,7 @@
     "ja": ""
   },
   "enableDownloadButton": false,
-  "externalUrl": "https://ai-gateway-docs.querypie.com/",
+  "externalUrl": "https://ai-gateway-docs.querypie.com/self-hosted",
   "gatingLevel": "none",
   "hideHeroImage": false,
   "id": "aig-manual",

@@ -8,13 +8,17 @@ import { qevCopy } from "@/copy/qevLocalized";
 import { qlmCopy } from "@/copy/qlmLocalized";
 
 describe("영어·한국어 AI 솔루션", () => {
-  it.each(["en", "ko", "ja"] as const)("%s AIG CTA는 문의 다음에 새 탭에서 열리는 매뉴얼 링크를 표시한다", (locale) => {
+  it.each([
+    ["en", "/self-hosted"],
+    ["ko", "/self-hosted/ko"],
+    ["ja", "/self-hosted/ja"],
+  ] as const)("%s AIG CTA는 문의 다음에 새 탭에서 열리는 매뉴얼 링크를 표시한다", (locale, manualPath) => {
     render(<AiProductPage id="ai-gateway" locale={locale} />);
     const link = screen.getByRole("link", { name: aiProductAction[locale] });
     expect(link).toHaveAttribute("href", `/${locale}/contact-us?inquiry=ai-consulting&product=aig`);
     expect(link).not.toHaveAttribute("target");
     const manual = screen.getByRole("link", { name: aiGatewayManualLabel[locale] });
-    expect(manual).toHaveAttribute("href", "https://ai-gateway-docs.querypie.com/");
+    expect(manual).toHaveAttribute("href", `https://ai-gateway-docs.querypie.com${manualPath}`);
     expect(manual).toHaveAttribute("target", "_blank");
     expect(screen.getAllByRole("link")).toEqual([link, manual]);
   });

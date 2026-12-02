@@ -218,7 +218,19 @@ describe("public content hrefs", () => {
     expect(getLocalizedExternalHref("https://querypie.ai/10th", "ko")).toBe("https://www.querypie.com/ko/10th");
   });
 
-  it("10주년이 아닌 아웃링크는 그대로 반환한다", () => {
+  it.each([
+    ["en", "/self-hosted"],
+    ["ko", "/self-hosted/ko"],
+    ["ja", "/self-hosted/ja"],
+  ] as const)("%s AI Gateway 매뉴얼 링크에 문서 언어 경로를 적용한다", (locale, path) => {
+    const host = "https://ai-gateway-docs.querypie.com";
+
+    expect(getLocalizedExternalHref(`${host}/`, locale)).toBe(`${host}${path}`);
+    expect(getLocalizedExternalHref(`${host}/self-hosted`, locale)).toBe(`${host}${path}`);
+    expect(getLocalizedExternalHref(`${host}/self-hosted/ja/admin/`, locale)).toBe(`${host}/self-hosted/ja/admin/`);
+  });
+
+  it("언어별 경로가 지정되지 않은 아웃링크는 그대로 반환한다", () => {
     const url = "https://example.com/announcement";
     expect(getLocalizedExternalHref(url, "ko")).toBe(url);
   });

@@ -18,6 +18,7 @@ import {
   getLocalizedAuthorName,
   getLocalizedAuthorRole,
   getLocalizedContent,
+  getLocalizedExternalHref,
   getPublicDetailHref,
   getResolvedContentLocale,
   getWriterLabel,
@@ -100,7 +101,7 @@ export default function DocsDetailClientPage({
       ? {
           category: previousLabel,
           href: previousItem.contentType === "outlink"
-            ? previousItem.externalUrl
+            ? getLocalizedExternalHref(previousItem.externalUrl, locale)
             : getPublicDetailHref(section, locale, previousItem.id, previousItem.categorySlug),
           imageSrc: getContentThumbnailSrc(previousItem.imageSrc),
           isExternal: previousItem.contentType === "outlink",
@@ -111,7 +112,7 @@ export default function DocsDetailClientPage({
       ? {
           category: nextLabel,
           href: nextItem.contentType === "outlink"
-            ? nextItem.externalUrl
+            ? getLocalizedExternalHref(nextItem.externalUrl, locale)
             : getPublicDetailHref(section, locale, nextItem.id, nextItem.categorySlug),
           imageSrc: getContentThumbnailSrc(nextItem.imageSrc),
           isExternal: nextItem.contentType === "outlink",

@@ -12,6 +12,7 @@ import {
 import {
   formatPublicDate,
   getLocalizedContent,
+  getLocalizedExternalHref,
   isPublishedContentVisible,
   getPublicDetailHref,
   getPublicListHref,
@@ -68,7 +69,7 @@ export default async function ResourcesPage({ params, searchParams }: DocsPagePr
       ? formatPublicDate(locale, item.dateIso)
       : undefined,
     description: getLocalizedContent(item.summary, locale),
-    href: item.contentType === "outlink" ? item.externalUrl : getPublicDetailHref("resources", locale, item.id, item.categorySlug),
+    href: item.contentType === "outlink" ? getLocalizedExternalHref(item.externalUrl, locale) : getPublicDetailHref("resources", locale, item.id, item.categorySlug),
     imageSrc: item.imageSrc,
     isExternal: item.contentType === "outlink",
     title: getLocalizedContent(item.title, locale),

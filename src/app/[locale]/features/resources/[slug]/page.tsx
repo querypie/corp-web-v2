@@ -17,6 +17,7 @@ import {
   getLocalizedAuthorName,
   getLocalizedAuthorRole,
   getLocalizedContent,
+  getLocalizedExternalHref,
   getResolvedContentLocale,
   isPublishedContentAccessibleInLocale,
   getPublicDetailHref,
@@ -56,7 +57,7 @@ export default async function ResourcesDetailRoute({ params }: DocsDetailRoutePr
   if (currentEntry.categorySlug === "acp-lab-notes" && !currentEntry.visibleLocales.includes(locale)) notFound();
 
   if (currentEntry.contentType === "outlink") {
-    redirect(currentEntry.externalUrl);
+    redirect(getLocalizedExternalHref(currentEntry.externalUrl, locale));
   }
 
   const contentLocale = getResolvedContentLocale(currentEntry, locale);
@@ -73,7 +74,7 @@ export default async function ResourcesDetailRoute({ params }: DocsDetailRoutePr
       ? {
           category: getAdjacentContentLabel("previous", locale),
           href: previousItem.contentType === "outlink"
-            ? previousItem.externalUrl
+            ? getLocalizedExternalHref(previousItem.externalUrl, locale)
             : getPublicDetailHref("resources", locale, previousItem.id, previousItem.categorySlug),
           imageSrc: getContentThumbnailSrc(previousItem.imageSrc),
           isExternal: previousItem.contentType === "outlink",
@@ -84,7 +85,7 @@ export default async function ResourcesDetailRoute({ params }: DocsDetailRoutePr
       ? {
           category: getAdjacentContentLabel("next", locale),
           href: nextItem.contentType === "outlink"
-            ? nextItem.externalUrl
+            ? getLocalizedExternalHref(nextItem.externalUrl, locale)
             : getPublicDetailHref("resources", locale, nextItem.id, nextItem.categorySlug),
           imageSrc: getContentThumbnailSrc(nextItem.imageSrc),
           isExternal: nextItem.contentType === "outlink",
