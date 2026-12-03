@@ -377,7 +377,7 @@
   }
 }
 .entryHeader h3 {
-  max-inline-size: 18em;
+  max-inline-size: 100%;
   font-size: clamp(24px, 3vw, 36px);
   line-height: 1.2;
   font-weight: 600;
@@ -396,6 +396,12 @@
 .page:lang(ja) :is(.introCopy, .entryHeader h3, .entryCopy) {
   word-break: normal;
   line-break: strict;
+}
+@media (min-width: 768px) {
+  .entryHeader h3 {
+    white-space: nowrap;
+    font-size: clamp(16px, 2vw, 24px);
+  }
 }
 .entry[data-align="right"] { text-align: right; }
 .entry[data-align="right"] :is(.entryHeader h3, .entryCopy, .entryPhoto) {

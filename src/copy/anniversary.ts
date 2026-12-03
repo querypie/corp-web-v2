@@ -9,6 +9,7 @@ export const anniversaryHighlightedNames = [
   "데이터 거버넌스",
   "Data governance",
   "データガバナンス",
+  "アクセス制御",
   "ACP AI Pack",
   "AI Gateway",
   "AI 모의해킹 서비스",
@@ -85,7 +86,7 @@ export const anniversaryCopy = {
   ja: {
     metaDescription: "データのアクセス制御から企業向けAIまで。製品やパートナーシップの節目を通して、QueryPieの10年を振り返ります。",
     heroTitle: "QueryPie 10周年",
-    description: "データをもっと簡単に、安全に扱うには？\nお客様とともに答えを探した10年。\n次は、人とAIが安心して働ける未来へ。",
+    description: "データを、もっと簡単に、もっと安全に活用するには。\nお客様とともに答えを探し続けた10年。\nこれからは、人とAIが安心して協働できる未来へ。",
     archive: "私たちの歩み",
     closing: {
       lead: "この10年間、QueryPieとともに歩んでくださった\nすべてのお客様とパートナーの皆様に、心より感謝申し上げます。",
