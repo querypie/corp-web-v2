@@ -1,6 +1,16 @@
 import { publicCategoryPaths } from "@/features/content/publicPathConfig";
 import type { PricingProduct } from "../types";
 
+const mcpAccessControl = {
+  value: "MCPアクセス制御",
+  tone: "danger",
+  description: {
+    before: "AIセキュリティとMCP制御：",
+    link: { label: "QueryPie AI Gateway", offering: "ai-gateway" },
+    after: "に移行",
+  },
+} as const;
+
 // QueryPie ACP アクセス制御プラン (ja): 公開料金カードのデータ。
 export const acpPricingJa: PricingProduct<"acp"> = {
   productKey: "acp",
@@ -20,7 +30,7 @@ export const acpPricingJa: PricingProduct<"acp"> = {
         "システムアクセス制御",
         "Kubernetesアクセス制御",
         { value: "Webアクセス制御", tone: "danger" },
-        "MCPアクセス制御",
+        mcpAccessControl,
         "AI Extensions",
         "申請・承認ワークフロー",
       ],
@@ -37,7 +47,7 @@ export const acpPricingJa: PricingProduct<"acp"> = {
         "システムアクセス制御",
         "Kubernetesアクセス制御",
         { value: "Webアクセス制御", tone: "danger" },
-        "MCPアクセス制御",
+        mcpAccessControl,
         "AI Extensions",
         "申請・承認ワークフロー",
         { type: "divider" },
@@ -59,7 +69,7 @@ export const acpPricingJa: PricingProduct<"acp"> = {
         "システムアクセス制御",
         "Kubernetesアクセス制御",
         "Webアクセス制御",
-        "MCPアクセス制御",
+        mcpAccessControl,
         "AI Extensions",
         "申請・承認ワークフロー",
         { type: "divider" },
