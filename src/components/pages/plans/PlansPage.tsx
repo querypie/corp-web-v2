@@ -1,6 +1,7 @@
 "use client";
 
 import { pageSectionGapClassName, pageXPaddingClassName } from "@/constants/layout";
+import Link from "next/link";
 import { useMemo } from "react";
 import Button from "@/components/ui/Button";
 import { TabLink } from "@/components/ui/Tab";
@@ -10,6 +11,7 @@ import { pricingProductsByLocale, type ComparisonGroup, type ComparisonValue, ty
 import { getLocalePath, type Locale } from "@/constants/i18n";
 import { getPlansPageCopy } from "@/copy/contentPages";
 import { getContactHref } from "@/features/contact/prefill";
+import { getOfferingHref } from "@/features/offerings/routes";
 
 type PlansPageProps = {
   productKey?: "aip" | "acp";
@@ -51,10 +53,11 @@ function PlanSummaryCard({
   description,
   features,
   href,
+  locale,
   name,
   priceLabel,
   tone = "secondary",
-}: PlanCard) {
+}: PlanCard & { locale: Locale }) {
   return (
     /* 상단 플랜 카드 한 장 */
     <article
@@ -83,6 +86,8 @@ function PlanSummaryCard({
               );
             }
 
+            const featureDescription = typeof feature === "string" ? undefined : feature.description;
+
             return (
               <li
                 key={`${typeof feature === "string" ? feature : feature.value}-${index}`}
@@ -94,7 +99,21 @@ function PlanSummaryCard({
                 )}>
                   {typeof feature === "string" || feature.tone !== "danger" ? "✓" : "✕"}
                 </span>
-                <span>{typeof feature === "string" ? feature : feature.value}</span>
+                <span>
+                  {typeof feature === "string" ? feature : feature.value}
+                  {featureDescription ? (
+                    <span className="block type-body-sm text-mute">
+                      {featureDescription.before}
+                      <Link
+                        className="text-brand underline underline-offset-2"
+                        href={getOfferingHref(locale, featureDescription.link.offering)}
+                      >
+                        {featureDescription.link.label}
+                      </Link>
+                      {featureDescription.after}
+                    </span>
+                  ) : null}
+                </span>
               </li>
             );
           })}
@@ -266,6 +285,7 @@ export default function PlansPage({
                     key={`${activeProductKey}-${plan.name}`}
                     {...plan}
                     href={href}
+                    locale={locale}
                   />
                 );
               })}

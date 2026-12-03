@@ -1,5 +1,15 @@
 import type { PricingProduct } from "../types";
 
+const mcpAccessControl = {
+  value: "MCP 액세스 제어",
+  tone: "danger",
+  description: {
+    before: "AI 보안 및 MCP 제어 : ",
+    link: { label: "QueryPie AI Gateway", offering: "ai-gateway" },
+    after: "로 이관",
+  },
+} as const;
+
 // QueryPie ACP 접근 제어 요금 원본 (ko): 공개 플랜 카드 데이터.
 export const acpPricingKo: PricingProduct<"acp"> = {
   productKey: "acp",
@@ -19,7 +29,7 @@ export const acpPricingKo: PricingProduct<"acp"> = {
         "시스템 액세스 제어",
         "Kubernetes 액세스 제어",
         { value: "웹 액세스 제어", tone: "danger" },
-        "MCP 액세스 제어",
+        mcpAccessControl,
         "AI Extensions",
         "요청 및 승인 워크플로우",
       ],
@@ -36,7 +46,7 @@ export const acpPricingKo: PricingProduct<"acp"> = {
         "시스템 액세스 제어",
         "Kubernetes 액세스 제어",
         { value: "웹 액세스 제어", tone: "danger" },
-        "MCP 액세스 제어",
+        mcpAccessControl,
         "AI Extensions",
         "요청 및 승인 워크플로우",
         { type: "divider" },
@@ -58,7 +68,7 @@ export const acpPricingKo: PricingProduct<"acp"> = {
         "시스템 액세스 제어",
         "Kubernetes 액세스 제어",
         "웹 액세스 제어",
-        "MCP 액세스 제어",
+        mcpAccessControl,
         "AI Extensions",
         "요청 및 승인 워크플로우",
         { type: "divider" },

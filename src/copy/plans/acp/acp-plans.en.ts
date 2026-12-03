@@ -1,5 +1,14 @@
 import type { PricingProduct } from "../types";
 
+const mcpAccessControl = {
+  value: "MCP Access Control",
+  tone: "danger",
+  description: {
+    before: "AI Security and MCP Control: Moved to ",
+    link: { label: "QueryPie AI Gateway", offering: "ai-gateway" },
+  },
+} as const;
+
 // QueryPie ACP access control plans (en): public plan cards.
 export const acpPricingEn: PricingProduct<"acp"> = {
   productKey: "acp",
@@ -19,7 +28,7 @@ export const acpPricingEn: PricingProduct<"acp"> = {
         "System Access Control",
         "Kubernetes Access Control",
         { value: "Web Access Control", tone: "danger" },
-        "MCP Access Control",
+        mcpAccessControl,
         "AI Extensions",
         "Request and Approval Workflows",
       ],
@@ -36,7 +45,7 @@ export const acpPricingEn: PricingProduct<"acp"> = {
         "System Access Control",
         "Kubernetes Access Control",
         { value: "Web Access Control", tone: "danger" },
-        "MCP Access Control",
+        mcpAccessControl,
         "AI Extensions",
         "Request and Approval Workflows",
         { type: "divider" },
@@ -58,7 +67,7 @@ export const acpPricingEn: PricingProduct<"acp"> = {
         "System Access Control",
         "Kubernetes Access Control",
         "Web Access Control",
-        "MCP Access Control",
+        mcpAccessControl,
         "AI Extensions",
         "Request and Approval Workflows",
         { type: "divider" },

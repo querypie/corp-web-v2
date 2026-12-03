@@ -1,4 +1,5 @@
 import type { Locale } from "@/constants/i18n";
+import type { OfferingId } from "@/constants/offerings";
 
 export type PricingProductKey = "aip" | "acp";
 
@@ -13,8 +14,14 @@ export type PlanCard = {
   tone?: "primary" | "secondary";
 };
 
-export type PlanFeature = string | ComparisonValue | PlanFeatureDivider;
+export type PlanFeature = string | (ComparisonValue & { description?: PlanFeatureDescription }) | PlanFeatureDivider;
 export type PlanFeatureDivider = { type: "divider" };
+
+type PlanFeatureDescription = {
+  before: string;
+  link: { label: string; offering: OfferingId };
+  after?: string;
+};
 
 export type ComparisonValue = {
   tone?: "danger" | "muted" | "success";
