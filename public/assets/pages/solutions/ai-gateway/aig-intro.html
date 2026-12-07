@@ -53,8 +53,8 @@ body { margin: 0; background: var(--film-edge); color: var(--fg); font-family: v
 }
 
 /* ---------- film scenes: a 3D room with one real screen in it ---------- */
-.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .28s, visibility 0s linear .28s; z-index: 2; overflow: hidden; }
-.scene.active { opacity: 1; visibility: visible; transition: opacity .28s; }
+.scene { position: absolute; inset: 0; z-index: 2; overflow: hidden; animation: scene-in .28s backwards; }
+@keyframes scene-in { from { opacity: 0; } }
 .scene .bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 110%, color-mix(in srgb, var(--glow, var(--gate)) 28%, transparent), transparent 70%), radial-gradient(ellipse 50% 40% at 50% -10%, color-mix(in srgb, var(--glow, var(--gate)) 10%, transparent), transparent 70%), var(--ink); }
 .world { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 50% 50%; }
 .set { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
@@ -203,6 +203,17 @@ body { margin: 0; background: var(--film-edge); color: var(--fg); font-family: v
 .progress button:hover::before { background: var(--color-mute); }
 .progress button[aria-current="step"]::before { width: 8px; height: 8px; background: var(--color-brand); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--color-brand) 40%, transparent); }
 button:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -2px; }
+@media (pointer: coarse) {
+  /* Flatten the scene on touch devices to avoid large iOS compositing surfaces. */
+  .floor, .dust, .spot, .rack, .net, .stage.film .grain { display: none; }
+  .world { perspective: none; }
+  .set, .win { transform-style: flat; }
+  .set { will-change: auto; }
+  .mini { animation: none; transform: translate(var(--x), var(--y)); }
+  .scene.at1 .mini { filter: none; }
+  .win, .mini, .dlg, .drawer { box-shadow: none; }
+  .cursor { filter: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .stage *, .stage *::before, .stage *::after { transition: none !important; animation: none !important; }
 }
@@ -270,6 +281,7 @@ document.documentElement.lang = locale;
 document.title = controls.title;
 const stage = document.getElementById('stage'), viewport = document.getElementById('viewport');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(pointer: coarse)').matches;
 const playbackSpeed = 1.2;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
@@ -541,18 +553,15 @@ function spot(el, x, y, r) { const s = el.querySelector('.spot'); if (!s) return
 function typeIn(node, text, delay) { if (!node) return; node.textContent = ''; [...translate(text)].forEach((ch, i) => later(() => { node.textContent += ch; }, delay + i * (reduce ? 0 : 140))); }
 function countUp(node, from, to, suffix, ms, fmt) {
   if (!node) return; const t0 = performance.now(); fmt = fmt || (v => Math.round(v));
-  const step = now => { const t = reduce ? 1 : clamp((now - t0) * playbackSpeed / ms, 0, 1), e = 1 - Math.pow(1 - t, 3); node.textContent = fmt(from + (to - from) * e) + suffix; if (t < 1) requestAnimationFrame(step); };
+  const step = now => { if (!node.isConnected) return; const t = reduce ? 1 : clamp((now - t0) * playbackSpeed / ms, 0, 1), e = 1 - Math.pow(1 - t, 3); node.textContent = fmt(from + (to - from) * e) + suffix; if (t < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
 
 // ---------- player ----------
 const N = SCENES.length;
 const holder = document.getElementById('scenes');
-const sceneMarkup = SCENES.map(s => room(s.id, s.glow, localizeMarkup(s.build())));
-holder.innerHTML = sceneMarkup.join('');
-const rooms = [...holder.children];
-const sets = rooms.map(el => el.querySelector('.set'));
-const visited = new Set();
+const sceneMarkup = [];
+let activeScene, activeSet;
 const capH = document.getElementById('capH'), capP = document.getElementById('capP'), capK = document.getElementById('capK');
 const progress = document.getElementById('progress');
 const previousButton = document.getElementById('prev'), nextButton = document.getElementById('next');
@@ -592,34 +601,28 @@ function showCaption({ k, h, p }) {
 
 function setBeat(b) {
   beat = b;
-  const sc = SCENES[cur], el = rooms[cur];
+  const sc = SCENES[cur];
   showCaption(sc.caps[b]);
-  el.className = 'scene active at0 ' + Array.from({ length: b }, (_, i) => 'at' + (i + 1)).join(' ');
+  activeScene.className = 'scene at0 ' + Array.from({ length: b }, (_, i) => 'at' + (i + 1)).join(' ');
   hookTimers.forEach(clearTimeout);
   hookTimers = [];
-  sc.on?.(b, el);
+  sc.on?.(b, activeScene);
   Object.assign(camTarget, DEF, sc.cams?.[b]);
-  if (b === 0 || reduce) Object.assign(camNow, camTarget);
+  if (b === 0 || reduce || touch) Object.assign(camNow, camTarget);
   drawCamera(performance.now());
   schedule();
 }
 
 function go(i) {
   const nextIndex = (i + N) % N;
-  if (cur >= 0 && cur !== nextIndex) {
-    rooms[cur].classList.remove('active');
-    indicators[cur].removeAttribute('aria-current');
-  }
+  if (cur >= 0) indicators[cur].removeAttribute('aria-current');
   cur = nextIndex;
-  // Reset any values and cursor state changed by the scene's animations.
-  if (visited.has(cur)) {
-    const previousRoom = rooms[cur];
-    previousRoom.insertAdjacentHTML('afterend', sceneMarkup[cur]);
-    rooms[cur] = previousRoom.nextElementSibling;
-    sets[cur] = rooms[cur].querySelector('.set');
-    previousRoom.remove();
-  }
-  visited.add(cur);
+  const scene = SCENES[cur];
+  // Keep only the current scene in the DOM so hidden scenes cannot allocate layers or run animations.
+  sceneMarkup[cur] ??= room(scene.id, scene.glow, localizeMarkup(scene.build()));
+  holder.innerHTML = sceneMarkup[cur];
+  activeScene = holder.firstElementChild;
+  activeSet = activeScene.querySelector('.set');
   indicators[cur].setAttribute('aria-current', 'step');
   setBeat(0);
 }
@@ -627,11 +630,15 @@ const next = () => go(cur + 1);
 const prev = () => go(cur - 1);
 
 function drawCamera(now) {
-  const set = sets[cur];
+  if (touch) {
+    activeSet.style.transformOrigin = `${camNow.px}px ${camNow.py}px`;
+    activeSet.style.transform = `translate(${800 - camNow.px}px, ${450 - camNow.py}px) scale(${camNow.s})`;
+    return;
+  }
   const t = now / 1000, drift = reduce ? 0 : 1;
   const px = camNow.px + Math.sin(t * .23) * 6 * drift, py = camNow.py + Math.cos(t * .19) * 4 * drift, ry = camNow.ry + Math.sin(t * .17) * 1.2 * drift, rx = camNow.rx + Math.cos(t * .13) * .6 * drift;
-  set.style.transformOrigin = `${px}px ${py}px`;
-  set.style.transform = `translate(${800 - px}px, ${450 - py}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${camNow.s})`;
+  activeSet.style.transformOrigin = `${px}px ${py}px`;
+  activeSet.style.transform = `translate(${800 - px}px, ${450 - py}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${camNow.s})`;
 }
 function frame(now) {
   const dt = clamp((now - last) / 1000, 0, .1);
@@ -642,17 +649,20 @@ function frame(now) {
   frameId = requestAnimationFrame(frame);
 }
 
-const grain = document.createElement('canvas');
-grain.width = grain.height = 160;
-const context = grain.getContext('2d');
-if (context) {
-  const image = context.createImageData(160, 160);
-  for (let i = 0; i < image.data.length; i += 4) {
-    image.data[i] = image.data[i + 1] = image.data[i + 2] = 90 + Math.random() * 110;
-    image.data[i + 3] = 255;
+const grainLayer = document.getElementById('grain');
+if (getComputedStyle(grainLayer).display !== 'none') {
+  const grain = document.createElement('canvas');
+  grain.width = grain.height = 160;
+  const context = grain.getContext('2d');
+  if (context) {
+    const image = context.createImageData(160, 160);
+    for (let i = 0; i < image.data.length; i += 4) {
+      image.data[i] = image.data[i + 1] = image.data[i + 2] = 90 + Math.random() * 110;
+      image.data[i + 3] = 255;
+    }
+    context.putImageData(image, 0, 0);
+    grainLayer.style.backgroundImage = `url(${grain.toDataURL()})`;
   }
-  context.putImageData(image, 0, 0);
-  document.getElementById('grain').style.backgroundImage = `url(${grain.toDataURL()})`;
 }
 
 function schedule() {
@@ -667,7 +677,7 @@ function schedule() {
 function syncPlayback() {
   stage.classList.toggle('paused', document.hidden);
   cancelAnimationFrame(frameId);
-  if (!document.hidden && !reduce) {
+  if (!document.hidden && !reduce && !touch) {
     last = performance.now();
     frameId = requestAnimationFrame(frame);
   }
