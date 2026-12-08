@@ -1,7 +1,10 @@
+import { isLocale } from "@/constants/i18n";
+
 const PUBLIC_LEAD_PATH = "/api/v1/public/leads";
 
 type DeskPieLeadPayload = {
   processType: "LEAD_MS" | "CONTENT_GATING";
+  locale?: unknown;
   requestBody: Record<string, unknown>;
 };
 
@@ -13,6 +16,8 @@ export async function sendDeskPieLead(payload: DeskPieLeadPayload, source: strin
     return;
   }
 
+  const locale = typeof payload.locale === "string" && isLocale(payload.locale) ? payload.locale : undefined;
+
   try {
     const response = await fetch(new URL(PUBLIC_LEAD_PATH, endpoint).toString(), {
       method: "POST",
@@ -20,7 +25,7 @@ export async function sendDeskPieLead(payload: DeskPieLeadPayload, source: strin
         "content-type": "application/json",
         "X-API-KEY": apiKey,
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ ...payload, locale }),
     });
 
     if (!response.ok) {

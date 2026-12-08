@@ -251,6 +251,7 @@ describe("POST /api/downloads/content", () => {
         body: JSON.stringify({
           ...BASE_DOWNLOAD_PAYLOAD,
           contentId: "server-doc",
+          locale: "ja",
           form: {
             company: "QueryPie",
             departmentTitle: "Marketing",
@@ -278,6 +279,7 @@ describe("POST /api/downloads/content", () => {
       );
       const payload = JSON.parse(fetchSpy.mock.calls[0][1]?.body as string);
       expect(payload.processType).toBe("CONTENT_GATING");
+      expect(payload.locale).toBe("ja");
       expect(payload.requestBody.Description).toContain("GatedContentKey: whitepapers:server-doc");
       expect(payload.requestBody.Referrer_URL__c).toBe("https://www.querypie.com/ko/whitepapers/server-doc");
       expect(payload.requestBody.pi__utm_source__c).toBe("newsletter");

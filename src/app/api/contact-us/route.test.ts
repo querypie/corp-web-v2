@@ -220,7 +220,7 @@ describe("POST /api/contact-us", () => {
       stubDeskPieEnv();
       const fetchSpy = mockDeskPieFetch();
 
-      const res = await POST(makeRequest({ ...validBody, phoneNumber: "01012345678" }));
+      const res = await POST(makeRequest({ ...validBody, locale: "ja", phoneNumber: "01012345678" }));
 
       expect(res.status).toBe(200);
       await vi.waitFor(() => {
@@ -236,6 +236,7 @@ describe("POST /api/contact-us", () => {
       });
       const sent = JSON.parse(deskPieCall?.[1]?.body as string);
       expect(sent.processType).toBe("LEAD_MS");
+      expect(sent.locale).toBe("ja");
       expect(sent.requestBody.MobilePhone).toBe("01012345678");
       expect(sent.requestBody.Objective__c).toBe("Request for Product Demo");
       expect(sent.requestBody.Description).toContain("Product: AI Platform QueryPie AIP");
@@ -323,6 +324,13 @@ describe("POST /api/contact-us", () => {
       await POST(makeRequest(validBody));
       const sent = JSON.parse(findDeskPieCall(fetchSpy)?.[1]?.body as string);
       expect(sent.processType).toBe("LEAD_MS");
+    });
+
+    it.each([undefined, "invalid", 123])("폼 언어가 없거나 지원되지 않으면 DeskPie 요청에서 생략한다 (%s)", async (locale) => {
+      const fetchSpy = mockDeskPieFetch();
+      await POST(makeRequest({ ...validBody, locale }));
+      const sent = JSON.parse(findDeskPieCall(fetchSpy)?.[1]?.body as string);
+      expect(sent).not.toHaveProperty("locale");
     });
 
     it("products와 plannedImplementationDate가 Description 필드로 합산된다", async () => {

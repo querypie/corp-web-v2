@@ -141,6 +141,7 @@ export default function ContactForm(props: ContactFormProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          locale,
           firstName: form.firstName,
           lastName: form.lastName,
           email: form.email,

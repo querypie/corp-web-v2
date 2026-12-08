@@ -217,6 +217,7 @@ describe("ContactForm", () => {
     });
 
     const payload = JSON.parse(fetchMock.mock.calls[0][1]?.body as string) as Record<string, unknown>;
+    expect(payload.locale).toBe("en");
     expect(payload.referrerURL).toBe(window.location.href);
   });
 

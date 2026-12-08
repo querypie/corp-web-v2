@@ -215,7 +215,7 @@ function buildDeskPieLeadPayload(
     Object.assign(requestBody, buildLeadUtmFields(payload.utmAttribution));
   }
 
-  return { processType: "CONTENT_GATING" as const, requestBody };
+  return { processType: "CONTENT_GATING" as const, requestBody, locale: payload.locale };
 }
 
 async function validateLeadEmail(form: Record<string, unknown>) {
