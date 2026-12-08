@@ -80,7 +80,7 @@ describe("Footer", () => {
     expect(screen.getByRole("link", { name: "企業向けLLM - QLM" })).toHaveAttribute("href", "/ja/qlm");
     expect(screen.getByRole("link", { name: "社内業務効率化 - AI Crew" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "自社サービスAI化 - AI Dashi" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "AI Gateway (AIG)" })).toHaveAttribute("href", "/ja/ai-gateway");
+    expect(screen.getByRole("link", { name: "AIゲートウェイ - AIG" })).toHaveAttribute("href", "/ja/ai-gateway");
     expect(screen.getByRole("link", { name: "オンプレミスAI - Local LLM" })).toHaveAttribute("href", "/ja/local-llm");
     expect(screen.getByRole("link", { name: "専任エンジニア支援 - FDEサービス" })).toHaveAttribute("href", "/ja/fde-services");
   });

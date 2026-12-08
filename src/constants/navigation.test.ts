@@ -45,8 +45,11 @@ describe("플랫폼과 일본 전용 솔루션", () => {
       `/${locale}/ai-gateway`,
     ]);
     for (const item of getPlatformSubItems(locale)) {
+      expect(item.label.split(" - ")).toHaveLength(2);
       expect(getFooterHref(item.label, locale)).toBe(item.href);
     }
+    expect(getShellMenuCopy(locale).footerSections[0].items)
+      .toEqual(getPlatformSubItems(locale).map((item) => item.label));
   });
 
   it.each([
@@ -189,7 +192,7 @@ describe("getShellMenuCopy", () => {
 
   it("푸터 메뉴를 locale별로 반환한다", () => {
     expect(getShellMenuCopy("ko").footerSections).toEqual([
-      { title: "플랫폼", items: ["접근 제어 플랫폼 (ACP)", "AI 플랫폼 (AIP)", "AI Gateway (AIG)"] },
+      { title: "플랫폼", items: ["접근 제어 플랫폼 - ACP", "AI 플랫폼 - AIP", "AI 게이트웨이 - AIG"] },
       { title: "솔루션", items: ["AI 모의 해킹 서비스", "실시간 번역 - Lingo", "업무 지원 AI 에이전트 - Aru", "기업용 LLM - QLM", "의사결정 AI 모델 - QEV", "AI 전문가 지원 - FDE 서비스"] },
       { title: "데모", items: ["ACP 활용", "AIP 활용"] },
       { title: "리소스", items: ["제품 소개", "용어집", "매뉴얼", "화이트페이퍼", "블로그", "ACP 실습 노트", "고객의 목소리", "이벤트", "ACP 커뮤니티 에디션", "ACP 문서", "AIP 시작하기", "AIP 문서"] },
@@ -197,7 +200,7 @@ describe("getShellMenuCopy", () => {
       { title: "가격 · 플랜", items: ["ACP", "AIP"] },
     ]);
     expect(getShellMenuCopy("ja").footerSections).toEqual([
-      { title: "プラットフォーム", items: ["AIプラットフォーム (AIP)", "アクセス制御プラットフォーム (ACP)", "AI Gateway (AIG)"] },
+      { title: "プラットフォーム", items: ["AIプラットフォーム - AIP", "アクセス制御プラットフォーム - ACP", "AIゲートウェイ - AIG"] },
       { title: "ソリューション", items: ["AI ペネトレーション・ループ", "リアルタイム翻訳 - Lingo", "業務を支援するAIエージェント - Aru", "企業向けLLM - QLM", "意思決定AIモデル - QEV", "オンプレミスAI - Local LLM", "専任エンジニア支援 - FDEサービス", "レガシーシステム刷新 - AS/400・COBOL", "社内業務効率化 - AI Crew", "自社サービスAI化 - AI Dashi"] },
       { title: "デモ", items: ["AIP機能", "ACP機能"] },
       { title: "リソース", items: ["製品紹介", "用語集", "マニュアル", "ホワイトペーパー", "ブログ", "ACP 実習ノート", "お客様の声", "イベント", "AIPを始める", "AIP ドキュメント", "ACP コミュニティエディション", "ACP ドキュメント"] },
@@ -238,13 +241,13 @@ describe("plans navigation", () => {
 
 describe("getFooterHref", () => {
   it("footer solutions 링크도 canonical solutions 경로를 사용한다", () => {
-    expect(getFooterHref("AI Platform (AIP)", "en")).toBe("/en/aip");
-    expect(getFooterHref("접근 제어 플랫폼 (ACP)", "ko")).toBe("/ko/acp");
-    expect(getFooterHref("AIプラットフォーム (AIP)", "ja")).toBe("/ja/aip");
+    expect(getFooterHref("AI Platform - AIP", "en")).toBe("/en/aip");
+    expect(getFooterHref("접근 제어 플랫폼 - ACP", "ko")).toBe("/ko/acp");
+    expect(getFooterHref("AIプラットフォーム - AIP", "ja")).toBe("/ja/aip");
     expect(getFooterHref("社内業務効率化 - AI Crew", "ja")).toBe("/ja/ai-crew");
     expect(getFooterHref("自社サービスAI化 - AI Dashi", "ja")).toBe("/ja/ai-dashi");
     expect(getFooterHref("オンプレミスAI - Local LLM", "ja")).toBe("/ja/local-llm");
-    expect(getFooterHref("AI Gateway (AIG)", "ja")).toBe("/ja/ai-gateway");
+    expect(getFooterHref("AIゲートウェイ - AIG", "ja")).toBe("/ja/ai-gateway");
     expect(getFooterHref("AI ペネトレーション・ループ", "ja")).toBe("/ja/penetration-testing");
     expect(getFooterHref("レガシーシステム刷新 - AS/400・COBOL", "ja")).toBe("/ja/as400-cobol");
     expect(getFooterHref("Workplace Productivity | AI Crew", "en")).toBe("/en/ai-crew");

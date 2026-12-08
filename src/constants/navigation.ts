@@ -12,6 +12,7 @@ import { localLlmMenuLabel } from "@/copy/localLlm";
 import { as400CobolMenuLabel } from "@/copy/as400Cobol";
 import { aiProductsCopy } from "@/copy/aiProducts";
 import { solutionsMenuCopy } from "@/copy/solutionsNavigation";
+import { platformMenuCopy } from "@/copy/platformNavigation";
 import { penetrationTestingMenuLabels } from "@/copy/penetrationTestingMenu";
 
 export type NavigationSubItem = {
@@ -96,18 +97,13 @@ export function getPlatformSubItems(
   locale: string,
   _options: PlatformMenuOptions = {},
 ): NavigationSubItem[] {
-  const copy = {
-    en: ["AI Platform (AIP)", "Access Control Platform (ACP)", "FDE Services", "Data Loss Prevention (DLP)"],
-    ko: ["AI 플랫폼 (AIP)", "접근 제어 플랫폼 (ACP)", "FDE 서비스", "데이터 손실 방지 (DLP)"],
-    ja: ["AIプラットフォーム (AIP)", "アクセス制御プラットフォーム (ACP)", "FDEサービス", "データ損失防止 (DLP)"],
-  }[locale] ?? ["AI Platform (AIP)", "Access Control Platform (ACP)", "FDE Services", "Data Loss Prevention (DLP)"];
+  const copy = platformMenuCopy[locale as Locale] ?? platformMenuCopy.en;
 
   const items = [
-    { label: copy[0], href: getOfferingHref(locale as Locale, "aip") },
-    { label: copy[1], href: getOfferingHref(locale as Locale, "acp") },
+    { label: copy.aip, href: getOfferingHref(locale as Locale, "aip") },
+    { label: copy.acp, href: getOfferingHref(locale as Locale, "acp") },
+    { label: copy.aig, href: getOfferingHref(locale as Locale, "ai-gateway") },
   ];
-
-  items.push({ label: aiProductsCopy[locale as Locale]["ai-gateway"].menuLabel, href: getOfferingHref(locale as Locale, "ai-gateway") });
 
   if (locale === "en" || locale === "ko") {
     [items[0], items[1]] = [items[1], items[0]];
@@ -273,6 +269,8 @@ export function getPrimaryNavHref(item: string, locale: string) {
 }
 
 export function getFooterHref(item: string, locale: string) {
+  const platform = getPlatformSubItems(locale).find((entry) => entry.label === item);
+  if (platform) return platform.href;
   const solution = getSolutionsSubItems(locale, { includeDlpPlatform: true }).find((entry) => entry.label === item);
   if (solution) return solution.href;
   if (["ACP 실습 노트", "ACP Lab Notes", "ACP 実習ノート"].includes(item)) return getCategoryHref(docsCategoryConfigs, "acp-lab-notes", locale as Locale);

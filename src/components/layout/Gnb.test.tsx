@@ -85,7 +85,7 @@ describe("Gnb", () => {
     expect(screen.getAllByRole("link", { name: "意思決定AIモデル - QEV" })).toHaveLength(2);
     expect(screen.getAllByRole("link", { name: "企業向けLLM - QLM" })).toHaveLength(2);
     expect(screen.getAllByRole("link", { name: "専任エンジニア支援 - FDEサービス" })).toHaveLength(2);
-    expect(screen.getAllByRole("link", { name: "AI Gateway (AIG)" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "AIゲートウェイ - AIG" })).toHaveLength(2);
     expect(screen.getAllByRole("link", { name: "オンプレミスAI - Local LLM" })).toHaveLength(2);
     expect(screen.getAllByRole("link", { name: "レガシーシステム刷新 - AS/400・COBOL" })).toHaveLength(2);
   });
@@ -151,7 +151,7 @@ describe("Gnb", () => {
 
     fireEvent.mouseEnter(popoverRoot);
 
-    const item = screen.getByRole("link", { name: "AI Platform (AIP)" });
+    const item = screen.getByRole("link", { name: "AI Platform - AIP" });
     const popover = item.closest(".absolute");
 
     expect(popover).toHaveClass("pointer-events-auto");
