@@ -8,6 +8,7 @@ import { buildLeadUtmFields } from "@/features/utm/attribution";
 import { verifyTurnstileToken } from "@/features/turnstile/verify.server";
 
 type ContactUsBody = {
+  locale?: unknown;
   firstName?: string;
   lastName?: string;
   email?: string;
@@ -151,7 +152,7 @@ export async function POST(request: Request) {
     Object.assign(requestBody, buildLeadUtmFields(utmAttribution));
   }
 
-  after(() => sendDeskPieLead({ requestBody, processType: "LEAD_MS" }, "contact-us"));
+  after(() => sendDeskPieLead({ requestBody, processType: "LEAD_MS", locale: body.locale }, "contact-us"));
 
   // 6. Slack 알림 (best-effort)
   try {
