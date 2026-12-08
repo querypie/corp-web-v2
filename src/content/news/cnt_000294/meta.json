@@ -1,0 +1,28 @@
+{
+  "authorName": "머니투데이",
+  "authorRole": "",
+  "categorySlug": "news",
+  "contentType": "outlink",
+  "dateIso": "2026-12-08",
+  "externalUrl": "https://www.mt.co.kr/stock/2026/12/08/2026120809194416216",
+  "gatingLevel": "none",
+  "id": "querypie-ai-gateway-launch-mt",
+  "imageSrc": "/news/ai-gateway-launch-v2.webp",
+  "relatedIds": [],
+  "section": "news",
+  "sortOrder": 1,
+  "status": "published",
+  "storageId": "cnt_000294",
+  "summary": {
+    "en": "",
+    "ko": "쿼리파이가 기업에서 쓰는 AI 모델과 도구를 연결하고, 프로젝트별 예산과 접근 권한, 사용 이력을 한곳에서 관리할 수 있는 AI 게이트웨이를 출시했습니다.",
+    "ja": ""
+  },
+  "title": {
+    "en": "",
+    "ko": "쿼리파이, 사내 AI 비용·권한 한곳서 관리 ‘AI 게이트웨이’ 출시",
+    "ja": ""
+  },
+  "visibleLocales": ["ko"],
+  "locales": {}
+}

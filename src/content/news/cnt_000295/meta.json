@@ -1,0 +1,33 @@
+{
+  "authorName": "QueryPie",
+  "authorRole": "",
+  "categorySlug": "news",
+  "contentType": "content",
+  "dateIso": "2026-12-08",
+  "externalUrl": "",
+  "gatingLevel": "none",
+  "id": "querypie-ai-gateway-launch",
+  "imageSrc": "/news/ai-gateway-launch-v2.webp",
+  "relatedIds": [],
+  "section": "news",
+  "sortOrder": 1,
+  "status": "published",
+  "storageId": "cnt_000295",
+  "summary": {
+    "en": "QueryPie AI Gateway gives organizations one place to manage AI models and tools, set project budgets and permissions, and review usage and activity.",
+    "ko": "",
+    "ja": ""
+  },
+  "title": {
+    "en": "QueryPie launches AI Gateway to manage enterprise AI spending and access",
+    "ko": "",
+    "ja": ""
+  },
+  "visibleLocales": ["en"],
+  "locales": {
+    "en": {
+      "htmlPath": "src/content/news/cnt_000295/en.html",
+      "jsonPath": "src/content/news/cnt_000295/en.tiptap.json"
+    }
+  }
+}
