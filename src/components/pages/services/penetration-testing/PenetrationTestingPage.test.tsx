@@ -7,6 +7,16 @@ import { pentestDeliverablesCopy } from "@/copy/pentestDeliverables";
 import { pentestCaseStudyCopy } from "@/copy/pentestCaseStudy";
 
 describe("PenetrationTestingPage", () => {
+  it.each([
+    ["ko", "AI 모의 해킹 서비스"],
+    ["en", "AI Penetration Testing Service"],
+    ["ja", "AI ペネトレーション・ループ"],
+  ] as const)("%s 제목과 소개 본문에 새 서비스명을 표시한다", (locale, name) => {
+    render(<PenetrationTestingPage locale={locale} />);
+    const heading = screen.getByRole("heading", { level: 1 });
+    expect(heading).toHaveTextContent(name);
+    expect(heading.parentElement?.querySelector("p")).toHaveTextContent(name);
+  });
   it.each(["ko", "en", "ja"] as const)("%s에서 에이전트 프로세스와 반복 검증을 설명한다", locale => {
     render(<PenetrationTestingPage locale={locale} />);
     const copy = pentestProcessCopy[locale];
@@ -77,7 +87,7 @@ describe("PenetrationTestingPage", () => {
   });
   it("검증 결과와 실제 사례, 가격 없는 일본어 문의 동선을 제공한다", () => {
     render(<PenetrationTestingPage />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("AIが探し、攻撃し、");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("AI ペネトレーション・ループ");
     for (const title of [pentestDeliverablesCopy.ja.title, pentestCaseStudyCopy.ja.title]) {
       expect(screen.getByRole("heading", { name: title, level: 2 })).toBeInTheDocument();
     }
