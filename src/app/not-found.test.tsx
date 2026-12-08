@@ -24,7 +24,7 @@ describe("404 사이트별 화면", () => {
       expect(screen.queryByRole("button", { name: "Change language" })).not.toBeInTheDocument();
       expect(screen.queryByText("価格・プラン")).not.toBeInTheDocument();
       fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-      expect(screen.getAllByRole("link", { name: "AS/400・COBOLモダナイゼーション" }).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole("link", { name: "レガシーシステム刷新 - AS/400・COBOL" }).length).toBeGreaterThan(0);
       expect(screen.queryByRole("link", { name: "English" })).not.toBeInTheDocument();
       expect(screen.queryByRole("link", { name: "한국어" })).not.toBeInTheDocument();
       expect(screen.getByRole("contentinfo")).toHaveTextContent("リソース");

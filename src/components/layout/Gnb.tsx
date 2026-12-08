@@ -329,6 +329,8 @@ export default function Gnb({
                               key={sub.label}
                               className="pressable flex items-center whitespace-nowrap py-1 type-body-md text-fg hover:text-mute"
                               href={sub.href}
+                              target={sub.href.startsWith("https://") ? "_blank" : undefined}
+                              rel={sub.href.startsWith("https://") ? "noreferrer noopener" : undefined}
                               onClick={closeDesktopPopover}
                               onPointerDown={handleDesktopPopoverItemPointerDown}
                             >
@@ -483,6 +485,8 @@ export default function Gnb({
                       key={item.label}
                       className="pressable type-h3 text-fg"
                       href={item.href}
+                      target={item.href.startsWith("https://") ? "_blank" : undefined}
+                      rel={item.href.startsWith("https://") ? "noreferrer noopener" : undefined}
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {item.label}
