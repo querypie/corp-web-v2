@@ -1,10 +1,11 @@
 import type { Locale } from "@/constants/i18n";
 import { penetrationTestingCopy, pentestMockCopy } from "./penetrationTesting";
+import { penetrationTestingMenuLabels } from "./penetrationTestingMenu";
 
 type Copy = typeof penetrationTestingCopy;
 const en: Copy = {
-  metadata: { title: "AI Penetration Testing Services | QueryPie AI", description: "AI explores attack paths and validates vulnerabilities in real services. QueryPie AI supports evidence-based reporting, remediation, and retesting." },
-  hero: { eyebrow: "AI PENTESTING", title: "Find the path.", accent: "Verify the risk.", description: "AI understands your web services and APIs, explores entry points from an attacker’s perspective, and validates vulnerabilities with real requests. Connect discovery to remediation and retesting." },
+  metadata: { title: `${penetrationTestingMenuLabels.en} | QueryPie AI`, description: `${penetrationTestingMenuLabels.en} explores attack paths and validates vulnerabilities in real services, with evidence-based reporting, remediation support, and retesting.` },
+  hero: { eyebrow: "AI PENTESTING", title: penetrationTestingMenuLabels.en, accent: "Verify the risk.", description: `${penetrationTestingMenuLabels.en} understands your web services and APIs, explores entry points from an attacker’s perspective, and validates vulnerabilities with real requests. Connect discovery to remediation and retesting.` },
   exploration: { eyebrow: "01 / AUTONOMOUS EXPLORATION", title: "Explore and validate attack paths", description: "AI forms hypotheses, analyzes responses, and chooses the next test. By combining paths and access conditions, it examines impacts that isolated vulnerability checks can miss.", methods: [
     { label: "SAST", kind: "Static analysis", title: "Find clues in the code", body: "Analyze source code and data flows to identify security flaws." },
     { label: "DAST", kind: "Dynamic analysis", title: "Test the running service", body: "Send requests to live web services and APIs to validate authentication and authorization behavior." },
@@ -37,8 +38,8 @@ const en: Copy = {
 };
 
 const ko: Copy = {
-  metadata: { title: "AI 모의 해킹 서비스 | QueryPie AI", description: "AI가 공격 경로를 탐색하고 실제 서비스의 취약점을 검증합니다. 증거 기반 보고부터 수정 지원·재검증까지 QueryPie AI가 함께합니다." },
-  hero: { eyebrow: "AI PENTESTING", title: "AI가 탐색하고 공격해,", accent: "실제 위험을 검증합니다.", description: "웹 서비스와 API의 구조를 이해하고 공격자 관점에서 침투 경로를 탐색합니다. 실제 요청으로 취약점을 검증하고, 발견부터 수정·재검증까지 연결합니다." },
+  metadata: { title: `${penetrationTestingMenuLabels.ko} | QueryPie AI`, description: `${penetrationTestingMenuLabels.ko}는 공격 경로를 탐색하고 실제 서비스의 취약점을 검증합니다. 증거 기반 보고부터 수정 지원·재검증까지 QueryPie AI가 함께합니다.` },
+  hero: { eyebrow: "AI PENTESTING", title: penetrationTestingMenuLabels.ko, accent: "실제 위험을 검증합니다.", description: `${penetrationTestingMenuLabels.ko}는 웹 서비스와 API의 구조를 이해하고 공격자 관점에서 침투 경로를 탐색합니다. 실제 요청으로 취약점을 검증하고, 발견부터 수정·재검증까지 연결합니다.` },
   exploration: { eyebrow: "01 / AUTONOMOUS EXPLORATION", title: "공격 경로 탐색과 검증", description: "AI가 가설을 세우고 응답을 분석하며 다음 테스트를 선택합니다. 여러 경로와 접근 조건을 조합해 개별 취약점 점검만으로는 놓칠 수 있는 영향까지 검증합니다.", methods: [
     { label: "SAST", kind: "정적 분석", title: "코드에서 단서를 찾습니다", body: "소스코드와 데이터 흐름을 분석해 보안 결함을 확인합니다." },
     { label: "DAST", kind: "동적 분석", title: "실행 중인 서비스에서 검증합니다", body: "운영 중인 웹 서비스와 API에 요청을 보내 실제 응답으로 인증·권한 문제를 검증합니다." },

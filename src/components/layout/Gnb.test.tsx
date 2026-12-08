@@ -12,6 +12,25 @@ vi.mock("next/navigation", () => ({
 
 describe("Gnb", () => {
   it.each([
+    ["en", "Real-time Translation - Lingo", "AI Agent for Work - Aru"],
+    ["ko", "실시간 번역 - Lingo", "업무 지원 AI 에이전트 - Aru"],
+    ["ja", "リアルタイム翻訳 - Lingo", "業務を支援するAIエージェント - Aru"],
+  ])("%s Lingo·Aru는 데스크톱과 모바일에서 아이콘 없이 새 탭으로 연다", (locale, lingo, aru) => {
+    render(<Gnb locale={locale} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    for (const [label, host] of [[lingo, "lingo"], [aru, "aru"]]) {
+      const links = screen.getAllByRole("link", { name: label });
+      expect(links).toHaveLength(2);
+      for (const link of links) {
+        expect(link).toHaveAttribute("href", `https://${host}.querypie.ai/${locale}`);
+        expect(link).toHaveAttribute("target", "_blank");
+        expect(link).toHaveAttribute("rel", "noreferrer noopener");
+        expect(link.querySelector("svg")).toBeNull();
+      }
+    }
+  });
+
+  it.each([
     ["en", "Platform", "Solutions"],
     ["ko", "플랫폼", "솔루션"],
   ])("%s GNB는 AIG를 플랫폼 세 번째에, FDE·DLP를 솔루션에 표시한다", (locale, platformLabel, solutionsLabel) => {
@@ -23,7 +42,7 @@ describe("Gnb", () => {
     ]);
     const solutions = within(nav).getByRole("button", { name: solutionsLabel }).parentElement!;
     expect(within(solutions).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      `/${locale}/penetration-testing`, `/${locale}/qev`, `/${locale}/qlm`, `/${locale}/fde-services`, `/${locale}/dlp`,
+      `/${locale}/penetration-testing`, `https://lingo.querypie.ai/${locale}`, `https://aru.querypie.ai/${locale}`, `/${locale}/qlm`, `/${locale}/qev`, `/${locale}/fde-services`, `/${locale}/dlp`,
     ]);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     for (const item of [...getPlatformSubItems(locale), ...getSolutionsSubItems(locale, { includeDlpPlatform: true })]) {
@@ -59,16 +78,16 @@ describe("Gnb", () => {
     ]);
     const solutions = within(nav).getByRole("button", { name: "ソリューション" }).parentElement!;
     expect(within(solutions).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      "/ja/penetration-testing", "/ja/qev", "/ja/qlm", "/ja/local-llm", "/ja/fde-services", "/ja/as400-cobol", "/ja/ai-crew", "/ja/ai-dashi",
+      "/ja/penetration-testing", "https://lingo.querypie.ai/ja", "https://aru.querypie.ai/ja", "/ja/qlm", "/ja/qev", "/ja/local-llm", "/ja/fde-services", "/ja/as400-cobol", "/ja/ai-crew", "/ja/ai-dashi",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(screen.getAllByRole("link", { name: "ペネトレーションテスト" })).toHaveLength(2);
-    expect(screen.getAllByRole("link", { name: "意思決定AIモデル (QEV)" })).toHaveLength(2);
-    expect(screen.getAllByRole("link", { name: "QueryPie LLM (QLM)" })).toHaveLength(2);
-    expect(screen.getAllByRole("link", { name: "専任エンジニア｜FDEサービス" })).toHaveLength(2);
-    expect(screen.getAllByRole("link", { name: "AI Gateway (AIG)" })).toHaveLength(2);
-    expect(screen.getAllByRole("link", { name: "オンプレミスAI｜Local LLM" })).toHaveLength(2);
-    expect(screen.getAllByRole("link", { name: "AS/400・COBOLモダナイゼーション" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "AI ペネトレーション・ループ" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "意思決定AIモデル - QEV" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "企業向けLLM - QLM" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "専任エンジニア支援 - FDEサービス" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "AIゲートウェイ - AIG" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "オンプレミスAI - Local LLM" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "レガシーシステム刷新 - AS/400・COBOL" })).toHaveLength(2);
   });
 
   beforeEach(() => {
@@ -94,7 +113,7 @@ describe("Gnb", () => {
   it("서버가 전달한 Preview 솔루션 메뉴를 데스크톱과 모바일에 표시한다", () => {
     const { unmount } = render(<Gnb locale="en" />);
 
-    expect(screen.queryByRole("link", { name: "Data Loss Prevention (DLP)" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Data Loss Prevention - DLP" })).not.toBeInTheDocument();
     unmount();
 
     render(
@@ -106,7 +125,7 @@ describe("Gnb", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
 
-    const dlpLinks = screen.getAllByRole("link", { name: "Data Loss Prevention (DLP)" });
+    const dlpLinks = screen.getAllByRole("link", { name: "Data Loss Prevention - DLP" });
     expect(dlpLinks).toHaveLength(2);
     for (const link of dlpLinks) {
       expect(link).toHaveAttribute("href", "/en/dlp");
@@ -132,7 +151,7 @@ describe("Gnb", () => {
 
     fireEvent.mouseEnter(popoverRoot);
 
-    const item = screen.getByRole("link", { name: "AI Platform (AIP)" });
+    const item = screen.getByRole("link", { name: "AI Platform - AIP" });
     const popover = item.closest(".absolute");
 
     expect(popover).toHaveClass("pointer-events-auto");
@@ -160,8 +179,8 @@ describe("Gnb", () => {
     rerender(<Gnb locale="ja" items={["プラットフォーム", "ソリューション", "デモ", "リソース", "会社"]} />);
 
     expect(screen.queryByText("価格・プラン")).not.toBeInTheDocument();
-    expect(screen.getAllByText("社内業務効率化｜AI Crew")).not.toHaveLength(0);
-    expect(screen.getAllByText("自社サービスAI化｜AI Dashi")).not.toHaveLength(0);
+    expect(screen.getAllByText("社内業務効率化 - AI Crew")).not.toHaveLength(0);
+    expect(screen.getAllByText("自社サービスAI化 - AI Dashi")).not.toHaveLength(0);
   });
 
   it("사용자가 선택한 언어를 쿠키에 저장한다", () => {

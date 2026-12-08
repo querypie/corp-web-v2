@@ -11,7 +11,9 @@ import { getPublicCategoryHref } from "@/features/content/publicPaths";
 import { localLlmMenuLabel } from "@/copy/localLlm";
 import { as400CobolMenuLabel } from "@/copy/as400Cobol";
 import { aiProductsCopy } from "@/copy/aiProducts";
-import { penetrationTestingMenuLabel, penetrationTestingMenuLabels } from "@/copy/penetrationTestingMenu";
+import { solutionsMenuCopy } from "@/copy/solutionsNavigation";
+import { platformMenuCopy } from "@/copy/platformNavigation";
+import { penetrationTestingMenuLabels } from "@/copy/penetrationTestingMenu";
 
 export type NavigationSubItem = {
   href: string;
@@ -95,18 +97,13 @@ export function getPlatformSubItems(
   locale: string,
   _options: PlatformMenuOptions = {},
 ): NavigationSubItem[] {
-  const copy = {
-    en: ["AI Platform (AIP)", "Access Control Platform (ACP)", "FDE Services", "Data Loss Prevention (DLP)"],
-    ko: ["AI 플랫폼 (AIP)", "접근 제어 플랫폼 (ACP)", "FDE 서비스", "데이터 손실 방지 (DLP)"],
-    ja: ["AIプラットフォーム (AIP)", "アクセス制御プラットフォーム (ACP)", "FDEサービス", "データ損失防止 (DLP)"],
-  }[locale] ?? ["AI Platform (AIP)", "Access Control Platform (ACP)", "FDE Services", "Data Loss Prevention (DLP)"];
+  const copy = platformMenuCopy[locale as Locale] ?? platformMenuCopy.en;
 
   const items = [
-    { label: copy[0], href: getOfferingHref(locale as Locale, "aip") },
-    { label: copy[1], href: getOfferingHref(locale as Locale, "acp") },
+    { label: copy.aip, href: getOfferingHref(locale as Locale, "aip") },
+    { label: copy.acp, href: getOfferingHref(locale as Locale, "acp") },
+    { label: copy.aig, href: getOfferingHref(locale as Locale, "ai-gateway") },
   ];
-
-  items.push({ label: aiProductsCopy[locale as Locale]["ai-gateway"].menuLabel, href: getOfferingHref(locale as Locale, "ai-gateway") });
 
   if (locale === "en" || locale === "ko") {
     [items[0], items[1]] = [items[1], items[0]];
@@ -119,23 +116,28 @@ export function getSolutionsSubItems(
   locale: string,
   { includeDlpPlatform = false }: PlatformMenuOptions = {},
 ): NavigationSubItem[] {
+  const copy = solutionsMenuCopy[locale as Locale];
+  const externalItems = [
+    { label: copy.lingo, href: `https://lingo.querypie.ai/${locale}` },
+    { label: copy.aru, href: `https://aru.querypie.ai/${locale}` },
+  ];
   if (locale !== "ja") {
     const items = [{
-      label: locale === "ko" ? penetrationTestingMenuLabels.ko : penetrationTestingMenuLabels.en,
+      label: copy["penetration-testing"],
       href: getOfferingHref(locale as Locale, "penetration-testing"),
-    }, {
-      label: aiProductsCopy[locale as Locale].qev.menuLabel,
-      href: getOfferingHref(locale as Locale, "qev"),
-    }, {
-      label: aiProductsCopy[locale as Locale].qlm.menuLabel,
+    }, ...externalItems, {
+      label: copy.qlm,
       href: getOfferingHref(locale as Locale, "qlm"),
     }, {
-      label: locale === "ko" ? "FDE 서비스" : "FDE Services",
+      label: copy.qev,
+      href: getOfferingHref(locale as Locale, "qev"),
+    }, {
+      label: copy["fde-services"],
       href: getOfferingHref(locale as Locale, "fde-services"),
     }];
     if (includeDlpPlatform) {
       items.push({
-        label: locale === "ko" ? "데이터 손실 방지 (DLP)" : "Data Loss Prevention (DLP)",
+        label: solutionsMenuCopy[locale === "ko" ? "ko" : "en"].dlp,
         href: getOfferingHref(locale as Locale, "dlp"),
       });
     }
@@ -143,14 +145,15 @@ export function getSolutionsSubItems(
   }
 
   return [
-    { label: penetrationTestingMenuLabel, href: getOfferingHref(locale, "penetration-testing") },
-    { label: aiProductsCopy.ja.qev.menuLabel, href: getOfferingHref(locale, "qev") },
-    { label: aiProductsCopy.ja.qlm.menuLabel, href: getOfferingHref(locale, "qlm") },
-    { label: localLlmMenuLabel, href: getOfferingHref(locale, "local-llm") },
-    { label: "専任エンジニア｜FDEサービス", href: getOfferingHref(locale as Locale, "fde-services") },
-    { label: as400CobolMenuLabel, href: getOfferingHref(locale, "as400-cobol") },
-    { label: "社内業務効率化｜AI Crew", href: getOfferingHref(locale, "ai-crew") },
-    { label: "自社サービスAI化｜AI Dashi", href: getOfferingHref(locale, "ai-dashi") },
+    { label: copy["penetration-testing"], href: getOfferingHref(locale, "penetration-testing") },
+    ...externalItems,
+    { label: copy.qlm, href: getOfferingHref(locale, "qlm") },
+    { label: copy.qev, href: getOfferingHref(locale, "qev") },
+    { label: solutionsMenuCopy.ja["local-llm"], href: getOfferingHref(locale, "local-llm") },
+    { label: copy["fde-services"], href: getOfferingHref(locale as Locale, "fde-services") },
+    { label: solutionsMenuCopy.ja["as400-cobol"], href: getOfferingHref(locale, "as400-cobol") },
+    { label: solutionsMenuCopy.ja["ai-crew"], href: getOfferingHref(locale, "ai-crew") },
+    { label: solutionsMenuCopy.ja["ai-dashi"], href: getOfferingHref(locale, "ai-dashi") },
   ];
 }
 
@@ -266,6 +269,10 @@ export function getPrimaryNavHref(item: string, locale: string) {
 }
 
 export function getFooterHref(item: string, locale: string) {
+  const platform = getPlatformSubItems(locale).find((entry) => entry.label === item);
+  if (platform) return platform.href;
+  const solution = getSolutionsSubItems(locale, { includeDlpPlatform: true }).find((entry) => entry.label === item);
+  if (solution) return solution.href;
   if (["ACP 실습 노트", "ACP Lab Notes", "ACP 実習ノート"].includes(item)) return getCategoryHref(docsCategoryConfigs, "acp-lab-notes", locale as Locale);
   if (Object.values(trustCenterCopy).some(copy => copy.label === item)) {
     return trustCenterHref;

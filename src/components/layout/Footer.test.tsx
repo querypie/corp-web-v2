@@ -5,6 +5,21 @@ import Footer from "./Footer";
 
 describe("Footer", () => {
   it.each([
+    ["en", "Real-time Translation - Lingo", "AI Agent for Work - Aru"],
+    ["ko", "실시간 번역 - Lingo", "업무 지원 AI 에이전트 - Aru"],
+    ["ja", "リアルタイム翻訳 - Lingo", "業務を支援するAIエージェント - Aru"],
+  ])("%s Lingo·Aru는 외부 링크 아이콘과 함께 새 탭으로 연다", (locale, lingo, aru) => {
+    render(<Footer locale={locale} sections={getShellMenuCopy(locale).footerSections} />);
+    for (const [label, host] of [[lingo, "lingo"], [aru, "aru"]]) {
+      const link = screen.getByRole("link", { name: label });
+      expect(link).toHaveAttribute("href", `https://${host}.querypie.ai/${locale}`);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noreferrer noopener");
+      expect(link.querySelector("svg")).toHaveClass("text-mute");
+    }
+  });
+
+  it.each([
     ["en", "Platform", "Solutions"],
     ["ko", "플랫폼", "솔루션"],
   ])("%s 푸터에서 AIG는 플랫폼에, FDE·DLP는 솔루션에 표시한다", (locale, platformLabel, solutionsLabel) => {
@@ -16,7 +31,7 @@ describe("Footer", () => {
     ]);
     const solutions = screen.getByText(solutionsLabel).parentElement!;
     expect(within(solutions).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      `/${locale}/penetration-testing`, `/${locale}/qev`, `/${locale}/qlm`, `/${locale}/fde-services`, `/${locale}/dlp`,
+      `/${locale}/penetration-testing`, `https://lingo.querypie.ai/${locale}`, `https://aru.querypie.ai/${locale}`, `/${locale}/qlm`, `/${locale}/qev`, `/${locale}/fde-services`, `/${locale}/dlp`,
     ]);
   });
 
@@ -34,7 +49,7 @@ describe("Footer", () => {
     expect(screen.getByText("데모")).toBeInTheDocument();
     expect(screen.getByText("플랫폼")).toBeInTheDocument();
     expect(screen.getByText("솔루션")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "FDE 서비스" })).toHaveAttribute("href", "/ko/fde-services");
+    expect(screen.getByRole("link", { name: "AI 전문가 지원 - FDE 서비스" })).toHaveAttribute("href", "/ko/fde-services");
     expect(screen.getByText("리소스")).toBeInTheDocument();
     expect(screen.queryByText("기능")).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "AIP 활용" })).toHaveAttribute("href", "/ko/demo/aip");
@@ -60,13 +75,13 @@ describe("Footer", () => {
     rerender(<Footer locale="ja" sections={japaneseCopy.footerSections} />);
 
     expect(screen.queryByText("価格・プラン")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "ペネトレーションテスト" })).toHaveAttribute("href", "/ja/penetration-testing");
-    expect(screen.getByRole("link", { name: "意思決定AIモデル (QEV)" })).toHaveAttribute("href", "/ja/qev");
-    expect(screen.getByRole("link", { name: "QueryPie LLM (QLM)" })).toHaveAttribute("href", "/ja/qlm");
-    expect(screen.getByRole("link", { name: "社内業務効率化｜AI Crew" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "自社サービスAI化｜AI Dashi" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "AI Gateway (AIG)" })).toHaveAttribute("href", "/ja/ai-gateway");
-    expect(screen.getByRole("link", { name: "オンプレミスAI｜Local LLM" })).toHaveAttribute("href", "/ja/local-llm");
-    expect(screen.getByRole("link", { name: "専任エンジニア｜FDEサービス" })).toHaveAttribute("href", "/ja/fde-services");
+    expect(screen.getByRole("link", { name: "AI ペネトレーション・ループ" })).toHaveAttribute("href", "/ja/penetration-testing");
+    expect(screen.getByRole("link", { name: "意思決定AIモデル - QEV" })).toHaveAttribute("href", "/ja/qev");
+    expect(screen.getByRole("link", { name: "企業向けLLM - QLM" })).toHaveAttribute("href", "/ja/qlm");
+    expect(screen.getByRole("link", { name: "社内業務効率化 - AI Crew" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "自社サービスAI化 - AI Dashi" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "AIゲートウェイ - AIG" })).toHaveAttribute("href", "/ja/ai-gateway");
+    expect(screen.getByRole("link", { name: "オンプレミスAI - Local LLM" })).toHaveAttribute("href", "/ja/local-llm");
+    expect(screen.getByRole("link", { name: "専任エンジニア支援 - FDEサービス" })).toHaveAttribute("href", "/ja/fde-services");
   });
 });

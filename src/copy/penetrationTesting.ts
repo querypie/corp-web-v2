@@ -2,14 +2,14 @@ import { penetrationTestingMenuLabel } from "./penetrationTestingMenu";
 
 export const penetrationTestingCopy = {
   metadata: {
-    title: `AI ${penetrationTestingMenuLabel} | QueryPie AI`,
-    description: "AIが攻撃経路を探索し、実際のサービスで脆弱性を検証。証拠に基づく報告から修正支援・再検証まで、QueryPie AIが一貫して支援します。",
+    title: `${penetrationTestingMenuLabel} | QueryPie AI`,
+    description: `${penetrationTestingMenuLabel}は、攻撃経路の探索から脆弱性の検証、証拠に基づく報告、修正支援・再検証までをつなぐサービスです。`,
   },
   hero: {
     eyebrow: "AI PENTESTING",
-    title: "AIが探し、攻撃し、",
+    title: penetrationTestingMenuLabel,
     accent: "リスクを確かめる。",
-    description: "WebサービスやAPIの構造を理解し、攻撃者の視点で侵入経路を探索。実際のリクエストで脆弱性を検証し、発見から修正・再検証までつなげます。",
+    description: `${penetrationTestingMenuLabel}は、WebサービスやAPIの構造を理解し、攻撃者の視点で侵入経路を探索します。実際のリクエストで脆弱性を検証し、発見から修正・再検証までつなげます。`,
   },
   exploration: {
     eyebrow: "01 / AUTONOMOUS EXPLORATION",
@@ -93,7 +93,7 @@ export const penetrationTestingCopy = {
 };
 
 export const pentestMockCopy = {
-  label: "AIペネトレーションテストの探索・検証画面サンプル",
+  label: `${penetrationTestingMenuLabel}の探索・検証画面サンプル`,
   title: "探索マップ",
   sample: "検証画面のサンプル",
   running: "検証中",

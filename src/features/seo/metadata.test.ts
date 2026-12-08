@@ -74,7 +74,7 @@ describe("withDynamicOgImage", () => {
   it.each([
     ["ko", "AI Gateway | 기업 AI 연결과 통합 관리 | QueryPie AI", "AI Gateway | 기업 AI 연결과 통합 관리"],
     ["ja", "AI Gateway｜企業のAIサービスを安全につなぐ統合基盤 | QueryPie AI", "AI Gateway｜企業のAIサービスを安全につなぐ統合基盤"],
-    ["en", "AI Penetration Testing Services | QueryPie AI", "AI Penetration Testing Services"],
+    ["en", "AI Penetration Testing Service | QueryPie AI", "AI Penetration Testing Service"],
   ] as const)("%s 공유 제목과 이미지에서 반복 브랜드 접미사를 제거한다", async (locale, title, shareTitle) => {
     const metadata = await withDynamicOgImage(
       { title, alternates: { canonical: `/${locale}/ai-gateway` } },

@@ -207,9 +207,9 @@ export function getContactPageCopy(locale: Locale): ContactPageCopy {
         "파트너십",
       ],
       messageField: {
-        label: "Questions or Additional Information",
+        label: "문의 내용",
         name: "message",
-        placeholder: "Any questions or details you’d like to share?",
+        placeholder: "궁금한 점이나 추가로 전달할 내용을 입력해 주세요.",
         required: true,
       },
       consentLabel: "QueryPie의 뉴스, 이벤트, 제품 정보를 받아보겠습니다.",

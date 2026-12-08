@@ -13,6 +13,31 @@ import {
 } from "./navigation";
 
 describe("플랫폼과 일본 전용 솔루션", () => {
+  it.each([
+    ["ko", "AI 모의 해킹 서비스"],
+    ["ja", "AI ペネトレーション・ループ"],
+    ["en", "AI Penetration Testing Service"],
+  ])("%s 모의 해킹 메뉴에 AI 서비스명을 표시한다", (locale, label) => {
+    expect(getSolutionsSubItems(locale)[0]).toEqual({
+      label,
+      href: `/${locale}/penetration-testing`,
+    });
+  });
+
+  it.each(["en", "ko", "ja"])("%s 솔루션은 설명과 이름을 대시로 구분하고 푸터도 같은 주소로 연결한다", (locale) => {
+    const items = getSolutionsSubItems(locale, { includeDlpPlatform: true });
+    for (const item of items) {
+      if (!item.href.endsWith("/penetration-testing")) {
+        const parts = item.label.split(" - ");
+        expect(parts).toHaveLength(2);
+        expect(parts.every((part) => part.trim().length > 0)).toBe(true);
+      }
+      expect(getFooterHref(item.label, locale)).toBe(item.href);
+    }
+    expect(getShellMenuCopy(locale, { includeDlpPlatform: true }).footerSections[1].items)
+      .toEqual(items.map((item) => item.label));
+  });
+
   it.each(["en", "ko", "ja"])("%s 플랫폼은 언어별 제품 순서로 연결한다", (locale) => {
     expect(getPlatformSubItems(locale).map((item) => item.href)).toEqual([
       `/${locale}/${locale === "ja" ? "aip" : "acp"}`,
@@ -20,13 +45,16 @@ describe("플랫폼과 일본 전용 솔루션", () => {
       `/${locale}/ai-gateway`,
     ]);
     for (const item of getPlatformSubItems(locale)) {
+      expect(item.label.split(" - ")).toHaveLength(2);
       expect(getFooterHref(item.label, locale)).toBe(item.href);
     }
+    expect(getShellMenuCopy(locale).footerSections[0].items)
+      .toEqual(getPlatformSubItems(locale).map((item) => item.label));
   });
 
   it.each([
-    ["en", "Data Loss Prevention (DLP)"],
-    ["ko", "데이터 손실 방지 (DLP)"],
+    ["en", "Data Loss Prevention - DLP"],
+    ["ko", "데이터 손실 방지 - DLP"],
   ])("%s Preview 메뉴에는 DLP 제품 소개를 추가한다", (locale, label) => {
     const items = getSolutionsSubItems(locale, { includeDlpPlatform: true });
 
@@ -35,7 +63,7 @@ describe("플랫폼과 일본 전용 솔루션", () => {
     expect(getPlatformSubItems(locale, { includeDlpPlatform: true }).map((item) => item.href))
       .not.toContain(`/${locale}/dlp`);
     expect(getSolutionsSubItems(locale).map((item) => item.href))
-      .toEqual([`/${locale}/penetration-testing`, `/${locale}/qev`, `/${locale}/qlm`, `/${locale}/fde-services`]);
+      .toEqual([`/${locale}/penetration-testing`, `https://lingo.querypie.ai/${locale}`, `https://aru.querypie.ai/${locale}`, `/${locale}/qlm`, `/${locale}/qev`, `/${locale}/fde-services`]);
   });
 
   it("일본어 Preview 메뉴와 푸터에서는 DLP 제품 소개를 숨긴다", () => {
@@ -48,20 +76,20 @@ describe("플랫폼과 일본 전용 솔루션", () => {
       .not.toContain("データ損失防止 (DLP)");
   });
 
-  it("세 언어의 솔루션과 푸터에서 모의 해킹 다음에 QEV·QLM을 표시한다", () => {
+  it("세 언어의 솔루션과 푸터에서 Lingo·Aru 다음에 QLM·QEV를 표시한다", () => {
     for (const [locale, labels] of [
-      ["en", ["Decision AI Model (QEV)", "QueryPie LLM (QLM)"]],
-      ["ko", ["의사결정 AI 모델 (QEV)", "QueryPie LLM (QLM)"]],
-      ["ja", ["意思決定AIモデル (QEV)", "QueryPie LLM (QLM)"]],
+      ["en", ["Decision AI Model - QEV", "Enterprise LLM - QLM"]],
+      ["ko", ["의사결정 AI 모델 - QEV", "기업용 LLM - QLM"]],
+      ["ja", ["意思決定AIモデル - QEV", "企業向けLLM - QLM"]],
     ] as const) {
       const items = getSolutionsSubItems(locale);
-      expect(items.slice(1, 3)).toEqual([
-        { label: labels[0], href: `/${locale}/qev` },
+      expect(items.slice(3, 5)).toEqual([
         { label: labels[1], href: `/${locale}/qlm` },
+        { label: labels[0], href: `/${locale}/qev` },
       ]);
       const footerItems = getShellMenuCopy(locale).footerSections[1].items;
-      expect(footerItems.slice(1, 3)).toEqual(labels);
-      for (const item of items.slice(1, 3)) {
+      expect(footerItems.slice(3, 5)).toEqual([labels[1], labels[0]]);
+      for (const item of items.slice(1, 5)) {
         expect(getFooterHref(item.label, locale)).toBe(item.href);
       }
     }
@@ -69,14 +97,16 @@ describe("플랫폼과 일본 전용 솔루션", () => {
 
   it("일본어 솔루션은 모의 해킹을 첫 메뉴로 표시한다", () => {
     expect(getSolutionsSubItems("ja")).toEqual([
-      { label: "ペネトレーションテスト", href: "/ja/penetration-testing" },
-      { label: "意思決定AIモデル (QEV)", href: "/ja/qev" },
-      { label: "QueryPie LLM (QLM)", href: "/ja/qlm" },
-      { label: "オンプレミスAI｜Local LLM", href: "/ja/local-llm" },
-      { label: "専任エンジニア｜FDEサービス", href: "/ja/fde-services" },
-      { label: "AS/400・COBOLモダナイゼーション", href: "/ja/as400-cobol" },
-      { label: "社内業務効率化｜AI Crew", href: "/ja/ai-crew" },
-      { label: "自社サービスAI化｜AI Dashi", href: "/ja/ai-dashi" },
+      { label: "AI ペネトレーション・ループ", href: "/ja/penetration-testing" },
+      { label: "リアルタイム翻訳 - Lingo", href: "https://lingo.querypie.ai/ja" },
+      { label: "業務を支援するAIエージェント - Aru", href: "https://aru.querypie.ai/ja" },
+      { label: "企業向けLLM - QLM", href: "/ja/qlm" },
+      { label: "意思決定AIモデル - QEV", href: "/ja/qev" },
+      { label: "オンプレミスAI - Local LLM", href: "/ja/local-llm" },
+      { label: "専任エンジニア支援 - FDEサービス", href: "/ja/fde-services" },
+      { label: "レガシーシステム刷新 - AS/400・COBOL", href: "/ja/as400-cobol" },
+      { label: "社内業務効率化 - AI Crew", href: "/ja/ai-crew" },
+      { label: "自社サービスAI化 - AI Dashi", href: "/ja/ai-dashi" },
     ]);
   });
 });
@@ -162,16 +192,16 @@ describe("getShellMenuCopy", () => {
 
   it("푸터 메뉴를 locale별로 반환한다", () => {
     expect(getShellMenuCopy("ko").footerSections).toEqual([
-      { title: "플랫폼", items: ["접근 제어 플랫폼 (ACP)", "AI 플랫폼 (AIP)", "AI Gateway (AIG)"] },
-      { title: "솔루션", items: ["모의 해킹 서비스", "의사결정 AI 모델 (QEV)", "QueryPie LLM (QLM)", "FDE 서비스"] },
+      { title: "플랫폼", items: ["접근 제어 플랫폼 - ACP", "AI 플랫폼 - AIP", "AI 게이트웨이 - AIG"] },
+      { title: "솔루션", items: ["AI 모의 해킹 서비스", "실시간 번역 - Lingo", "업무 지원 AI 에이전트 - Aru", "기업용 LLM - QLM", "의사결정 AI 모델 - QEV", "AI 전문가 지원 - FDE 서비스"] },
       { title: "데모", items: ["ACP 활용", "AIP 활용"] },
       { title: "리소스", items: ["제품 소개", "용어집", "매뉴얼", "화이트페이퍼", "블로그", "ACP 실습 노트", "고객의 목소리", "이벤트", "ACP 커뮤니티 에디션", "ACP 문서", "AIP 시작하기", "AIP 문서"] },
       { title: "회사", items: ["회사 소개", "인증", "Trust Center", "뉴스", "문의하기"] },
       { title: "가격 · 플랜", items: ["ACP", "AIP"] },
     ]);
     expect(getShellMenuCopy("ja").footerSections).toEqual([
-      { title: "プラットフォーム", items: ["AIプラットフォーム (AIP)", "アクセス制御プラットフォーム (ACP)", "AI Gateway (AIG)"] },
-      { title: "ソリューション", items: ["ペネトレーションテスト", "意思決定AIモデル (QEV)", "QueryPie LLM (QLM)", "オンプレミスAI｜Local LLM", "専任エンジニア｜FDEサービス", "AS/400・COBOLモダナイゼーション", "社内業務効率化｜AI Crew", "自社サービスAI化｜AI Dashi"] },
+      { title: "プラットフォーム", items: ["AIプラットフォーム - AIP", "アクセス制御プラットフォーム - ACP", "AIゲートウェイ - AIG"] },
+      { title: "ソリューション", items: ["AI ペネトレーション・ループ", "リアルタイム翻訳 - Lingo", "業務を支援するAIエージェント - Aru", "企業向けLLM - QLM", "意思決定AIモデル - QEV", "オンプレミスAI - Local LLM", "専任エンジニア支援 - FDEサービス", "レガシーシステム刷新 - AS/400・COBOL", "社内業務効率化 - AI Crew", "自社サービスAI化 - AI Dashi"] },
       { title: "デモ", items: ["AIP機能", "ACP機能"] },
       { title: "リソース", items: ["製品紹介", "用語集", "マニュアル", "ホワイトペーパー", "ブログ", "ACP 実習ノート", "お客様の声", "イベント", "AIPを始める", "AIP ドキュメント", "ACP コミュニティエディション", "ACP ドキュメント"] },
       { title: "会社", items: ["会社概要", "認証", "Trust Center", "ニュース", "お問い合わせ"] },
@@ -184,8 +214,8 @@ describe("getShellMenuCopy", () => {
       includeDlpPlatform: true,
     }).footerSections[1];
 
-    expect(publicPlatformSection.items).not.toContain("Data Loss Prevention (DLP)");
-    expect(previewPlatformSection.items).toContain("Data Loss Prevention (DLP)");
+    expect(publicPlatformSection.items).not.toContain("Data Loss Prevention - DLP");
+    expect(previewPlatformSection.items).toContain("Data Loss Prevention - DLP");
   });
 });
 
@@ -211,15 +241,15 @@ describe("plans navigation", () => {
 
 describe("getFooterHref", () => {
   it("footer solutions 링크도 canonical solutions 경로를 사용한다", () => {
-    expect(getFooterHref("AI Platform (AIP)", "en")).toBe("/en/aip");
-    expect(getFooterHref("접근 제어 플랫폼 (ACP)", "ko")).toBe("/ko/acp");
-    expect(getFooterHref("AIプラットフォーム (AIP)", "ja")).toBe("/ja/aip");
-    expect(getFooterHref("社内業務効率化｜AI Crew", "ja")).toBe("/ja/ai-crew");
-    expect(getFooterHref("自社サービスAI化｜AI Dashi", "ja")).toBe("/ja/ai-dashi");
-    expect(getFooterHref("オンプレミスAI｜Local LLM", "ja")).toBe("/ja/local-llm");
-    expect(getFooterHref("AI Gateway (AIG)", "ja")).toBe("/ja/ai-gateway");
-    expect(getFooterHref("ペネトレーションテスト", "ja")).toBe("/ja/penetration-testing");
-    expect(getFooterHref("AS/400・COBOLモダナイゼーション", "ja")).toBe("/ja/as400-cobol");
+    expect(getFooterHref("AI Platform - AIP", "en")).toBe("/en/aip");
+    expect(getFooterHref("접근 제어 플랫폼 - ACP", "ko")).toBe("/ko/acp");
+    expect(getFooterHref("AIプラットフォーム - AIP", "ja")).toBe("/ja/aip");
+    expect(getFooterHref("社内業務効率化 - AI Crew", "ja")).toBe("/ja/ai-crew");
+    expect(getFooterHref("自社サービスAI化 - AI Dashi", "ja")).toBe("/ja/ai-dashi");
+    expect(getFooterHref("オンプレミスAI - Local LLM", "ja")).toBe("/ja/local-llm");
+    expect(getFooterHref("AIゲートウェイ - AIG", "ja")).toBe("/ja/ai-gateway");
+    expect(getFooterHref("AI ペネトレーション・ループ", "ja")).toBe("/ja/penetration-testing");
+    expect(getFooterHref("レガシーシステム刷新 - AS/400・COBOL", "ja")).toBe("/ja/as400-cobol");
     expect(getFooterHref("Workplace Productivity | AI Crew", "en")).toBe("/en/ai-crew");
     expect(getFooterHref("AI for Your Service | AI Dashi", "en")).toBe("/en/ai-dashi");
     expect(getFooterHref("사내 업무 효율화 | AI Crew", "ko")).toBe("/ko/ai-crew");
