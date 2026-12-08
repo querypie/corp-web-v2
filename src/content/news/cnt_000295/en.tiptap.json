@@ -1,0 +1,12 @@
+{
+  "type": "doc",
+  "content": [
+    { "type": "paragraph", "content": [{ "type": "text", "text": "QueryPie launched QueryPie AI Gateway on December 8, 2026, giving organizations a single place to connect AI models and tools, set budgets and access rules for each project, and review activity." }] },
+    { "type": "heading", "attrs": { "level": 2 }, "content": [{ "type": "text", "text": "Set project budgets while teams keep their tools" }] },
+    { "type": "paragraph", "content": [{ "type": "text", "text": "When teams manage their own provider accounts and API keys, administrators can struggle to see which models are in use and where costs are coming from. With AI Gateway, teams can keep using tools such as Claude Code, Codex, and Cursor. Administrators decide which models and tools each project can use and set spending limits. The gateway blocks requests that exceed those limits, and administrators can manage provider credentials without distributing individual API keys." }] },
+    { "type": "paragraph", "content": [{ "type": "text", "text": "AI Gateway connects to OpenAI, Anthropic, Google Gemini, Amazon Bedrock, and locally hosted language models. Teams can switch models through configuration without changing application code." }] },
+    { "type": "heading", "attrs": { "level": 2 }, "content": [{ "type": "text", "text": "Control which tools AI agents can call" }] },
+    { "type": "paragraph", "content": [{ "type": "text", "text": "Administrators can register Model Context Protocol (MCP) servers centrally and allow specific tools for each project. The gateway records which tools were called and when. Organizations that connect QueryPie Access Control Platform (ACP) can also enforce existing access policies when AI agents request internal data. AI Gateway supports data loss prevention controls and on-premises deployment." }] },
+    { "type": "paragraph", "content": [{ "type": "text", "text": "Visit the " }, { "type": "text", "marks": [{ "type": "link", "attrs": { "href": "/en/ai-gateway" } }], "text": "QueryPie AI Gateway product page" }, { "type": "text", "text": " to learn more." }] }
+  ]
+}
