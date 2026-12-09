@@ -11,12 +11,10 @@ export type AiGatewayLicenseContactField = {
 export type AiGatewayLicensePlanKey = "community" | "standard" | "enterprise";
 
 export type AiGatewayLicenseSeatRule = {
-  helper: string;
+  fixed?: number;
   max?: number;
   min?: number;
-  placeholder: string;
   required: boolean;
-  step: number;
 };
 
 export type AiGatewayLicenseInstallationIdRule = {
@@ -67,7 +65,6 @@ export type AiGatewayLicensePageCopy = {
   privacyTermsLabel: string;
   privacyText: string;
   seatLimitLabel: string;
-  seatsLabel: string;
   selectedPlanLabel: string;
   submitLabel: string;
   submittingLabel: string;
@@ -95,9 +92,7 @@ const licensePlans = {
         required: true,
         min: 1,
         max: 5,
-        step: 1,
-        placeholder: "e.g., 5",
-        helper: "Community licenses support up to 5 users.",
+        fixed: 5,
       },
     },
     standard: {
@@ -112,9 +107,6 @@ const licensePlans = {
       seats: {
         required: true,
         min: 10,
-        step: 1,
-        placeholder: "e.g., 10",
-        helper: "Standard licenses start at 10 users.",
       },
     },
     enterprise: {
@@ -129,9 +121,6 @@ const licensePlans = {
       seats: {
         required: true,
         min: 1,
-        step: 1,
-        placeholder: "e.g., 100",
-        helper: "Enterprise licenses support a flexible number of users.",
       },
     },
   },
@@ -152,9 +141,7 @@ const licensePlans = {
         required: true,
         min: 1,
         max: 5,
-        step: 1,
-        placeholder: "예: 5",
-        helper: "커뮤니티 라이선스는 최대 5명까지 사용할 수 있습니다.",
+        fixed: 5,
       },
     },
     standard: {
@@ -169,9 +156,6 @@ const licensePlans = {
       seats: {
         required: true,
         min: 10,
-        step: 1,
-        placeholder: "예: 10",
-        helper: "스탠다드 라이선스는 최소 10명부터 시작합니다.",
       },
     },
     enterprise: {
@@ -186,9 +170,6 @@ const licensePlans = {
       seats: {
         required: true,
         min: 1,
-        step: 1,
-        placeholder: "예: 100",
-        helper: "엔터프라이즈 라이선스는 사용자 수를 유연하게 협의할 수 있습니다.",
       },
     },
   },
@@ -209,9 +190,7 @@ const licensePlans = {
         required: true,
         min: 1,
         max: 5,
-        step: 1,
-        placeholder: "例: 5",
-        helper: "コミュニティライセンスは最大5名まで利用できます。",
+        fixed: 5,
       },
     },
     standard: {
@@ -226,9 +205,6 @@ const licensePlans = {
       seats: {
         required: true,
         min: 10,
-        step: 1,
-        placeholder: "例: 10",
-        helper: "スタンダードライセンスは最小10名から開始します。",
       },
     },
     enterprise: {
@@ -243,9 +219,6 @@ const licensePlans = {
       seats: {
         required: true,
         min: 1,
-        step: 1,
-        placeholder: "例: 100",
-        helper: "エンタープライズライセンスはユーザー数を柔軟に協議できます。",
       },
     },
   },
@@ -347,7 +320,6 @@ export function getAiGatewayLicensePageCopy(locale: Locale): AiGatewayLicensePag
       selectedPlanLabel: "Selected plan",
       seatLimitLabel: "User limit",
       featureLimitLabel: "Feature limits",
-      seatsLabel: "Seats",
       notesLabel: "Notes",
       notesPlaceholder:
         "Tell us about your deployment, timeline, or anything else we should know.",
@@ -434,7 +406,6 @@ export function getAiGatewayLicensePageCopy(locale: Locale): AiGatewayLicensePag
       selectedPlanLabel: "선택한 플랜",
       seatLimitLabel: "사용자 수",
       featureLimitLabel: "기능 제한",
-      seatsLabel: "좌석 수",
       notesLabel: "추가 요청 사항",
       notesPlaceholder:
         "배포 환경, 도입 일정 등 담당팀이 참고할 내용을 입력해 주세요.",
@@ -521,7 +492,6 @@ export function getAiGatewayLicensePageCopy(locale: Locale): AiGatewayLicensePag
       selectedPlanLabel: "選択したプラン",
       seatLimitLabel: "ユーザー数",
       featureLimitLabel: "機能制限",
-      seatsLabel: "シート数",
       notesLabel: "ご要望・補足",
       notesPlaceholder:
         "デプロイ環境やご導入予定時期など、担当チームへの補足事項をご入力ください。",

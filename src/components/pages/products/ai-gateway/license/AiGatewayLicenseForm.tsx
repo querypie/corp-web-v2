@@ -9,10 +9,7 @@ import {
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Textarea from "@/components/ui/Textarea";
-import type {
-  AiGatewayLicensePageCopy,
-  AiGatewayLicensePlan,
-} from "@/copy/aiGatewayLicense";
+import type { AiGatewayLicensePageCopy } from "@/copy/aiGatewayLicense";
 import type { Locale } from "@/constants/i18n";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
@@ -22,21 +19,8 @@ function createInitialValues(copy: AiGatewayLicensePageCopy): FormValues {
   return {
     ...Object.fromEntries(copy.contactFields.map((field) => [field.name, ""])),
     installationId: "",
-    seats: "",
     notes: "",
   };
-}
-
-function isSeatValueValid(value: string, plan: AiGatewayLicensePlan) {
-  if (!value.trim()) return !plan.seats.required;
-
-  const seats = Number(value);
-
-  if (!Number.isInteger(seats)) return false;
-  if (plan.seats.min !== undefined && seats < plan.seats.min) return false;
-  if (plan.seats.max !== undefined && seats > plan.seats.max) return false;
-
-  return true;
 }
 
 export default function AiGatewayLicenseForm({
@@ -52,18 +36,16 @@ export default function AiGatewayLicenseForm({
   const [errorMessage, setErrorMessage] = useState("");
   const plan = copy.licensePlans.community;
   const installationRule = plan.installationId;
-  const seats = plan.seats;
 
   const canSubmit = useMemo(() => {
     const contactReady = copy.contactFields.every(
       (field) => !field.required || Boolean(formValues[field.name]?.trim()),
     );
     const licenseReady =
-      (!installationRule.required || Boolean(formValues.installationId?.trim())) &&
-      isSeatValueValid(formValues.seats ?? "", plan);
+      !installationRule.required || Boolean(formValues.installationId?.trim());
 
     return contactReady && licenseReady;
-  }, [copy.contactFields, formValues, installationRule.required, plan]);
+  }, [copy.contactFields, formValues, installationRule.required]);
 
   function updateValue(name: string, value: string) {
     setFormValues((current) => ({ ...current, [name]: value }));
@@ -192,28 +174,6 @@ export default function AiGatewayLicenseForm({
               ))}
             </ul>
           </div>
-        </div>
-
-        <div className="flex w-full flex-col gap-[10px]">
-          <FieldLabel label={copy.seatsLabel} required={seats.required} />
-          <Input
-            aria-describedby="ai-gateway-license-seats-helper"
-            aria-label={copy.seatsLabel}
-            className="w-full"
-            inputMode="numeric"
-            max={seats.max}
-            min={seats.min}
-            name="seats"
-            onChange={(event) => updateValue("seats", event.target.value)}
-            placeholder={seats.placeholder}
-            required={seats.required}
-            step={seats.step}
-            type="number"
-            value={formValues.seats}
-          />
-          <p className="m-0 type-body-sm text-mute" id="ai-gateway-license-seats-helper">
-            {seats.helper}
-          </p>
         </div>
 
         <div className="flex w-full flex-col gap-[10px]">

@@ -52,29 +52,21 @@ describe("AiGatewayLicenseForm", () => {
     expect(screen.getByText("Up to 20 MCP servers")).toBeInTheDocument();
 
     const installationId = screen.getByRole("textbox", { name: "Installation ID" });
-    const seats = screen.getByRole("spinbutton", { name: "Seats" });
 
     expect(installationId).toBeRequired();
-    expect(seats).toBeRequired();
-    expect(seats).toHaveAttribute("max", "5");
+    expect(screen.queryByRole("spinbutton")).not.toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "First Name" })).toBeRequired();
     expect(screen.getByRole("button", { name: "Submit request" })).toBeDisabled();
   });
 
-  it("only enables submission when the contact, installation, and seat values are valid", async () => {
+  it("only enables submission when the contact and installation details are valid", async () => {
     const user = userEvent.setup();
     renderForm();
 
     await fillContactFields(user);
-    await fillInstallationId(user);
-
-    const seats = screen.getByRole("spinbutton", { name: "Seats" });
-
-    await user.type(seats, "6");
     expect(screen.getByRole("button", { name: "Submit request" })).toBeDisabled();
 
-    await user.clear(seats);
-    await user.type(seats, "5");
+    await fillInstallationId(user);
 
     expect(screen.getByRole("button", { name: "Submit request" })).toBeEnabled();
   });
@@ -85,7 +77,6 @@ describe("AiGatewayLicenseForm", () => {
 
     await fillContactFields(user);
     await fillInstallationId(user);
-    await user.type(screen.getByRole("spinbutton", { name: "Seats" }), "5");
     await user.click(screen.getByRole("button", { name: "Submit request" }));
 
     expect(
@@ -118,7 +109,6 @@ describe("AiGatewayLicenseForm", () => {
 
     await fillContactFields(user);
     await fillInstallationId(user);
-    await user.type(screen.getByRole("spinbutton", { name: "Seats" }), "5");
     await user.click(screen.getByRole("button", { name: "Submit request" }));
 
     expect(await screen.findByText("License service is unavailable.")).toBeInTheDocument();

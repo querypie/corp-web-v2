@@ -9,7 +9,7 @@
 | DeskPie 발급 API | `POST /api/v1/public/aig-test-licenses` |
 | DeskPie 발급 클라이언트 | `src/features/ai-gateway-license/deskpie-license-service.ts` |
 
-Community는 설치 ID와 좌석(1–5)이 필수이고, 신청 시 서버가 DeskPie AIG Test License API를 호출한다. Standard·Enterprise는 이 화면에서 폼을 제공하지 않고 `/contact-us?inquiry=pricing&product=aig`로 안내한다. Standard·Enterprise의 발급·Slack 핸드오프는 구현 범위에 포함하지 않는다.
+Community는 설치 ID만 필수이며, 좌석은 입력받지 않고 5로 고정해 DeskPie AIG Test License API를 호출한다. Standard·Enterprise는 이 화면에서 폼을 제공하지 않고 `/contact-us?inquiry=pricing&product=aig`로 안내한다. Standard·Enterprise의 발급·Slack 핸드오프는 구현 범위에 포함하지 않는다.
 
 Plans의 QueryPie AIG 탭에서 Community는 설치 문서 quickstart(영문 `/self-hosted/install/quickstart/`, 한국어·일본어 `/self-hosted/{ko|ja}/install/quickstart/`)로, Standard·Enterprise는 Contact us로 이동한다. 설치 문서의 License 행과 bootstrap 2단계에서 이 신청 화면으로 오는 링크를 제공한다.
 

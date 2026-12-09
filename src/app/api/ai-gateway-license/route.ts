@@ -102,7 +102,9 @@ export async function POST(request: Request) {
     typeof body.seats === "number" ? String(body.seats) : text(body.seats);
   let seats: number | undefined;
 
-  if (!seatsText) {
+  if (plan.seats.fixed !== undefined) {
+    seats = plan.seats.fixed;
+  } else if (!seatsText) {
     if (plan.seats.required) return invalidRequest();
   } else {
     seats = Number(seatsText);

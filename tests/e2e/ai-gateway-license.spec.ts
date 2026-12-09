@@ -43,7 +43,6 @@ test.describe("AI Gateway license request", () => {
   }) => {
     await fillContactFields(page);
     await page.getByLabel("설치 ID", { exact: true }).fill(installationId);
-    await page.getByRole("spinbutton", { name: "좌석 수" }).fill("5");
 
     const responsePromise = page.waitForResponse(
       (response) =>

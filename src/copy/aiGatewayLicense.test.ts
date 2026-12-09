@@ -33,6 +33,7 @@ describe("getAiGatewayLicensePageCopy", () => {
 
       expect(copy.contactFields.find((field) => field.name === "Title")?.required).toBeFalsy();
       expect(copy.installationIdLabel).toBeTruthy();
+      expect(copy.licensePlans.community.seats.fixed).toBe(5);
       expect(copy.licensePlans.community.seats.max).toBe(5);
       expect(copy.licensePlans.standard.seats.min).toBe(10);
       expect(copy.licensePlans.enterprise.seats.max).toBeUndefined();

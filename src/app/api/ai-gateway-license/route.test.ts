@@ -10,7 +10,6 @@ const validBody = {
   locale: "en",
   licenseType: "community",
   installationId,
-  seats: "5",
   FirstName: "Ada",
   LastName: "Lovelace",
   Email: "ada@example.com",
@@ -106,11 +105,13 @@ describe("POST /api/ai-gateway-license", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("rejects community seats above five", async () => {
-    const response = await POST(makeRequest({ ...validBody, seats: "6" }));
+  it("issues community licenses with five fixed seats regardless of requested seats", async () => {
+    const response = await POST(makeRequest({ ...validBody, seats: "99" }));
 
-    expect(response.status).toBe(400);
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(response.status).toBe(200);
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(JSON.parse(init.body as string).seats).toBe(5);
   });
 
   it("accepts a Standard request without calling DeskPie", async () => {
