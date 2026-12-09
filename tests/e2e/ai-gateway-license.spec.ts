@@ -118,7 +118,7 @@ test.describe("AI Gateway license request", () => {
       page.getByRole("link", { name: "지금 설치하기" }),
     ).toHaveAttribute(
       "href",
-      "https://pr-1606.ai-gateway-docs.dev.querypie.io/self-hosted/ko/",
+      "https://pr-1606.ai-gateway-docs.dev.querypie.io/self-hosted/ko/install/quickstart/",
     );
 
     const contactLinks = page.locator("article").getByRole("link", { name: "문의하기" });
