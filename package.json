@@ -26,24 +26,28 @@
     "jszip": "^3.10.2",
     "lenis": "^1.3.27",
     "lucide-react": "^1.46.0",
-    "markdown-it": "^14.2.0",
-    "next": "^15.5.24",
+    "markdown-it": "^14.3.3",
+    "next": "^15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "server-only": "^0.0.1",
-    "sharp": "^0.35.4",
+    "sharp": "^0.35.6",
     "xss": "^1.0.15",
     "yaml": "^2.9.0"
   },
   "overrides": {
+    "axios": "^1.20.0",
+    "follow-redirects": "^1.16.2",
     "picomatch": "^2.3.2",
     "postcss": "^8.5.16",
+    "postcss-selector-parser": "^6.1.5",
     "sharp": "$sharp",
+    "source-map-js": "^1.2.2",
     "tinyglobby": {
       "picomatch": "^4.0.4"
     },
-    "vite": "6.4.3",
-    "ws": "^8.21.0"
+    "vite": "6.4.6",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",
@@ -57,10 +61,10 @@
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.7.0",
     "autoprefixer": "^10.4.20",
-    "happy-dom": "^20.9.0",
+    "happy-dom": "^21.0.4",
     "postcss": "^8.5.16",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.2",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   }
 }
