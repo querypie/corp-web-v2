@@ -7,14 +7,16 @@ import Button from "@/components/ui/Button";
 import { TabLink } from "@/components/ui/Tab";
 import TabGroup from "@/components/ui/TabGroup";
 import Cta from "@/components/sections/common/Cta";
-import { pricingProductsByLocale, type ComparisonGroup, type ComparisonValue, type PlanCard, type PlanFeature, type PricingProduct } from "@/copy/plans";
+import { pricingProductsByLocale, type ComparisonGroup, type ComparisonValue, type PlanCard, type PlanFeature, type PricingProduct, type PricingProductKey } from "@/copy/plans";
+import { getAiGatewayLicensePlansTeaserCopy } from "@/copy/aiGatewayLicense";
 import { getLocalePath, type Locale } from "@/constants/i18n";
 import { getPlansPageCopy } from "@/copy/contentPages";
 import { getContactHref } from "@/features/contact/prefill";
-import { getOfferingHref } from "@/features/offerings/routes";
+import { getAiGatewayLicenseHref, getOfferingHref } from "@/features/offerings/routes";
+import PlansAiGatewayLicenseTeaser from "./PlansAiGatewayLicenseTeaser";
 
 type PlansPageProps = {
-  productKey?: "aip" | "acp";
+  productKey?: PricingProductKey;
   locale: Locale;
 };
 
@@ -30,7 +32,7 @@ function withLocaleHref(locale: string, href: string) {
 
 function getProductHref(
   locale: Locale,
-  productKey: "aip" | "acp",
+  productKey: PricingProductKey,
 ) {
   return getLocalePath(locale, `/plans/${productKey}`);
 }
@@ -236,6 +238,7 @@ export default function PlansPage({
 }: PlansPageProps) {
   const pricingProducts = pricingProductsByLocale[locale];
   const pageCopy = getPlansPageCopy(locale);
+  const aiGatewayLicenseTeaser = getAiGatewayLicensePlansTeaserCopy(locale);
   const activeProductKey: keyof typeof pricingProducts =
     productKey in pricingProducts ? productKey : "acp";
   const activeProduct = useMemo(
@@ -250,22 +253,26 @@ export default function PlansPage({
             <h1 className="m-0 mb-[8px] type-h1 text-center text-fg">{pageCopy.title}</h1>
 
             {/* 제품군 전환 탭 */}
-            <TabGroup>
-              {(["acp", "aip"] as const).map(
-                (key) => (
-                  <TabLink
-                    aria-current={activeProductKey === key ? "page" : undefined}
-                    href={getProductHref(locale, key)}
-                    key={key}
-                    className="shrink-0"
-                    scroll={false}
-                    state={activeProductKey === key ? "on" : "off"}
-                  >
-                    {pricingProducts[key].tabLabel}
-                  </TabLink>
-                ),
-              )}
-            </TabGroup>
+            <div className="w-full overflow-x-auto">
+              <div className="mx-auto w-max">
+                <TabGroup>
+                  {(["acp", "aip", "aig"] as const).map(
+                    (key) => (
+                      <TabLink
+                        aria-current={activeProductKey === key ? "page" : undefined}
+                        href={getProductHref(locale, key)}
+                        key={key}
+                        className="shrink-0 max-md:px-3"
+                        scroll={false}
+                        state={activeProductKey === key ? "on" : "off"}
+                      >
+                        {pricingProducts[key].tabLabel}
+                      </TabLink>
+                    ),
+                  )}
+                </TabGroup>
+              </div>
+            </div>
           </div>
 
           {/* 선택된 제품군에 맞는 카드/비교표 렌더링 */}
@@ -298,6 +305,13 @@ export default function PlansPage({
               />
             ) : null}
           </div>
+
+          {activeProductKey === "aig" ? null : (
+            <PlansAiGatewayLicenseTeaser
+              copy={aiGatewayLicenseTeaser}
+              href={getAiGatewayLicenseHref(locale)}
+            />
+          )}
         </div>
       </section>
       <Cta locale={locale} />

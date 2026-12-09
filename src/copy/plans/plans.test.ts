@@ -25,5 +25,25 @@ describe("pricingProductsByLocale", () => {
     expect(acp.cards).toHaveLength(3);
     expect(acp.comparisonGroups).toEqual([]);
     expect(JSON.stringify(acp)).not.toMatch(/\$650|20,000|\$(?:29|590)\//);
+
+    const aig = pricingProductsByLocale[locale].aig;
+    expect(aig.cards.map((card) => card.name)).toEqual(aig.plans);
+    expect(aig.plans).toHaveLength(3);
+    expect(aig.comparisonGroups).toEqual([]);
+    expect(aig.cards[0].href).toContain("ai-gateway-docs.querypie.com");
+    expect(aig.cards[0].href).toContain("/install/quickstart/");
+    expect(aig.cards.slice(1).every((card) => card.href === "/contact-us")).toBe(true);
+  });
+
+  it("describes the AIG community limits and starting seats", () => {
+    const aig = pricingProductsByLocale.ko.aig;
+    const community = aig.cards[0];
+
+    expect(community.priceLabel).toBe("무료");
+    expect(community.billingLabel).toBe("최대 5명 사용자");
+    expect(community.features).toContain("MCP 서버 최대 20개");
+    expect(JSON.stringify(community.features)).toContain("OpenAI 호환 커스텀");
+    expect(aig.cards[1].billingLabel).toBe("최소 10명 사용자");
+    expect(aig.cards[2].billingLabel).toBe("유연한 사용자 수");
   });
 });

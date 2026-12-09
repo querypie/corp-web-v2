@@ -237,7 +237,7 @@ export function getCompanySubItems(locale: string): NavigationSubItem[] {
 }
 
 export function getPlansSubItems(locale: string): NavigationSubItem[] {
-  const products = locale === "en" || locale === "ko" ? ["acp", "aip"] : ["aip", "acp"];
+  const products = locale === "en" || locale === "ko" ? ["acp", "aip", "aig"] : ["aip", "acp"];
 
   return products.map((product) => ({
     label: product.toUpperCase(),
@@ -263,6 +263,10 @@ export function getPrimaryNavHref(item: string, locale: string) {
 
   if (item === "ACP") {
     return getLocalePath(locale as Locale, "/plans/acp");
+  }
+
+  if (item === "AIG") {
+    return getLocalePath(locale as Locale, "/plans/aig");
   }
 
   return getLocalePath(locale as Locale, "/");
@@ -291,6 +295,10 @@ export function getFooterHref(item: string, locale: string) {
 
   if (item === "ACP") {
     return getLocalePath(locale as Locale, "/plans/acp");
+  }
+
+  if (item === "AIG") {
+    return getLocalePath(locale as Locale, "/plans/aig");
   }
 
   if (item === "AIP Features" || item === "AIP Use Cases" || item === "AIP 활용" || item === "AIP機能") {

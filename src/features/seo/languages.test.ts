@@ -19,6 +19,7 @@ describe("언어별 검색 URL", () => {
     });
     expect(getPageSeoLocales("/ja/plans/aip")).toEqual(["en", "ko"]);
     expect(getPageSeoLocales("/ko/dlp")).toEqual(["en", "ko"]);
+    expect(getPageSeoLocales("/ja/ai-gateway/license")).toEqual(["en", "ko", "ja"]);
   });
   it("일본어 Stage에서는 같은 호스트의 일본어 URL만 제공한다", () => {
     expect(getLanguageAlternates(new URL("https://stage-v2.querypie.ai"), "/ja/acp", ["en", "ko", "ja"])).toEqual({

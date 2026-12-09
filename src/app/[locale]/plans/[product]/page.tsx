@@ -5,7 +5,7 @@ import { getLocalePath, isLocale, type Locale } from "@/constants/i18n";
 import { getPlanSeoCopy } from "@/copy/seo";
 import { withDynamicOgImage } from "@/features/seo/metadata";
 
-const planProducts = ["aip", "acp"] as const;
+const planProducts = ["aip", "acp", "aig"] as const;
 
 type PlanProduct = (typeof planProducts)[number];
 
