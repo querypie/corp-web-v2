@@ -55,6 +55,7 @@ export async function createSiteSitemap(
     ...perLocale("/community-license", origin, sitemapLocales),
     ...perLocale("/plans/aip", origin, sitemapLocales.filter(locale => locale !== "ja")),
     ...perLocale("/plans/acp", origin, sitemapLocales.filter(locale => locale !== "ja")),
+    ...perLocale("/plans/aig", origin, sitemapLocales.filter(locale => locale !== "ja")),
     ...offeringEntries.filter(entry => entry.sitemap !== false).flatMap(entry =>
       sitemapLocales.filter(locale => !entry.locales || entry.locales.includes(locale)).map(locale => ({
         url: absolute(getOfferingHref(locale, entry.id), origin),

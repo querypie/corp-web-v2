@@ -43,11 +43,32 @@ export function getCategorySeoCopy(locale: Locale, category: string, label: stri
   };
 }
 
-export function getPlanSeoCopy(locale: Locale, product: "aip" | "acp") {
+export function getPlanSeoCopy(locale: Locale, product: "aip" | "acp" | "aig") {
   const name = product.toUpperCase();
-  return {
-    en: { title: `QueryPie ${name} Pricing and Plans`, description: product === "aip" ? "Explore QueryPie AIP pricing and plans for enterprise AI agents, workflow automation, and usage-based AI operations." : "Explore QueryPie ACP pricing and plans for infrastructure access control, permission management, and security auditing." },
-    ko: { title: `QueryPie ${name} 가격 및 플랜`, description: product === "aip" ? "기업용 AI 에이전트, 업무 자동화, 사용량 기반 AI 운영을 위한 QueryPie AIP 가격과 플랜을 확인하세요." : "인프라 접근 제어, 권한 관리, 보안 감사를 위한 QueryPie ACP 가격과 플랜을 확인하세요." },
-    ja: { title: `QueryPie ${name}の料金・プラン`, description: product === "aip" ? "企業向けAIエージェント、業務自動化、従量制AI運用のためのQueryPie AIPの料金・プランをご確認ください。" : "インフラへのアクセス制御、権限管理、セキュリティ監査のためのQueryPie ACPの料金・プランをご確認ください。" },
+  const descriptions = {
+    en: {
+      aip: "Explore QueryPie AIP pricing and plans for enterprise AI agents, workflow automation, and usage-based AI operations.",
+      acp: "Explore QueryPie ACP pricing and plans for infrastructure access control, permission management, and security auditing.",
+      aig: "Explore QueryPie AIG licensing for AI Gateway installations, from the free Community edition to Standard and Enterprise.",
+    },
+    ko: {
+      aip: "기업용 AI 에이전트, 업무 자동화, 사용량 기반 AI 운영을 위한 QueryPie AIP 가격과 플랜을 확인하세요.",
+      acp: "인프라 접근 제어, 권한 관리, 보안 감사를 위한 QueryPie ACP 가격과 플랜을 확인하세요.",
+      aig: "AI Gateway 설치를 위한 QueryPie AIG 플랜을 확인하세요. 무료 커뮤니티부터 스탠다드, 엔터프라이즈까지 제공합니다.",
+    },
+    ja: {
+      aip: "企業向けAIエージェント、業務自動化、従量制AI運用のためのQueryPie AIPの料金・プランをご確認ください。",
+      acp: "インフラへのアクセス制御、権限管理、セキュリティ監査のためのQueryPie ACPの料金・プランをご確認ください。",
+      aig: "AI Gateway のインストール向け QueryPie AIG のプランをご確認ください。無料のコミュニティからスタンダード、エンタープライズまで提供します。",
+    },
   }[locale];
+  const titles = {
+    en: `QueryPie ${name} Pricing and Plans`,
+    ko: `QueryPie ${name} 가격 및 플랜`,
+    ja: `QueryPie ${name}の料金・プラン`,
+  };
+  return {
+    title: titles[locale],
+    description: descriptions[product],
+  };
 }
