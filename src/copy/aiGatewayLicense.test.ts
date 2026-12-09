@@ -14,22 +14,9 @@ describe("getAiGatewayLicensePageCopy", () => {
     expect(copy.description).toBeTruthy();
     expect(copy.highlights.length).toBeGreaterThan(0);
     expect(copy.contactFields).toHaveLength(5);
-    expect(copy.licenseTypeOptions.map((option) => option.value)).toEqual([
-      "community",
-      "standard",
-      "enterprise",
-    ]);
-    expect(copy.licenseTypeOptions.map((option) => option.label)).toEqual([
-      copy.licensePlans.community.label,
-      copy.licensePlans.standard.label,
-      copy.licensePlans.enterprise.label,
-    ]);
     expect(copy.submitLabel).toBeTruthy();
     expect(copy.successTitle).toBeTruthy();
     expect(copy.successDescription).toBeTruthy();
-    expect(copy.salesPlanTitle).toBeTruthy();
-    expect(copy.salesPlanDescription).toBeTruthy();
-    expect(copy.salesPlanCta).toBeTruthy();
   });
 
   it.each(["en", "ko", "ja"] as const)(
@@ -46,7 +33,6 @@ describe("getAiGatewayLicensePageCopy", () => {
 
       expect(copy.contactFields.find((field) => field.name === "Title")?.required).toBeFalsy();
       expect(copy.installationIdLabel).toBeTruthy();
-      expect(copy.installationIdHelper).toBeTruthy();
       expect(copy.licensePlans.community.seats.max).toBe(5);
       expect(copy.licensePlans.standard.seats.min).toBe(10);
       expect(copy.licensePlans.enterprise.seats.max).toBeUndefined();

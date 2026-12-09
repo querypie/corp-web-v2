@@ -12,7 +12,7 @@ export const aigPricingJa: PricingProduct<"aig"> = {
       description: "AI Gateway を無料で始め、主要機能をいち早く体験できます。",
       priceLabel: "無料",
       billingLabel: "最大5名",
-      href: "https://ai-gateway-docs.querypie.com/self-hosted/ja/install/quickstart/",
+      href: "https://pr-1606.ai-gateway-docs.dev.querypie.io/self-hosted/ja/",
       ctaLabel: "今すぐインストール",
       features: [
         "LLMプロバイダー: OpenAI および OpenAI 互換カスタム",

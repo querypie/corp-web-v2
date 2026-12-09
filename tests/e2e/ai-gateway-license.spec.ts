@@ -41,9 +41,6 @@ test.describe("AI Gateway license request", () => {
     page,
     request,
   }) => {
-    await page
-      .getByRole("combobox", { name: "라이선스 유형" })
-      .selectOption("community");
     await fillContactFields(page);
     await page.getByLabel("설치 ID", { exact: true }).fill(installationId);
     await page.getByRole("spinbutton", { name: "좌석 수" }).fill("5");
@@ -111,34 +108,30 @@ test.describe("AI Gateway license request", () => {
     }
   });
 
-  test("standard and enterprise guide to Contact us instead of the license form", async ({
+  test("AIG plans route Community to the docs preview and paid plans to Contact us", async ({
     page,
     request,
   }) => {
-    await page
-      .getByRole("combobox", { name: "라이선스 유형" })
-      .selectOption("standard");
+    await page.goto("/ko/plans/aig");
 
     await expect(
-      page.getByRole("heading", { name: "스탠다드·엔터프라이즈 라이선스" }),
-    ).toBeVisible();
-    await expect(
-      page.locator("form").getByRole("link", { name: "문의하기" }),
-    ).toHaveAttribute("href", "/ko/contact-us?inquiry=pricing&product=aig");
-    await expect(page.getByLabel("설치 ID", { exact: true })).toHaveCount(0);
-    await expect(page.getByLabel("성", { exact: true })).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "신청하기" })).toHaveCount(0);
+      page.getByRole("link", { name: "지금 설치하기" }),
+    ).toHaveAttribute(
+      "href",
+      "https://pr-1606.ai-gateway-docs.dev.querypie.io/self-hosted/ko/",
+    );
 
-    await page
-      .getByRole("combobox", { name: "라이선스 유형" })
-      .selectOption("enterprise");
+    const contactLinks = page.locator("article").getByRole("link", { name: "문의하기" });
 
-    await expect(
-      page.getByRole("heading", { name: "스탠다드·엔터프라이즈 라이선스" }),
-    ).toBeVisible();
-    await expect(page.getByText("유연한 사용자 수")).toBeVisible();
+    await expect(contactLinks).toHaveCount(2);
+    for (const link of await contactLinks.all()) {
+      await expect(link).toHaveAttribute(
+        "href",
+        "/ko/contact-us?inquiry=pricing&product=aig",
+      );
+    }
 
-    await page.locator("form").getByRole("link", { name: "문의하기" }).click();
+    await contactLinks.first().click();
 
     await expect(page).toHaveURL(
       /\/ko\/contact-us\?inquiry=pricing&product=aig$/,

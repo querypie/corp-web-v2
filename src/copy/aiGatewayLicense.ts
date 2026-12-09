@@ -8,11 +8,6 @@ export type AiGatewayLicenseContactField = {
   type: "text" | "email";
 };
 
-export type AiGatewayLicenseOption = {
-  label: string;
-  value: string;
-};
-
 export type AiGatewayLicensePlanKey = "community" | "standard" | "enterprise";
 
 export type AiGatewayLicenseSeatRule = {
@@ -56,18 +51,11 @@ export type AiGatewayLicensePageCopy = {
   eyebrow: string;
   featureLimitLabel: string;
   highlights: string[];
-  installationIdHelper: string;
   installationIdLabel: string;
   installationIdPlaceholder: string;
-  installationIdPlaceholderNoPlan: string;
   installationIdRequiredValue: string;
-  installationIdOptionalValue: string;
   licensePlans: Record<AiGatewayLicensePlanKey, AiGatewayLicensePlan>;
   licenseSectionLabel: string;
-  licenseTypeHelper: string;
-  licenseTypeLabel: string;
-  licenseTypeOptions: AiGatewayLicenseOption[];
-  licenseTypePlaceholder: string;
   marketingLabel: string;
   metadataDescription: string;
   metadataTitle: string;
@@ -78,13 +66,8 @@ export type AiGatewayLicensePageCopy = {
   privacyTermsHref: string;
   privacyTermsLabel: string;
   privacyText: string;
-  salesPlanCta: string;
-  salesPlanDescription: string;
-  salesPlanTitle: string;
   seatLimitLabel: string;
-  seatsHelper: string;
   seatsLabel: string;
-  seatsPlaceholder: string;
   selectedPlanLabel: string;
   submitLabel: string;
   submittingLabel: string;
@@ -93,8 +76,6 @@ export type AiGatewayLicensePageCopy = {
   successTitle: string;
   titleLines: string[];
 };
-
-const licensePlanKeys = ["community", "standard", "enterprise"] as const;
 
 const licensePlans = {
   en: {
@@ -270,38 +251,26 @@ const licensePlans = {
   },
 } satisfies Record<Locale, Record<AiGatewayLicensePlanKey, AiGatewayLicensePlan>>;
 
-function toLicenseTypeOptions(
-  plans: Record<AiGatewayLicensePlanKey, AiGatewayLicensePlan>,
-): AiGatewayLicenseOption[] {
-  return licensePlanKeys.map((value) => ({ label: plans[value].label, value }));
-}
-
-const licenseTypeOptions = {
-  en: toLicenseTypeOptions(licensePlans.en),
-  ko: toLicenseTypeOptions(licensePlans.ko),
-  ja: toLicenseTypeOptions(licensePlans.ja),
-} satisfies Record<Locale, AiGatewayLicenseOption[]>;
-
 const plansTeaserCopy = {
   en: {
     eyebrow: "AI Gateway",
-    title: "Need an AI Gateway license?",
+    title: "Need a Community license?",
     description:
-      "AI Gateway is licensed per installation. Choose Community, Standard, or Enterprise for your deployment.",
+      "Community licenses are issued automatically with an installation ID. For Standard and Enterprise, contact our sales team.",
     ctaLabel: "Request a license",
   },
   ko: {
     eyebrow: "AI Gateway",
-    title: "AI Gateway 라이선스가 필요하신가요?",
+    title: "Community 라이선스가 필요하신가요?",
     description:
-      "AI Gateway는 설치 단위로 라이선스가 발급됩니다. 배포 규모에 맞는 커뮤니티·스탠다드·엔터프라이즈 라이선스를 신청하세요.",
+      "Community 라이선스는 설치 ID로 자동 발급됩니다. 스탠다드·엔터프라이즈는 영업팀에 문의해 주세요.",
     ctaLabel: "라이선스 신청",
   },
   ja: {
     eyebrow: "AI Gateway",
-    title: "AI Gateway ライセンスが必要ですか？",
+    title: "コミュニティライセンスが必要ですか？",
     description:
-      "AI Gateway はインストール単位でライセンスが発行されます。デプロイ規模に合わせてコミュニティ・スタンダード・エンタープライズをお選びください。",
+      "コミュニティライセンスはインストールIDで自動発行されます。スタンダード・エンタープライズは営業チームまでお問い合わせください。",
     ctaLabel: "ライセンスを申請",
   },
 } satisfies Record<Locale, AiGatewayLicensePlansTeaser>;
@@ -373,23 +342,12 @@ export function getAiGatewayLicensePageCopy(locale: Locale): AiGatewayLicensePag
       licenseSectionLabel: "License details",
       installationIdLabel: "Installation ID",
       installationIdPlaceholder: "e.g., 123e4567-e89b-12d3-a456-426614174000",
-      installationIdHelper:
-        "Select a license type to see whether an installation ID is required.",
-      installationIdPlaceholderNoPlan: "Select a license type first",
       installationIdRequiredValue: "Required",
-      installationIdOptionalValue: "Optional · pre-install inquiry available",
-      licenseTypeLabel: "License type",
-      licenseTypePlaceholder: "Select a license type",
-      licenseTypeHelper:
-        "Select a plan to see its user limit, feature limits, and next step.",
-      licenseTypeOptions: licenseTypeOptions.en,
       licensePlans: licensePlans.en,
       selectedPlanLabel: "Selected plan",
       seatLimitLabel: "User limit",
       featureLimitLabel: "Feature limits",
       seatsLabel: "Seats",
-      seatsPlaceholder: "Select a license type first",
-      seatsHelper: "Seat requirements appear after you choose a license type.",
       notesLabel: "Notes",
       notesPlaceholder:
         "Tell us about your deployment, timeline, or anything else we should know.",
@@ -400,10 +358,6 @@ export function getAiGatewayLicensePageCopy(locale: Locale): AiGatewayLicensePag
       privacyTermsHref: getLocalePath(locale, "/terms-of-service"),
       privacyPolicyLabel: "Privacy Policy",
       privacyPolicyHref: getLocalePath(locale, "/privacy-policy"),
-      salesPlanTitle: "Standard and Enterprise licenses",
-      salesPlanDescription:
-        "Standard and Enterprise licenses are handled by our sales team. Tell us about your deployment and requirements, and we will guide you through licensing and onboarding.",
-      salesPlanCta: "Contact us",
       submitLabel: "Submit request",
       submittingLabel: "Submitting...",
       errorMessage:
@@ -475,23 +429,12 @@ export function getAiGatewayLicensePageCopy(locale: Locale): AiGatewayLicensePag
       licenseSectionLabel: "라이선스 정보",
       installationIdLabel: "설치 ID",
       installationIdPlaceholder: "예: 123e4567-e89b-12d3-a456-426614174000",
-      installationIdHelper:
-        "라이선스 유형을 선택하면 설치 ID 필수 여부가 표시됩니다.",
-      installationIdPlaceholderNoPlan: "라이선스 유형을 먼저 선택하세요",
       installationIdRequiredValue: "필수",
-      installationIdOptionalValue: "선택 · 설치 전 문의 가능",
-      licenseTypeLabel: "라이선스 유형",
-      licenseTypePlaceholder: "라이선스 유형을 선택하세요",
-      licenseTypeHelper:
-        "플랜을 선택하면 사용자 수, 기능 제한, 다음 단계가 표시됩니다.",
-      licenseTypeOptions: licenseTypeOptions.ko,
       licensePlans: licensePlans.ko,
       selectedPlanLabel: "선택한 플랜",
       seatLimitLabel: "사용자 수",
       featureLimitLabel: "기능 제한",
       seatsLabel: "좌석 수",
-      seatsPlaceholder: "라이선스 유형을 먼저 선택하세요",
-      seatsHelper: "라이선스 유형을 선택하면 좌석 조건이 표시됩니다.",
       notesLabel: "추가 요청 사항",
       notesPlaceholder:
         "배포 환경, 도입 일정 등 담당팀이 참고할 내용을 입력해 주세요.",
@@ -502,10 +445,6 @@ export function getAiGatewayLicensePageCopy(locale: Locale): AiGatewayLicensePag
       privacyTermsHref: getLocalePath(locale, "/terms-of-service"),
       privacyPolicyLabel: "개인정보 처리방침",
       privacyPolicyHref: getLocalePath(locale, "/privacy-policy"),
-      salesPlanTitle: "스탠다드·엔터프라이즈 라이선스",
-      salesPlanDescription:
-        "스탠다드·엔터프라이즈 라이선스는 영업팀에서 안내합니다. 배포 규모와 요구 사항을 남겨주시면 라이선스 발급과 도입 절차를 함께 안내해 드립니다.",
-      salesPlanCta: "문의하기",
       submitLabel: "신청하기",
       submittingLabel: "신청 중...",
       errorMessage:
@@ -577,23 +516,12 @@ export function getAiGatewayLicensePageCopy(locale: Locale): AiGatewayLicensePag
       licenseSectionLabel: "ライセンス情報",
       installationIdLabel: "インストールID",
       installationIdPlaceholder: "例: 123e4567-e89b-12d3-a456-426614174000",
-      installationIdHelper:
-        "ライセンスタイプを選択すると、インストールIDが必須かどうかが表示されます。",
-      installationIdPlaceholderNoPlan: "先にライセンスタイプを選択してください",
       installationIdRequiredValue: "必須",
-      installationIdOptionalValue: "任意 · インストール前の相談可",
-      licenseTypeLabel: "ライセンスタイプ",
-      licenseTypePlaceholder: "ライセンスタイプを選択してください",
-      licenseTypeHelper:
-        "プランを選択すると、ユーザー数、機能制限、次のステップが表示されます。",
-      licenseTypeOptions: licenseTypeOptions.ja,
       licensePlans: licensePlans.ja,
       selectedPlanLabel: "選択したプラン",
       seatLimitLabel: "ユーザー数",
       featureLimitLabel: "機能制限",
       seatsLabel: "シート数",
-      seatsPlaceholder: "先にライセンスタイプを選択してください",
-      seatsHelper: "ライセンスタイプを選択するとシート条件が表示されます。",
       notesLabel: "ご要望・補足",
       notesPlaceholder:
         "デプロイ環境やご導入予定時期など、担当チームへの補足事項をご入力ください。",
@@ -604,10 +532,6 @@ export function getAiGatewayLicensePageCopy(locale: Locale): AiGatewayLicensePag
       privacyTermsHref: getLocalePath(locale, "/terms-of-service"),
       privacyPolicyLabel: "プライバシーポリシー",
       privacyPolicyHref: getLocalePath(locale, "/privacy-policy"),
-      salesPlanTitle: "スタンダード・エンタープライズライセンス",
-      salesPlanDescription:
-        "スタンダード・エンタープライズライセンスは営業チームがご案内します。デプロイ規模とご要件をお知らせいただければ、ライセンス発行と導入の手順をご案内します。",
-      salesPlanCta: "お問い合わせ",
       submitLabel: "申請する",
       submittingLabel: "送信中...",
       errorMessage:

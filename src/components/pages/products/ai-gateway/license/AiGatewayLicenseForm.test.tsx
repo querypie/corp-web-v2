@@ -25,16 +25,6 @@ async function fillInstallationId(user: ReturnType<typeof userEvent.setup>) {
   );
 }
 
-async function chooseLicenseType(
-  user: ReturnType<typeof userEvent.setup>,
-  value: "community" | "standard" | "enterprise",
-) {
-  await user.selectOptions(
-    screen.getByRole("combobox", { name: "License type" }),
-    value,
-  );
-}
-
 describe("AiGatewayLicenseForm", () => {
   beforeEach(() => {
     fetchMock.mockReset();
@@ -49,29 +39,17 @@ describe("AiGatewayLicenseForm", () => {
     vi.unstubAllGlobals();
   });
 
-  it("asks for a plan before showing the license or contact fields", () => {
+  it("shows the Community form immediately without a license type selector", () => {
     renderForm();
 
-    expect(screen.getByRole("combobox", { name: "License type" })).toBeRequired();
-    expect(screen.queryByRole("textbox", { name: "First Name" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("textbox", { name: "Installation ID" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("spinbutton", { name: "Seats" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Submit request" })).not.toBeInTheDocument();
-  });
-
-  it("shows the Community form with an installation ID and capped seats", async () => {
-    const user = userEvent.setup();
-    renderForm();
-
-    await chooseLicenseType(user, "community");
-
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(screen.getByText("Community")).toBeInTheDocument();
     expect(screen.getByText("Up to 5 users")).toBeInTheDocument();
     expect(screen.getByText("Required")).toBeInTheDocument();
     expect(
       screen.getByText("LLM providers: OpenAI and OpenAI-compatible custom"),
     ).toBeInTheDocument();
     expect(screen.getByText("Up to 20 MCP servers")).toBeInTheDocument();
-    expect(screen.getByRole("textbox", { name: "First Name" })).toBeRequired();
 
     const installationId = screen.getByRole("textbox", { name: "Installation ID" });
     const seats = screen.getByRole("spinbutton", { name: "Seats" });
@@ -79,12 +57,20 @@ describe("AiGatewayLicenseForm", () => {
     expect(installationId).toBeRequired();
     expect(seats).toBeRequired();
     expect(seats).toHaveAttribute("max", "5");
+    expect(screen.getByRole("textbox", { name: "First Name" })).toBeRequired();
     expect(screen.getByRole("button", { name: "Submit request" })).toBeDisabled();
+  });
+
+  it("only enables submission when the contact, installation, and seat values are valid", async () => {
+    const user = userEvent.setup();
+    renderForm();
 
     await fillContactFields(user);
     await fillInstallationId(user);
-    await user.type(seats, "6");
 
+    const seats = screen.getByRole("spinbutton", { name: "Seats" });
+
+    await user.type(seats, "6");
     expect(screen.getByRole("button", { name: "Submit request" })).toBeDisabled();
 
     await user.clear(seats);
@@ -93,65 +79,10 @@ describe("AiGatewayLicenseForm", () => {
     expect(screen.getByRole("button", { name: "Submit request" })).toBeEnabled();
   });
 
-  it("guides Standard to Contact us without showing the license form", async () => {
+  it("submits a Community request and shows the automatic issuance message", async () => {
     const user = userEvent.setup();
     renderForm();
 
-    await chooseLicenseType(user, "standard");
-
-    expect(screen.getByText("Minimum 10 users")).toBeInTheDocument();
-    expect(screen.getByText("All LLM providers")).toBeInTheDocument();
-    expect(screen.getByText("Unlimited MCP servers")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: copy.salesPlanTitle })).toBeInTheDocument();
-    expect(screen.getByText(copy.salesPlanDescription)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: copy.salesPlanCta })).toHaveAttribute(
-      "href",
-      "/en/contact-us?inquiry=pricing&product=aig",
-    );
-    expect(screen.queryByRole("textbox", { name: "First Name" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("textbox", { name: "Installation ID" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("spinbutton", { name: "Seats" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Submit request" })).not.toBeInTheDocument();
-  });
-
-  it("guides Enterprise to Contact us and keeps the pre-install path open", async () => {
-    const user = userEvent.setup();
-    renderForm();
-
-    await chooseLicenseType(user, "enterprise");
-
-    expect(screen.getByText("Flexible user count")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: copy.salesPlanTitle })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: copy.salesPlanCta })).toHaveAttribute(
-      "href",
-      "/en/contact-us?inquiry=pricing&product=aig",
-    );
-    expect(screen.queryByRole("textbox", { name: "Installation ID" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("spinbutton", { name: "Seats" })).not.toBeInTheDocument();
-  });
-
-  it("clears Community fields when switching to a sales plan", async () => {
-    const user = userEvent.setup();
-    renderForm();
-
-    await chooseLicenseType(user, "community");
-    await fillContactFields(user);
-    await fillInstallationId(user);
-    await user.type(screen.getByRole("spinbutton", { name: "Seats" }), "5");
-
-    expect(screen.getByRole("textbox", { name: "First Name" })).toHaveValue("Ada");
-
-    await chooseLicenseType(user, "standard");
-
-    expect(screen.queryByRole("textbox", { name: "First Name" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: copy.salesPlanCta })).toBeInTheDocument();
-  });
-
-  it("shows the automatic issuance message for Community", async () => {
-    const user = userEvent.setup();
-    renderForm();
-
-    await chooseLicenseType(user, "community");
     await fillContactFields(user);
     await fillInstallationId(user);
     await user.type(screen.getByRole("spinbutton", { name: "Seats" }), "5");
@@ -185,7 +116,6 @@ describe("AiGatewayLicenseForm", () => {
     } as Response);
     renderForm();
 
-    await chooseLicenseType(user, "community");
     await fillContactFields(user);
     await fillInstallationId(user);
     await user.type(screen.getByRole("spinbutton", { name: "Seats" }), "5");

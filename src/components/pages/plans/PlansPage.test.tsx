@@ -56,7 +56,7 @@ describe("PlansPage", () => {
 
     expect(communityLink).toHaveAttribute(
       "href",
-      "https://ai-gateway-docs.querypie.com/self-hosted/ko/install/quickstart/",
+      "https://pr-1606.ai-gateway-docs.dev.querypie.io/self-hosted/ko/",
     );
     expect(communityLink).toHaveAttribute("target", "_blank");
 

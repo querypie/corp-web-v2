@@ -30,8 +30,8 @@ describe("pricingProductsByLocale", () => {
     expect(aig.cards.map((card) => card.name)).toEqual(aig.plans);
     expect(aig.plans).toHaveLength(3);
     expect(aig.comparisonGroups).toEqual([]);
-    expect(aig.cards[0].href).toContain("ai-gateway-docs.querypie.com");
-    expect(aig.cards[0].href).toContain("/install/quickstart/");
+    expect(aig.cards[0].href).toContain("pr-1606.ai-gateway-docs.dev.querypie.io");
+    expect(aig.cards[0].href).toContain("/self-hosted/");
     expect(aig.cards.slice(1).every((card) => card.href === "/contact-us")).toBe(true);
   });
 

@@ -12,7 +12,7 @@ export const aigPricingKo: PricingProduct<"aig"> = {
       description: "AI Gateway의 핵심 기능을 무료로 경험하세요",
       priceLabel: "무료",
       billingLabel: "최대 5명 사용자",
-      href: "https://ai-gateway-docs.querypie.com/self-hosted/ko/install/quickstart/",
+      href: "https://pr-1606.ai-gateway-docs.dev.querypie.io/self-hosted/ko/",
       ctaLabel: "지금 설치하기",
       features: [
         "LLM 프로바이더: OpenAI · OpenAI 호환 커스텀",
