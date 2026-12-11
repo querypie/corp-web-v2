@@ -1,0 +1,827 @@
+{
+  "type": "doc",
+  "content": [
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "〜AIモデル・エージェント・MCPへのアクセスを一元管理。利用状況とコストを可視化し、安全で組織的なAI活用を支援〜"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "（2026年12月11日　QueryPie AI合同会社）"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "QueryPie AI合同会社（所在地：東京都港区、代表：有延 敬三、以下「QueryPie AI」）は、AIモデルやMCP対応ツールへの接続、利用権限、予算、利用ログを一元管理する「QueryPie AI Gateway」（以下「AI Gateway」）を、2026年12月11日より日本企業向けに提供開始しました。Claude Code、Codex、CursorなどのAIクライアントやAIエージェントと、大規模言語モデル（LLM）・MCP対応ツールの間に共通の管理ポイントを設けます。利用者は使い慣れたツールから組織が承認した接続先を利用でき、管理者はプロジェクトごとに利用範囲や予算を設定し、利用状況と見積コストを確認できます。MCP対応ツールを通じた社内データへの接続も、許可された範囲で管理します。"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/news/ai-gateway-launch/architecture.png",
+        "alt": "QueryPie AI Gatewayの構成図",
+        "width": "100%",
+        "caption": "図：「QueryPie AI Gateway」の構成。AIエージェントとLLM・MCPサーバーの間に立ち、接続・制御・可視化を集約する"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■ 背景：広がるAI利用と、ルール整備だけでは防げない統制の課題"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "企業の業務でAI活用が急速に広がる一方、会社が把握・承認していないAIツールを業務に利用する「シャドーAI」が深刻な経営リスクとなっています。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "角川アスキー総合研究所が2026年に公表した『AI白書2026』の調査では、一般社員の38.1%だけでなく管理職の46.5%にシャドーAIの利用経験があり、社内ガイドラインを整備済みの企業であっても利用率が46.9%にのぼることが報告されています［1］。IBMの「Cost of a Data Breach Report 2025」では、調査対象組織の13%がAIモデルまたはアプリケーションへの侵害を報告し、そのうち97%で適切なAIアクセス制御が欠如していたとされています。また、シャドーAIの利用が多い組織では、シャドーAIを利用していない組織と比べ、データ侵害の平均コストが約67万米ドル高くなりました［2］。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "社内ルールを策定するだけでは現場の利用実態をコントロールしきれず、部門ごとにアカウントやAPIキーが分散することで、利用状況やコストの不透明化、さらには機密情報の漏えいリスクが高まっています。AI Gatewayは、モデルやツールへの接続を共通の入口に集約し、Gatewayを経由するAI利用に組織のルールを適用します。現場の使いやすさを保ちながら、利用範囲とコストを管理できる環境を提供します。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■「QueryPie AI Gateway」の主な特長"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "MCP（Model Context Protocol）は、AIが外部のデータやツールと連携するための共通規格です。AI Gatewayは、LLMとMCPへの接続をまとめ、次の機能で企業のAI運用を支援します。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "1．AIのセキュリティ強化を目的とした、接続先・APIキーの一元管理"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "OpenAI、Anthropic、Google Geminiに加え、Amazon Bedrock経由のモデルやローカル環境で稼働するLLMに接続できます。モデルの別名（エイリアス）と実際のモデルをGateway側で紐づけ、接続先の変更を管理できます。プロバイダーのAPIキーはGatewayで保管し、利用者は個人別のGateway Keyで接続します。利用できるモデルやMCPサーバーはプロジェクト単位で管理でき、プロバイダーのAPIキーを各人に配る必要はありません。SSOやRBACによる組織・メンバー管理にも対応します。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "2．AIガバナンス強化に向けた、アクセス権限・利用範囲・操作ログの一元管理"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "MCPサーバーを一元的に登録し、プロジェクトごとに利用できるツールを指定できます。Gateway経由でのツール実行時には、プロジェクトのポリシーを確認します。社内データの参照や業務処理を担うMCPツールに接続することで、AIエージェントが必要な情報や機能を、許可された範囲で利用できるようにします。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "3．AI利用コスト管理を支える、利用状況の可視化と予算設定"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "事業部門、部署、課、個人単位など、組織や利用者ごとに利用状況とコストを可視化できます。さらにプロジェクトごとに、リクエスト数、トークン数、月間予算、レート制限を設定できます。予算はモデルの単価表に基づく見積コストで管理し、予算上限を超過した場合は、新たなリクエストをモデルへの送信前に拒否します。すでに承認されたリクエストは途中で中断せず、処理を継続します。プロジェクト・ユーザー・モデルごとの使用量と見積コストを一か所で確認し、モデルの選定や予算配分の見直しに生かせます。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "※価格情報のないモデルは、予算に余裕があれば呼び出し可能で、Gateway上の費用は0として処理されます。　実際の利用料が無料になるという意味ではなく、その費用はGatewayの予算消費に反映されません。"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/news/ai-gateway-launch/llm-dashboard.png",
+        "alt": "LLMダッシュボードの画面",
+        "width": "100%",
+        "caption": "図：LLMダッシュボード。モデルのリクエスト数、見積コスト、トークン使用量などを確認できます。画面はモックアップで、表示データはサンプルです。"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "4．監査ログの作成：LLM・MCPの利用状況を記録"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Gatewayを経由したLLM・MCPの利用について、利用者、利用日時、対象のモデルやツール、処理結果を記録します。取得できるトークン使用量や応答時間、算出可能な見積コストも確認できます。利用ログを、日々の運用、監査、不正利用の調査や利用ルールの見直しに活用できます。"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/news/ai-gateway-launch/mcp-dashboard.png",
+        "alt": "MCPダッシュボードの画面",
+        "width": "100%",
+        "caption": "図：MCPダッシュボード。ツール呼び出し件数、エラー率、応答時間、サーバー別・ツール別の利用状況を確認できます。画面はモックアップで、表示データはサンプルです。"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "5．機密漏洩情報の点検：保存ログを事後スキャンで確認"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "DLP（データ漏えい防止）の点検機能は、ユーザーが送信したLLMリクエストの保存ログを事後スキャンし、検知結果を記録します。対象はリクエストに含まれる最後のユーザー入力テキスト（最大32KiB）です。管理画面のプレビューでは一致部分をマスキングして表示し、原文の閲覧は専用の権限を持つ利用者に限定します。検知結果を、継続的な点検や社内ルール・運用手順の改善に活用できます。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "※送信前のリアルタイム検査、送信の拒否、送信前のマスキング、検知通知には対応していません。　モデルの応答、会話全体、画像、ツールの結果、MCPの引数・結果はスキャン対象外です。"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "attrs": {
+        "src": "/news/ai-gateway-launch/dlp-scan-results.png",
+        "alt": "DLPスキャン結果の画面",
+        "width": "100%",
+        "caption": "図：DLPスキャン結果。保存ログの事後スキャンによる検知結果を確認する画面です。画面はモックアップで、氏名・メールアドレスを含む表示データはサンプルです。送信前の検査・遮断を示すものではありません。"
+      }
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■ 弊社内導入効果"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "コスト管理を、月末の事後確認から日々の把握と予算管理へ"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "導入前はプロバイダーごとの請求書を個別に確認しており、チームごとの用途や支出を把握しにくく、超過利用も請求後に判明していました。導入後は、プロジェクト・ユーザー・モデルごとの使用量と見積コストを一か所で確認し、予算上限超過後の新たなリクエストを送信前に制限できるようになりました。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "APIキーの個別共有から、利用者ごとに追跡できる管理へ"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "導入前は、プロバイダーごとにAPIキーを発行・共有し、入社・異動・退社のたびに手作業で対応していたため、誰がどのキーを使っているかの追跡が困難でした。導入後は、プロバイダーのAPIキーをGatewayで一元保管し、社員は個人別のGateway Keyを使用しています。利用可能なモデルやMCPサーバーをプロジェクト単位で管理し、使用履歴をユーザーごとに追跡できるようになりました。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■ 提供形態・料金"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "導入にあたっては、利用モデル、AIクライアント、MCPツール、接続する社内システム、権限・予算管理の要件を伺った上で、構成をご提案します。クラウドに加え、セルフホスト（オンプレミス）での運用にも対応しています。料金は利用規模と構成に応じて個別にお見積もりします。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■「AIエージェント博」で実機デモを国内初披露"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "QueryPie AIは、2026年12月15日(火)・16日(水)に開催される「AIエージェント博 byAI博覧会 2026」の当社ブース（A-6｜MugendAI合同会社様と共同出展）で、AI Gatewayを初披露します。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "【出展概要】",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "展示会名：AIエージェント博 byAI博覧会 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "開催日時：2026年12月15日(火) 10:00〜18:00／12月16日(水) 10:00〜17:00"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "会場：新宿住友ビル 三角広場（東京都新宿区西新宿2-6-1）"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "ブース番号：A-6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "入場料：無料（事前登録制）"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "公式サイト："
+                },
+                {
+                  "type": "text",
+                  "text": "https://aismiley.co.jp/ai_hakurankai/aiagent-haku/",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://aismiley.co.jp/ai_hakurankai/aiagent-haku/"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■ 今後の展開"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "QueryPie AIは、企業のAI利用の広がりや運用上の課題を踏まえ、AI Gatewayの管理機能と導入支援を充実させていきます。社内データを活用するAIエージェントの運用を支え、企業が組織のルールに沿ってAIを日常業務に取り入れられる環境づくりを進めます。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■ 製品情報・お問い合わせ"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "QueryPie AI Gateway（AIG）公式ページ："
+                },
+                {
+                  "type": "text",
+                  "text": "https://querypie.ai/ai-gateway",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://querypie.ai/ai-gateway"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "listItem",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "製品に関するご相談："
+                },
+                {
+                  "type": "text",
+                  "text": "https://querypie.ai/ja/contact-us?inquiry=ai-consulting&product=aig",
+                  "marks": [
+                    {
+                      "type": "link",
+                      "attrs": {
+                        "href": "https://querypie.ai/ja/contact-us?inquiry=ai-consulting&product=aig"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■ 代表コメント"
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "「AIの進化の速さは、企業の統制が追いつく速度をはるかに超えています。半年前に選んだモデルが、今日も最適であるとは限りません。だからこそ必要なのは、特定のモデルを選ぶことではなく、どのモデルが登場しても同じルールで安全に使える『入口』を持つことです。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "AI Gatewayは、その入口を製品にしました。日本企業がAIを『試す』段階から、事業の仕組みに『組み込む』段階へ進むための基盤として、提供を開始します。」"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "QueryPie, Inc. 創業者 兼 CEO　Brant Hwang（ブラント・ファン）"
+        }
+      ]
+    },
+    {
+      "type": "blockquote",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "「日本企業がAIを業務に取り入れるには、現場の使いやすさと、管理者が利用範囲や費用を把握できることの両方が大切です。AI Gatewayは、社員が使い慣れたツールを生かしながら、承認済みのモデルや業務ツールにつなぎ、利用状況を確認できる環境を提供します。各社の社内システムや運用ルールに合わせ、導入から運用まで伴走してまいります。」"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "QueryPie AI合同会社　代表社員　有延 敬三"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "【会社概要】"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■ QueryPie AIについて"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "QueryPie AIは、2016年に米国シリコンバレーで設立された、エンタープライズ向けAIとセキュリティの専門企業です。データセキュリティの技術と知見を土台に、AIガバナンスを中核に据え、セキュリティソリューション、AIプラットフォーム、企業のAIトランスフォーメーション（AX）支援まで、幅広い製品とサービスを提供しています。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "主な事業は次の3つです。1つ目は、AI Securityで、データ・インフラ・業務システムへのアクセスを制御するプラットフォーム「ACP」、AI Gateway、AIペネトレーションテストサービスなどを提供しています。2つ目は、企業のSaaS・データ・社内システムとAIエージェントをつないで業務を自動化する「AI Platform（AIP）」です。3つ目は、フォワードデプロイドエンジニア（FDE）による企業のAX支援です。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "このほか、リアルタイムAI通訳「Lingo」、社内データからコンテンツを作る「NotePie」、デスクトップAIエージェント「Aru」などのAIアプリケーションを提供しています。企業向けにカスタマイズしたローカルLLMや、会計・税理士事務所のAXを支援するAIロールアップ事業にも、事業領域を広げています。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "SOC 2 Type II、CSA STAR、ISO/IEC 27001、ISO/IEC 42001などの主要な認証を取得しています。Y Combinator、Salesforce Ventures、Z Venture Capitalなどのグローバル投資家から累計60億円以上を調達し、日本・米国・東南アジアを中心に事業を拡大しています。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "日本法人 会社情報",
+          "marks": [
+            {
+              "type": "bold"
+            }
+          ]
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "QueryPie AI合同会社"
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "〒105-6490 東京都港区虎ノ門1丁目17番1号 虎ノ門ヒルズ ビジネスタワー15階"
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "https://www.querypie.ai/",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://www.querypie.ai/"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "※本文中の会社名・サービス名は、各社の登録商標です。"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "【本件に関するお問い合わせ先】"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "QueryPie AI合同会社 広報担当　Email："
+        },
+        {
+          "type": "text",
+          "text": "pr@querypie.com",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "mailto:pr@querypie.com"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "【出典】"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "［1］株式会社角川アスキー総合研究所「AI白書2026」（2026年8月20日発売／KADOKAWA刊）収録の独自調査「企業における生成AI導入の投資・統制・成果実態調査」（2026年8月10日発表）。上場企業または従業員数300人以上の非上場企業に勤務する経営者・役員を対象とした調査による集計。"
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "角川アスキー総合研究所の発表資料",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://group.kadokawa.co.jp/information/promotional_topics/article-15444.html"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "［2］IBM「Cost of a Data Breach Report 2025（2025年データ侵害のコストに関する調査レポート）」（米国時間2025年7月30日発表、日本語版2025年9月2日公開）。Ponemon Instituteが2024年3月〜2025年2月に世界600組織のデータ侵害事例を対象に実施した調査に基づく。調査では、AIモデルまたはアプリケーションへの侵害を報告した組織の割合、および適切なAIアクセス制御の有無を分析。シャドーAIの利用が多い組織と利用していない組織との侵害コスト差も報告されている。"
+        },
+        {
+          "type": "hardBreak"
+        },
+        {
+          "type": "text",
+          "text": "IBMの発表資料",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://jp.newsroom.ibm.com/2025-09-02-ibm-report-13-of-organizations-reported-breaches-of-ai-models-or-applications-97-of-which-reported-lacking-proper-ai-access-controls"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

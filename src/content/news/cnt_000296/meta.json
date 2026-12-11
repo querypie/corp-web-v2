@@ -1,0 +1,52 @@
+{
+  "authorName": "Press Release",
+  "authorRole": "",
+  "categorySlug": "news",
+  "contentType": "content",
+  "dateIso": "2026-12-11",
+  "publishAt": "2026-12-11T09:00:00+09:00",
+  "downloadCoverImageSrc": "",
+  "downloadPdfFileName": "",
+  "downloadPdfFileNameByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
+  "downloadPdfMode": "none",
+  "downloadPdfSrc": "",
+  "downloadPdfSrcByLocale": {
+    "en": "",
+    "ko": "",
+    "ja": ""
+  },
+  "enableDownloadButton": false,
+  "externalUrl": "",
+  "gatingLevel": "none",
+  "hideHeroImage": false,
+  "id": "querypie-ai-gateway-launch-japan",
+  "imageSrc": "/news/ai-gateway-launch-v2.webp",
+  "relatedIds": [],
+  "section": "news",
+  "sortOrder": 1,
+  "status": "published",
+  "storageId": "cnt_000296",
+  "summary": {
+    "en": "",
+    "ko": "",
+    "ja": "QueryPie AI合同会社は、AIモデルやMCP対応ツールへの接続、利用権限、予算、利用ログを一元管理する「QueryPie AI Gateway」を、2026年12月11日より日本企業向けに提供開始しました。AI利用の可視化とコスト管理、機密情報の点検までを共通の入口で支援します。"
+  },
+  "title": {
+    "en": "",
+    "ko": "",
+    "ja": "企業のAI活用をセキュリティ統制で支える「QueryPie AI Gateway」を提供開始"
+  },
+  "visibleLocales": [
+    "ja"
+  ],
+  "locales": {
+    "ja": {
+      "htmlPath": "src/content/news/cnt_000296/ja.html",
+      "jsonPath": "src/content/news/cnt_000296/ja.tiptap.json"
+    }
+  }
+}
