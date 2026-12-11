@@ -483,11 +483,44 @@
       ]
     },
     {
+      "type": "heading",
+      "attrs": {
+        "level": 2
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "■ 製品情報・お問い合わせ"
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "content": [
         {
           "type": "text",
-          "text": "AI Gatewayについて相談する",
+          "text": "QueryPie AI Gateway（AIG）公式ページ："
+        },
+        {
+          "type": "text",
+          "text": "https://querypie.ai/ai-gateway",
+          "marks": [
+            {
+              "type": "link",
+              "attrs": {
+                "href": "https://querypie.ai/ai-gateway"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "製品に関するご相談はこちら",
           "marks": [
             {
               "type": "link",
