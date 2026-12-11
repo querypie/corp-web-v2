@@ -483,69 +483,18 @@
       ]
     },
     {
-      "type": "heading",
-      "attrs": {
-        "level": 2
-      },
+      "type": "paragraph",
       "content": [
         {
           "type": "text",
-          "text": "■ 製品情報・お問い合わせ"
-        }
-      ]
-    },
-    {
-      "type": "bulletList",
-      "content": [
-        {
-          "type": "listItem",
-          "content": [
+          "text": "AI Gatewayについて相談する",
+          "marks": [
             {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "QueryPie AI Gateway（AIG）公式ページ："
-                },
-                {
-                  "type": "text",
-                  "text": "https://querypie.ai/ai-gateway",
-                  "marks": [
-                    {
-                      "type": "link",
-                      "attrs": {
-                        "href": "https://querypie.ai/ai-gateway"
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "listItem",
-          "content": [
-            {
-              "type": "paragraph",
-              "content": [
-                {
-                  "type": "text",
-                  "text": "製品に関するご相談："
-                },
-                {
-                  "type": "text",
-                  "text": "https://querypie.ai/ja/contact-us?inquiry=ai-consulting&product=aig",
-                  "marks": [
-                    {
-                      "type": "link",
-                      "attrs": {
-                        "href": "https://querypie.ai/ja/contact-us?inquiry=ai-consulting&product=aig"
-                      }
-                    }
-                  ]
-                }
-              ]
+              "type": "link",
+              "attrs": {
+                "href": "https://querypie.ai/contact-us?inquiry=ai-consulting&product=aig",
+                "class": "event-cta-button"
+              }
             }
           ]
         }
@@ -619,147 +568,11 @@
       ]
     },
     {
-      "type": "heading",
-      "attrs": {
-        "level": 2
-      },
-      "content": [
-        {
-          "type": "text",
-          "text": "【会社概要】"
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "attrs": {
-        "level": 3
-      },
-      "content": [
-        {
-          "type": "text",
-          "text": "■ QueryPie AIについて"
-        }
-      ]
-    },
-    {
-      "type": "paragraph",
-      "content": [
-        {
-          "type": "text",
-          "text": "QueryPie AIは、2016年に米国シリコンバレーで設立された、エンタープライズ向けAIとセキュリティの専門企業です。データセキュリティの技術と知見を土台に、AIガバナンスを中核に据え、セキュリティソリューション、AIプラットフォーム、企業のAIトランスフォーメーション（AX）支援まで、幅広い製品とサービスを提供しています。"
-        }
-      ]
-    },
-    {
-      "type": "paragraph",
-      "content": [
-        {
-          "type": "text",
-          "text": "主な事業は次の3つです。1つ目は、AI Securityで、データ・インフラ・業務システムへのアクセスを制御するプラットフォーム「ACP」、AI Gateway、AIペネトレーションテストサービスなどを提供しています。2つ目は、企業のSaaS・データ・社内システムとAIエージェントをつないで業務を自動化する「AI Platform（AIP）」です。3つ目は、フォワードデプロイドエンジニア（FDE）による企業のAX支援です。"
-        }
-      ]
-    },
-    {
-      "type": "paragraph",
-      "content": [
-        {
-          "type": "text",
-          "text": "このほか、リアルタイムAI通訳「Lingo」、社内データからコンテンツを作る「NotePie」、デスクトップAIエージェント「Aru」などのAIアプリケーションを提供しています。企業向けにカスタマイズしたローカルLLMや、会計・税理士事務所のAXを支援するAIロールアップ事業にも、事業領域を広げています。"
-        }
-      ]
-    },
-    {
-      "type": "paragraph",
-      "content": [
-        {
-          "type": "text",
-          "text": "SOC 2 Type II、CSA STAR、ISO/IEC 27001、ISO/IEC 42001などの主要な認証を取得しています。Y Combinator、Salesforce Ventures、Z Venture Capitalなどのグローバル投資家から累計60億円以上を調達し、日本・米国・東南アジアを中心に事業を拡大しています。"
-        }
-      ]
-    },
-    {
-      "type": "paragraph",
-      "content": [
-        {
-          "type": "text",
-          "text": "日本法人 会社情報",
-          "marks": [
-            {
-              "type": "bold"
-            }
-          ]
-        },
-        {
-          "type": "hardBreak"
-        },
-        {
-          "type": "text",
-          "text": "QueryPie AI合同会社"
-        },
-        {
-          "type": "hardBreak"
-        },
-        {
-          "type": "text",
-          "text": "〒105-6490 東京都港区虎ノ門1丁目17番1号 虎ノ門ヒルズ ビジネスタワー15階"
-        },
-        {
-          "type": "hardBreak"
-        },
-        {
-          "type": "text",
-          "text": "https://www.querypie.ai/",
-          "marks": [
-            {
-              "type": "link",
-              "attrs": {
-                "href": "https://www.querypie.ai/"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "type": "paragraph",
       "content": [
         {
           "type": "text",
           "text": "※本文中の会社名・サービス名は、各社の登録商標です。"
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "attrs": {
-        "level": 2
-      },
-      "content": [
-        {
-          "type": "text",
-          "text": "【本件に関するお問い合わせ先】"
-        }
-      ]
-    },
-    {
-      "type": "paragraph",
-      "content": [
-        {
-          "type": "text",
-          "text": "QueryPie AI合同会社 広報担当　Email："
-        },
-        {
-          "type": "text",
-          "text": "pr@querypie.com",
-          "marks": [
-            {
-              "type": "link",
-              "attrs": {
-                "href": "mailto:pr@querypie.com"
-              }
-            }
-          ]
         }
       ]
     },
