@@ -1,0 +1,33 @@
+{
+  "authorName": "",
+  "authorRole": "",
+  "categorySlug": "events",
+  "contentType": "content",
+  "dateIso": "2026-12-14",
+  "downloadCoverImageSrc": "",
+  "downloadPdfFileName": "",
+  "downloadPdfFileNameByLocale": { "en": "", "ko": "", "ja": "" },
+  "downloadPdfMode": "none",
+  "downloadPdfSrc": "",
+  "downloadPdfSrcByLocale": { "en": "", "ko": "", "ja": "" },
+  "enableDownloadButton": false,
+  "externalUrl": "",
+  "gatingLevel": "none",
+  "hideHeroImage": false,
+  "id": "ai-penetration-testing-introduction-webinar",
+  "imageSrc": "/resources/events/ai-penetration-testing-introduction-webinar.webp",
+  "relatedIds": ["air-company-multi-agent-a2a-webinar", "air-company-ai-tools-comparison-webinar"],
+  "section": "resources",
+  "sortOrder": -1,
+  "status": "published",
+  "storageId": "cnt_000298",
+  "summary": { "en": "", "ko": "", "ja": "2026年12月22日（火）・2027年1月20日（水）開催。Web・APIのリスク発見から、修正の優先順位づけ、再確認、経営・取引先への説明まで。AIペネトレーションテストの画面デモを交え、継続的な脆弱性対策の判断基準を45分で解説します。" },
+  "title": { "en": "", "ko": "", "ja": "【無料ウェビナー】その脆弱性診断、年1回で足りますか？経営と現場で考えるAIペネトレーションテスト入門" },
+  "visibleLocales": ["ja"],
+  "locales": {
+    "ja": {
+      "htmlPath": "src/content/resources/events/cnt_000298/ja.html",
+      "jsonPath": "src/content/resources/events/cnt_000298/ja.tiptap.json"
+    }
+  }
+}
