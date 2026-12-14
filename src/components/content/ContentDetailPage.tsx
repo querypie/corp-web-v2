@@ -8,6 +8,8 @@ import ContentShareActions from "./ContentShareActions";
 import { getAcpLabNotesCopy } from "@/copy/acpLabNotes";
 import type { LabNote } from "@/features/content/acpLabNotes";
 import { getLockedPdfButtonLabel, getPdfWhitePaperButtonLabel } from "@/features/content/data";
+import { compactWebinarIds } from "@/copy/eventPresentation";
+import WebinarDetailPage from "@/components/pages/resources/WebinarDetailPage";
 
 export type ContentDetailPageProps = {
   labNote?: LabNote;
@@ -77,12 +79,29 @@ export default function ContentDetailPage({
   parentLabel = "Resources",
   shareUrl,
   showSidebarNav = true,
+  slug,
   title,
   unlockCookieName,
   writer,
   writerRole,
 }: ContentDetailPageProps) {
   const labCopy = getAcpLabNotesCopy(locale);
+  if (locale === "ja" && compactWebinarIds.has(slug)) {
+    return <WebinarDetailPage
+      bodyHtml={bodyHtml}
+      category={category}
+      contentOverlay={contentOverlay}
+      date={date}
+      docsHref={docsHref}
+      hideHeroImage={hideHeroImage}
+      heroImageAlt={heroImageAlt}
+      heroImageSrc={heroImageSrc}
+      locale={locale}
+      parentLabel={parentLabel}
+      shareUrl={shareUrl}
+      title={title}
+    />;
+  }
   return (
     <div className={`flex w-full justify-center ${pageXPaddingClassName} pb-10`}>
       <article className="flex w-full max-w-[1200px] flex-col gap-[120px]">
