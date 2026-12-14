@@ -32,18 +32,15 @@
                   "text": "第1回"
                 },
                 {
+                  "type": "text",
+                  "text": "　2026年12月22日（火）"
+                },
+                {
                   "type": "hardBreak"
                 },
                 {
                   "type": "text",
-                  "text": "2026年12月22日（火）"
-                },
-                {
-                  "type": "hardBreak"
-                },
-                {
-                  "type": "text",
-                  "text": "11:30〜12:15（日本時間）"
+                  "text": "11:30〜12:15"
                 }
               ]
             }
@@ -65,23 +62,34 @@
                   "text": "第2回"
                 },
                 {
+                  "type": "text",
+                  "text": "　2027年1月20日（水）"
+                },
+                {
                   "type": "hardBreak"
                 },
                 {
                   "type": "text",
-                  "text": "2027年1月20日（水）"
-                },
-                {
-                  "type": "hardBreak"
-                },
-                {
-                  "type": "text",
-                  "text": "13:00〜13:45（日本時間）"
+                  "text": "13:00〜13:45"
                 }
               ]
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "※両日とも同じ内容です。時刻はすべて日本時間です。"
+        }
+      ]
+    },
+    {
+      "type": "bulletList",
+      "content": [
         {
           "type": "listItem",
           "content": [
@@ -131,15 +139,6 @@
       "content": [
         {
           "type": "text",
-          "text": "※両日とも同じ内容です。"
-        }
-      ]
-    },
-    {
-      "type": "paragraph",
-      "content": [
-        {
-          "type": "text",
           "marks": [
             {
               "type": "link",
@@ -161,14 +160,7 @@
       "content": [
         {
           "type": "text",
-          "text": "Zoomの登録ページへ移動します（別タブで開きます）。"
-        },
-        {
-          "type": "hardBreak"
-        },
-        {
-          "type": "text",
-          "text": "遷移先で必要事項を入力して、参加登録をお願いします。"
+          "text": "Zoomの登録ページへ移動します（別タブで開きます）。遷移先で必要事項を入力して、参加登録をお願いします。"
         }
       ]
     },
@@ -339,7 +331,7 @@
       "content": [
         {
           "type": "text",
-          "text": "最初に診断すべき対象を選ぶ基準"
+          "text": "01　最初に診断すべき対象を選ぶ基準"
         }
       ]
     },
@@ -360,7 +352,7 @@
       "content": [
         {
           "type": "text",
-          "text": "脆弱性対策における役割の整理"
+          "text": "02　脆弱性対策における役割の整理"
         }
       ]
     },
@@ -381,7 +373,7 @@
       "content": [
         {
           "type": "text",
-          "text": "修正の優先順位から、再確認・説明まで"
+          "text": "03　修正の優先順位から、再確認・説明まで"
         }
       ]
     },
@@ -814,6 +806,18 @@
       ]
     },
     {
+      "type": "heading",
+      "attrs": {
+        "level": 3
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "前川 一真 / Kazuma Maekawa"
+        }
+      ]
+    },
+    {
       "type": "paragraph",
       "content": [
         {
@@ -826,18 +830,6 @@
         {
           "type": "text",
           "text": "テクニカルスペシャリスト / Forward Deployed Engineer"
-        }
-      ]
-    },
-    {
-      "type": "heading",
-      "attrs": {
-        "level": 3
-      },
-      "content": [
-        {
-          "type": "text",
-          "text": "前川 一真 / Kazuma Maekawa"
         }
       ]
     },

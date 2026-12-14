@@ -21,7 +21,10 @@ describe("owned Japanese webinar presentation", () => {
     expect(within(overview).getByText(/2026年12月22日/)).toBeInTheDocument();
     expect(within(overview).getByText(/2027年1月20日/)).toBeInTheDocument();
     expect(within(overview).getByRole("link", { name: "ウェビナーに申し込む（無料）" })).toBeInTheDocument();
-    expect(screen.getByText("公開日：2026年12月14日")).toBeInTheDocument();
+    expect(screen.getByText("2026年12月14日")).toHaveClass("type-body-md");
+    expect(screen.queryByText(/公開日：/)).not.toBeInTheDocument();
+    expect(screen.getByText("ウェビナー", { exact: true })).toBeInTheDocument();
+    expect(screen.queryByText("オンライン開催", { exact: true })).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("その脆弱性診断、年1回で足りますか？");
     const ctas = screen.getAllByRole("link", { name: "ウェビナーに申し込む（無料）" });
     expect(ctas).toHaveLength(2);
@@ -31,6 +34,17 @@ describe("owned Japanese webinar presentation", () => {
       expect(cta.parentElement?.nextElementSibling).toHaveTextContent("Zoomの登録ページへ移動します（別タブで開きます）。");
     }
     expect(screen.getAllByRole("row")).toHaveLength(8);
+    const speaker = screen.getByRole("heading", { name: "前川 一真 / Kazuma Maekawa" });
+    expect(speaker.nextElementSibling).toHaveTextContent("QueryPie AI合同会社");
+    expect(speaker.nextElementSibling).toHaveTextContent("テクニカルスペシャリスト / Forward Deployed Engineer");
+    expect(screen.getByRole("heading", { name: /^01/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^02/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^03/ })).toBeInTheDocument();
+    const sameContent = within(overview).getByText("※両日とも同じ内容です。時刻はすべて日本時間です。");
+    expect(sameContent.previousElementSibling).toHaveTextContent("2027年1月20日");
+    expect(sameContent.nextElementSibling).toHaveTextContent("開催形式");
+    const registrationNote = within(overview).getByText(/^Zoomの登録ページへ移動します/);
+    expect(registrationNote.querySelector("br")).toBeNull();
     const original = document.createElement("div");
     original.innerHTML = bodyHtml;
     const actual = screen.getByRole("article").textContent!.replace(/\s/g, "");
@@ -42,7 +56,7 @@ describe("owned Japanese webinar presentation", () => {
   it("leaves other events on the existing article presentation", () => {
     render(<ContentDetailPage {...props} slug="another-event" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(title);
-    expect(screen.queryByText("公開日：2026年12月14日")).not.toBeInTheDocument();
+    expect(screen.getByText("2026年12月14日")).toBeInTheDocument();
   });
 
   it("accepts edited headings and content before the first section", () => {

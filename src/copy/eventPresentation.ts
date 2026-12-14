@@ -5,8 +5,6 @@ export const compactWebinarIds = new Set([
 
 export const compactWebinarCopy = {
   breadcrumbLabel: "現在のページ",
-  freeLabel: "無料ウェビナー",
-  onlineLabel: "オンライン開催",
-  publishedLabel: "公開日：",
+  webinarLabel: "ウェビナー",
   backLabel: "イベント一覧に戻る",
 };
