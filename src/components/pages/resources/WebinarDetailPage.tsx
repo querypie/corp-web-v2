@@ -37,7 +37,7 @@ export default function WebinarDetailPage({
         <div className={styles.body}>
           {sections.map((html, index) => (
             <section
-              className={index === 0 ? styles.overview : index === sections.length - 1 ? styles.cta : styles.section}
+              className={index === 0 ? styles.overview : index === sections.length - 1 ? styles.cta : index === sections.length - 2 ? `${styles.section} ${styles.speaker}` : styles.section}
               key={index}
             >
               <ContentBodyPreview bodyHtml={html} locale={locale} />

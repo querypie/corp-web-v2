@@ -32,8 +32,11 @@
                   "text": "第1回"
                 },
                 {
+                  "type": "hardBreak"
+                },
+                {
                   "type": "text",
-                  "text": "　2026年12月22日（火）"
+                  "text": "2026年12月22日（火）"
                 },
                 {
                   "type": "hardBreak"
@@ -62,8 +65,11 @@
                   "text": "第2回"
                 },
                 {
+                  "type": "hardBreak"
+                },
+                {
                   "type": "text",
-                  "text": "　2027年1月20日（水）"
+                  "text": "2027年1月20日（水）"
                 },
                 {
                   "type": "hardBreak"
