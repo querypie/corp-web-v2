@@ -128,7 +128,7 @@ export const anniversaryHistoryLocales = {
   },
   "데이터 거버넌스 솔루션 출시": {
     en: ["Data governance solution launches", "We released QueryPie to help companies manage who can access data and track how it’s used. Yanolja and Kakao Pay were among its first customers."],
-    ja: ["データガバナンス製品DACを提供開始", "データベースアクセス制御製品「QueryPie DAC（Database Access Controller）」の提供を開始しました。企業がデータへのアクセス権限と利用状況を管理できます。YanoljaやKakao Payが初期の導入企業となりました。"],
+    ja: ["データガバナンス製品DACを提供開始", "データベースアクセス制御「QueryPie DAC（Database Access Controller）」の提供を開始しました。企業がデータへのアクセス権限と利用状況を管理できます。YanoljaやKakao Payが初期の導入企業となりました。"],
   },
   "Okta Integration Network 합류": {
     en: ["Joining the Okta Integration Network", "As an integration partner, we connected Okta’s identity authentication with QueryPie’s data access controls."],
@@ -144,7 +144,7 @@ export const anniversaryHistoryLocales = {
   },
   "DAC에 이어 서버 접근 제어 제품 SAC 출시": {
     en: ["From DAC to SAC: access control expands to servers", "After building DAC to manage database access, we released SAC to control server access and record user activity."],
-    ja: ["サーバーアクセス制御製品SACを提供開始", "データベースアクセスを管理するQueryPie DACに続き、サーバーアクセス制御製品「QueryPie SAC（System Access Controller）」の提供を開始しました。アクセス権限を管理し、操作履歴を記録できます。"],
+    ja: ["サーバーアクセス制御SACを提供開始", "データベースアクセスを管理するQueryPie DACに続き、サーバーアクセス制御「QueryPie SAC（System Access Controller）」の提供を開始しました。アクセス権限を管理し、操作履歴を記録できます。"],
   },
   "Salesforce Ventures·Z Venture Capital 투자 유치": {
     en: ["Salesforce Ventures and Z Venture Capital invest", "The two firms joined as strategic investors as QueryPie expanded its business with local partners in Japan."],
@@ -160,11 +160,11 @@ export const anniversaryHistoryLocales = {
   },
   "쿠버네티스 접근 제어 제품 KAC 출시": {
     en: ["KAC launches for Kubernetes access control", "KAC brings role and access policy management across Kubernetes environments together and makes API activity visible for each user."],
-    ja: ["Kubernetesアクセス制御製品KACを提供開始", "複数のKubernetes環境を一元管理する「QueryPie KAC（Kubernetes Access Controller）」の提供を開始しました。ロールとアクセスポリシーを管理し、ユーザーごとのAPI操作を確認できます。"],
+    ja: ["Kubernetesアクセス制御KACを提供開始", "複数のKubernetes環境を一元管理する「QueryPie KAC（Kubernetes Access Controller）」の提供を開始しました。ロールとアクセスポリシーを管理し、ユーザーごとのAPI操作を確認できます。"],
   },
   "민감정보 탐지 솔루션 AIDD 출시": {
     en: ["AIDD launches for sensitive data discovery", "AIDD finds personal and other sensitive information in enterprise data and systems, so teams can use the findings in security policies and audits."],
-    ja: ["機密情報検出ソリューションAIDDを提供開始", "機密情報検出ソリューション「AIDD」の提供を開始しました。企業のデータやシステム資産から個人情報などの機密データを検出し、その結果をセキュリティポリシーや監査に活用できます。"],
+    ja: ["機密情報検出ソリューションAIDDを提供開始", "機密情報検出ソリューション「AI Data Discovery (AIDD)」の提供を開始しました。企業のデータやシステム資産から個人情報などの機密データを検出し、その結果をセキュリティポリシーや監査に活用できます。"],
   },
   "레알 마드리드 액셀러레이터 선정": {
     en: ["Selected for the Real Madrid accelerator", "The Real Madrid Next Accelerator for Asia selected QueryPie for a program that brings Asian startups and the sports industry together."],
@@ -196,7 +196,7 @@ export const anniversaryHistoryLocales = {
   },
   "접근 제어 커뮤니티 버전 공개": {
     en: ["Community edition of access control released", "We released a free edition for startups and small businesses to try access control and auditing for databases, servers, Kubernetes, and web applications."],
-    ja: ["アクセス制御製品のコミュニティ版を提供開始", "スタートアップや中小企業が、データベース、サーバー、Kubernetes、Webアプリケーションのアクセス制御と監査を試せるコミュニティ版の提供を開始しました。"],
+    ja: ["アクセス制御のコミュニティ版を提供開始", "スタートアップや中小企業が、データベース、サーバー、Kubernetes、Webアプリケーションのアクセス制御と監査を試せるコミュニティ版の提供を開始しました。"],
   },
   "일본 HR 기업 Payroll과 보안 협력": {
     en: ["Security partnership with Japan’s Payroll", "We began working with Japanese payroll provider Payroll on AI security technology to help protect HR data."],
@@ -204,7 +204,7 @@ export const anniversaryHistoryLocales = {
   },
   "QueryPie AIP와 FDE 서비스 출시": {
     en: ["QueryPie AIP and FDE Services launch", "We launched AIP to connect AI with enterprise tools. We also introduced FDE Services, where engineers work with customers on site to put AI into practice."],
-    ja: ["QueryPie AIPとFDEサービスを提供開始", "企業の業務ツールとAIをつなぐプラットフォーム「QueryPie AIP」の提供を開始しました。エンジニアがお客様の現場で導入と実装を支援するFDEサービスの提供も開始しました。"],
+    ja: ["QueryPie AIPとFDEサービスを提供開始", "企業の業務ツールとAIをつなぐプラットフォーム「QueryPie AIP」と、FDE（Forward Deployed Engineer）サービスの提供を開始しました。FDEサービスでは、エンジニアがお客様の現場で導入・実装を支援します。"],
   },
   "TerraSky, mitoco Buddy에 AIP 채택": {
     en: ["TerraSky chooses AIP for mitoco Buddy", "Japanese cloud provider TerraSky announced mitoco Buddy, an AI agent for work. It uses QueryPie AIP to connect AI with enterprise tools and data."],
