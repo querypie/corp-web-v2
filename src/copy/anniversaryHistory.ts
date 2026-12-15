@@ -50,6 +50,7 @@ const milestones = [
     },
   }),
   event("2020-06", "제품 출시", "데이터 거버넌스 솔루션 출시", "기업이 데이터 접근 권한과 사용 이력을 관리할 수 있도록 QueryPie를 출시했습니다. 야놀자와 카카오페이 등이 초기 고객이 됐습니다.", "뉴스와이어 · 회사 보도자료", seed, {
+    plainTitleNames: ["データガバナンス"],
     photo: {
       src: "/assets/pages/anniversary/data-governance-dac.webp",
       width: 1200,
@@ -78,6 +79,7 @@ const milestones = [
     },
   }),
   event("2023-08", "제품 출시", "DAC에 이어 서버 접근 제어 제품 SAC 출시", "데이터베이스 접속을 관리하는 DAC에 이어, 서버 접속 권한을 관리하고 작업 이력을 기록하는 SAC를 출시했습니다.", "데이터넷", datanet + "185851", {
+    plainTitleNames: ["アクセス制御"],
     photo: {
       src: "/assets/pages/anniversary/sac-architecture.webp",
       width: 1200,

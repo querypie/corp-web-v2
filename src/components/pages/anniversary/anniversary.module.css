@@ -397,6 +397,19 @@
   word-break: normal;
   line-break: strict;
 }
+.page:lang(ja) :is(.entryHeader h3, .entryCopy) {
+  word-break: auto-phrase;
+}
+@media (min-width: 768px) {
+  .page:lang(ja) .entryCopy {
+    max-inline-size: min(100%, 42ic);
+  }
+  .page:lang(ja) .entryHeader h3 {
+    max-inline-size: 100%;
+    font-size: clamp(26px, 2.5vw, 32px);
+    line-height: 1.4;
+  }
+}
 .entry[data-align="right"] { text-align: right; }
 .entry[data-align="right"] :is(.entryHeader h3, .entryCopy, .entryPhoto) {
   margin-inline-start: auto;
