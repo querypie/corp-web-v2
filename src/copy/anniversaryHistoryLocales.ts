@@ -140,7 +140,7 @@ export const anniversaryHistoryLocales = {
   },
   "신용보증기금 혁신아이콘 선정": {
     en: ["Named a KODIT Innovation Icon", "The Korea Credit Guarantee Fund selected us for Innovation Icon, its program for startups with high growth potential."],
-    ja: ["韓国信用保証基金の「Innovation Icon」に選定", "成長が期待されるスタートアップを支援する韓国信用保証基金の「Innovation Icon」に選ばれました。"],
+    ja: ["韓国信用保証基金の\n「Innovation Icon」に選定", "成長が期待されるスタートアップを支援する韓国信用保証基金の「Innovation Icon」に選ばれました。"],
   },
   "DAC에 이어 서버 접근 제어 제품 SAC 출시": {
     en: ["From DAC to SAC: access control expands to servers", "After building DAC to manage database access, we released SAC to control server access and record user activity."],
