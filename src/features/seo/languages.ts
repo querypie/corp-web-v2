@@ -5,7 +5,7 @@ import { isJapaneseSiteHostname } from "@/features/routing/siteDomainRouting";
 
 const staticPaths = new Set([
   "/", "/about-us", "/certifications", "/contact-us", "/apps/slack", "/community-license",
-  "/querypie/license/community/apply", "/cookie-preference", "/privacy-policy", "/terms-of-service", "/eula",
+  "/querypie/license/community/apply", "/ai-gateway/license", "/cookie-preference", "/privacy-policy", "/terms-of-service", "/eula",
   ...Object.values(publicCategoryPaths).flatMap(group => Object.values(group)),
 ]);
 const productionHosts = new Set(["www.querypie.com", "querypie.com", "querypie.ai", "www.querypie.ai"]);

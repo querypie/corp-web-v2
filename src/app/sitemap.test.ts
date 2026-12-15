@@ -29,6 +29,7 @@ describe("sitemap route", () => {
     expect(urls).toContain("https://www.querypie.com/ko");
     expect(urls).toContain("https://www.querypie.com/ko/community-license");
     expect(urls).toContain("https://www.querypie.com/en/plans/aip");
+    expect(urls).toContain("https://www.querypie.com/en/plans/aig");
     expect(urls).toContain("https://www.querypie.com/en/qev");
     expect(urls).toContain("https://www.querypie.com/en/qlm");
     expect(urls).toContain("https://www.querypie.com/ko/qev");

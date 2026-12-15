@@ -197,7 +197,7 @@ describe("getShellMenuCopy", () => {
       { title: "데모", items: ["ACP 활용", "AIP 활용"] },
       { title: "리소스", items: ["제품 소개", "용어집", "매뉴얼", "화이트페이퍼", "블로그", "ACP 실습 노트", "고객의 목소리", "이벤트", "ACP 커뮤니티 에디션", "ACP 문서", "AIP 시작하기", "AIP 문서"] },
       { title: "회사", items: ["회사 소개", "인증", "Trust Center", "뉴스", "문의하기"] },
-      { title: "가격 · 플랜", items: ["ACP", "AIP"] },
+      { title: "가격 · 플랜", items: ["ACP", "AIP", "AIG"] },
     ]);
     expect(getShellMenuCopy("ja").footerSections).toEqual([
       { title: "プラットフォーム", items: ["AIプラットフォーム - AIP", "アクセス制御プラットフォーム - ACP", "AIゲートウェイ - AIG"] },
@@ -220,14 +220,16 @@ describe("getShellMenuCopy", () => {
 });
 
 describe("plans navigation", () => {
-  it("Plans 메뉴는 AIP/ACP 경로를 사용한다", () => {
+  it("Plans 메뉴는 ACP/AIP/AIG 경로를 사용한다", () => {
     expect(getPlansSubItems("en")).toEqual([
       { label: "ACP", href: "/en/plans/acp" },
       { label: "AIP", href: "/en/plans/aip" },
+      { label: "AIG", href: "/en/plans/aig" },
     ]);
     expect(getPlansSubItems("ko")).toEqual([
       { label: "ACP", href: "/ko/plans/acp" },
       { label: "AIP", href: "/ko/plans/aip" },
+      { label: "AIG", href: "/ko/plans/aig" },
     ]);
   });
 
@@ -273,9 +275,10 @@ describe("getFooterHref", () => {
     expect(getFooterHref("ACP ドキュメント", "ja")).toBe("https://docs.querypie.com/ko");
   });
 
-  it("footer plans 링크는 AIP/ACP 경로를 사용한다", () => {
+  it("footer plans 링크는 AIP/ACP/AIG 경로를 사용한다", () => {
     expect(getFooterHref("AIP", "en")).toBe("/en/plans/aip");
     expect(getFooterHref("ACP", "ko")).toBe("/ko/plans/acp");
+    expect(getFooterHref("AIG", "en")).toBe("/en/plans/aig");
     expect(getFooterHref("価格・プラン", "ja")).toBe("/ja/plans/acp");
   });
 

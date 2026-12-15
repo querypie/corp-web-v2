@@ -1,7 +1,7 @@
 import type { Locale } from "@/constants/i18n";
 import type { OfferingId } from "@/constants/offerings";
 
-export type PricingProductKey = "aip" | "acp";
+export type PricingProductKey = "aip" | "acp" | "aig";
 
 export type PlanCard = {
   billingLabel?: string;
