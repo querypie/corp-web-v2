@@ -252,7 +252,7 @@ export const anniversaryHistoryLocales = {
   },
   "기업 AI 통합 관리 솔루션 AI Gateway 출시": {
     en: ["AI Gateway launches as a unified enterprise AI management solution", "We launched AI Gateway to connect and manage AI models and MCP tools in one place. It centralizes API key management, access permissions, and security policies, while providing visibility into usage, costs, and activity logs to support secure and efficient enterprise AI operations."],
-    ja: ["企業向けAI統合管理ソリューションAI Gatewayを提供開始", "企業向けAI統合管理ソリューション「AI Gateway」の提供を開始しました。AIモデルとMCPツールを一か所で接続・管理し、APIキー、アクセス権限、セキュリティポリシーを一元管理できます。"],
+    ja: ["企業向けAI統合管理ソリューションAI Gatewayを発表", "企業向けAI統合管理ソリューション「QueryPie AI Gateway」を発表しました。AIモデルとMCPツールを一か所で接続・管理し、APIキー、アクセス権限、セキュリティポリシーを一元管理するソリューションです。"],
   },
   "자체 개발 LLM 'QLM' 출시": {
     en: ["In-house LLM 'QLM' launched", "QLM is a frontier-class LLM developed in-house by QueryPie and operated in our own data centers, minimizing the risk of data leaving the company. It delivers excellent AI performance at a reasonable cost while complying with enterprise security policies."],
