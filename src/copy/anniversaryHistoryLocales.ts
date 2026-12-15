@@ -128,7 +128,7 @@ export const anniversaryHistoryLocales = {
   },
   "데이터 거버넌스 솔루션 출시": {
     en: ["Data governance solution launches", "We released QueryPie to help companies manage who can access data and track how it’s used. Yanolja and Kakao Pay were among its first customers."],
-    ja: ["データベースアクセス制御製品DACを提供開始", "データベースアクセス制御製品「QueryPie DAC（Database Access Controller）」の提供を開始しました。企業がデータへのアクセス権限と利用状況を管理できます。YanoljaやKakao Payが初期の導入企業となりました。"],
+    ja: ["データガバナンス製品DACを提供開始", "データベースアクセス制御製品「QueryPie DAC（Database Access Controller）」の提供を開始しました。企業がデータへのアクセス権限と利用状況を管理できます。YanoljaやKakao Payが初期の導入企業となりました。"],
   },
   "Okta Integration Network 합류": {
     en: ["Joining the Okta Integration Network", "As an integration partner, we connected Okta’s identity authentication with QueryPie’s data access controls."],
