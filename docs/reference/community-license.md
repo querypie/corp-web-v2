@@ -6,14 +6,7 @@ Community License 신청/발급 기능은 API Route 기반으로 처리하며, �
 
 ## URL
 
-| 환경 | URL |
-|------|-----|
-| Staging | `https://stage-v2.querypie.com/en/community-license` |
-| Production | `https://www-v2.querypie.com/en/community-license` |
-
-다국어: `/en/community-license`, `/ko/community-license`, `/ja/community-license`
-
-Contact Us 폼 UI 기반 신청 경로: `/en/querypie/license/community/apply`, `/ko/querypie/license/community/apply`, `/ja/querypie/license/community/apply`
+내부 라우트는 `/{locale}/community-license`, Contact Us UI 기반 신청은 `/{locale}/querypie/license/community/apply`다. 지원 locale은 `en / ko / ja`이며 실제 공개 URL은 [도메인 라우팅](site-domain-routing.md)을 따른다. 환경별 도메인은 [배포 문서](vercel-deployment.md)에서 관리한다.
 
 ---
 
