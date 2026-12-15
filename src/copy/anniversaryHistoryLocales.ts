@@ -84,7 +84,7 @@ export const aiddPhotoAlt = {
 export const kakaoPhotoAlt = {
   ko: "카카오인베스트먼트 로고",
   en: "kakao investment logo",
-  ja: "kakao investmentのロゴ",
+  ja: "Kakao Investmentのロゴ",
 };
 
 export const lgPhotoAlt = {
@@ -120,7 +120,7 @@ export const anniversaryHistoryLocales = {
   },
   "LG Startup Competition 수상": {
     en: ["LG Startup Competition award", "In the year we released our first product, we won an award at the LG Startup Competition."],
-    ja: ["LG Startup Competitionで受賞", "最初の製品を提供開始した年に、LG Startup Competitionで受賞しました。"],
+    ja: ["LG Startup Competitionで受賞", "最初の製品の提供を開始した年に、LG Startup Competitionで受賞しました。"],
   },
   "Y Combinator W20 선정": {
     en: ["Selected for Y Combinator W20", "We received investment from U.S. startup accelerator Y Combinator. That same year, we shifted our focus from SQL developer tools to protecting enterprise data."],
@@ -180,7 +180,7 @@ export const anniversaryHistoryLocales = {
   },
   "웹 애플리케이션 접근 제어 WAC 초기 버전 공개": {
     en: ["First version of WAC released", "With QueryPie 10.2.0, we introduced the first version of WAC, which controls who can access internal web applications."],
-    ja: ["Webアプリケーションアクセス制御WACの初期版を提供開始", "Webアプリケーションへのアクセスを管理する「QueryPie WAC（Web Access Controller）」の初期版を、QueryPie 10.2.0で提供開始しました。"],
+    ja: ["Webアプリケーションアクセス制御WACの初期版を提供開始", "Webアプリケーションへのアクセスを管理する「QueryPie WAC（Web Access Controller）」の初期版の提供を、QueryPie 10.2.0で開始しました。"],
   },
   "황인서 대표, 소프트웨어 CEO 50인 선정": {
     en: ["Brant Hwang named a top 50 software CEO", "The Software Report included QueryPie founder Brant Hwang in its Top 50 Software CEOs of 2024."],
@@ -204,7 +204,7 @@ export const anniversaryHistoryLocales = {
   },
   "QueryPie AIP와 FDE 서비스 출시": {
     en: ["QueryPie AIP and FDE Services launch", "We launched AIP to connect AI with enterprise tools. We also introduced FDE Services, where engineers work with customers on site to put AI into practice."],
-    ja: ["QueryPie AIPとFDEサービスの提供開始", "企業の業務ツールとAIをつなぐプラットフォーム「QueryPie AIP」の提供を開始しました。エンジニアがお客様の現場で導入と実装を支援するFDEサービスも始めました。"],
+    ja: ["QueryPie AIPとFDEサービスを提供開始", "企業の業務ツールとAIをつなぐプラットフォーム「QueryPie AIP」の提供を開始しました。エンジニアがお客様の現場で導入と実装を支援するFDEサービスの提供も開始しました。"],
   },
   "TerraSky, mitoco Buddy에 AIP 채택": {
     en: ["TerraSky chooses AIP for mitoco Buddy", "Japanese cloud provider TerraSky announced mitoco Buddy, an AI agent for work. It uses QueryPie AIP to connect AI with enterprise tools and data."],
@@ -216,7 +216,7 @@ export const anniversaryHistoryLocales = {
   },
   "AIP, LRQA 한국 1호 고객으로 ISO/IEC 42001 인증 획득": {
     en: ["AIP becomes LRQA Korea’s first ISO/IEC 42001 client", "AIP earned ISO/IEC 42001 certification as LRQA Korea’s first client, recognizing its system for identifying and managing risks in AI development and operations."],
-    ja: ["AIPがISO/IEC 42001認証を取得", "QueryPie AIPがISO/IEC 42001認証を取得し、AIマネジメントシステムが認証されました。"],
+    ja: ["AIPがISO/IEC 42001認証を取得", "QueryPie AIPがISO/IEC 42001認証を取得しました。AIマネジメントシステムに関する国際規格に基づく認証です。"],
   },
   "실시간 통역 서비스 Lingo 공개": {
     en: ["Lingo introduces real-time interpretation", "Lingo provides live captions and translation for multilingual meetings, then helps teams summarize the discussion and follow up afterward."],
@@ -260,6 +260,6 @@ export const anniversaryHistoryLocales = {
   },
   "AI 모의해킹 서비스 공개": {
     en: ["AI penetration testing service unveiled", "We unveiled an AI-powered penetration testing service. Our in-house security AI model QLM helps assess websites and APIs, from reporting and remediation support to retesting."],
-    ja: ["AIペネトレーションテストサービスを提供開始", "AIペネトレーションテストサービスの提供を開始しました。自社開発のセキュリティAIモデルQLMを活用し、WebサービスやAPIの診断から結果報告、修正支援、再検証まで支援します。"],
+    ja: ["AIペネトレーションテストサービスを提供開始", "AIペネトレーションテストサービスの提供を開始しました。自社開発のセキュリティAIモデルQLMを活用し、WebサービスやAPIの診断から結果報告、修正、再検証までを支援します。"],
   },
 } satisfies Record<AnniversaryMilestoneTitle, LocalizedStory>;

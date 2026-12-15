@@ -463,6 +463,13 @@ h2.closingCopy + .closingCopy {
     white-space: normal;
     text-wrap: pretty;
   }
+  .page:lang(ja) .closingCopy {
+    word-break: auto-phrase;
+    text-wrap: balance;
+  }
+  .page:lang(ja) .closingPromise {
+    white-space: pre-line;
+  }
   .closingLogo { margin-inline: 0; }
 }
 .entryPhoto {
