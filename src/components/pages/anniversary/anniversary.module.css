@@ -377,7 +377,7 @@
   }
 }
 .entryHeader h3 {
-  max-inline-size: 100%;
+  max-inline-size: 18em;
   font-size: clamp(24px, 3vw, 36px);
   line-height: 1.2;
   font-weight: 600;
@@ -398,7 +398,8 @@
   line-break: strict;
 }
 @media (min-width: 768px) {
-  .entryHeader h3 {
+  .page:lang(ja) .entryHeader h3 {
+    max-inline-size: 100%;
     white-space: nowrap;
     font-size: clamp(16px, 2vw, 24px);
   }
