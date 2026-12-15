@@ -400,6 +400,9 @@
 .page:lang(ja) :is(.entryHeader h3, .entryCopy) {
   word-break: auto-phrase;
 }
+.page:lang(ja) .entryHeader h3 {
+  white-space: pre-line;
+}
 @media (min-width: 768px) {
   .page:lang(ja) .entryCopy {
     max-inline-size: min(100%, 42ic);
@@ -462,6 +465,13 @@ h2.closingCopy + .closingCopy {
   .closingCopy {
     white-space: normal;
     text-wrap: pretty;
+  }
+  .page:lang(ja) .closingCopy {
+    word-break: auto-phrase;
+    text-wrap: balance;
+  }
+  .page:lang(ja) .closingPromise {
+    white-space: pre-line;
   }
   .closingLogo { margin-inline: 0; }
 }

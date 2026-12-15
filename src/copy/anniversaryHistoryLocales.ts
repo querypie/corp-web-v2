@@ -84,7 +84,7 @@ export const aiddPhotoAlt = {
 export const kakaoPhotoAlt = {
   ko: "카카오인베스트먼트 로고",
   en: "kakao investment logo",
-  ja: "kakao investmentのロゴ",
+  ja: "Kakao Investmentのロゴ",
 };
 
 export const lgPhotoAlt = {
@@ -120,7 +120,7 @@ export const anniversaryHistoryLocales = {
   },
   "LG Startup Competition 수상": {
     en: ["LG Startup Competition award", "In the year we released our first product, we won an award at the LG Startup Competition."],
-    ja: ["LG Startup Competitionで受賞", "最初の製品を提供開始した年に、LG Startup Competitionで受賞しました。"],
+    ja: ["LG Startup Competitionで受賞", "最初の製品の提供を開始した年に、LG Startup Competitionで受賞しました。"],
   },
   "Y Combinator W20 선정": {
     en: ["Selected for Y Combinator W20", "We received investment from U.S. startup accelerator Y Combinator. That same year, we shifted our focus from SQL developer tools to protecting enterprise data."],
@@ -128,7 +128,7 @@ export const anniversaryHistoryLocales = {
   },
   "데이터 거버넌스 솔루션 출시": {
     en: ["Data governance solution launches", "We released QueryPie to help companies manage who can access data and track how it’s used. Yanolja and Kakao Pay were among its first customers."],
-    ja: ["データガバナンス製品DACを提供開始", "データベースアクセス制御製品「QueryPie DAC（Database Access Controller）」の提供を開始しました。企業がデータへのアクセス権限と利用状況を管理できます。YanoljaやKakao Payが初期の導入企業となりました。"],
+    ja: ["データガバナンス製品DACを提供開始", "データベースアクセス制御「QueryPie DAC（Database Access Controller）」の提供を開始しました。企業がデータへのアクセス権限と利用状況を管理できます。YanoljaやKakao Payが初期の導入企業となりました。"],
   },
   "Okta Integration Network 합류": {
     en: ["Joining the Okta Integration Network", "As an integration partner, we connected Okta’s identity authentication with QueryPie’s data access controls."],
@@ -140,11 +140,11 @@ export const anniversaryHistoryLocales = {
   },
   "신용보증기금 혁신아이콘 선정": {
     en: ["Named a KODIT Innovation Icon", "The Korea Credit Guarantee Fund selected us for Innovation Icon, its program for startups with high growth potential."],
-    ja: ["韓国信用保証基金の「Innovation Icon」に選定", "成長が期待されるスタートアップを支援する韓国信用保証基金の「Innovation Icon」に選ばれました。"],
+    ja: ["韓国信用保証基金の\n「Innovation Icon」に選定", "成長が期待されるスタートアップを支援する韓国信用保証基金の「Innovation Icon」に選ばれました。"],
   },
   "DAC에 이어 서버 접근 제어 제품 SAC 출시": {
     en: ["From DAC to SAC: access control expands to servers", "After building DAC to manage database access, we released SAC to control server access and record user activity."],
-    ja: ["サーバーアクセス制御製品SACを提供開始", "データベースアクセスを管理するQueryPie DACに続き、サーバーアクセス制御製品「QueryPie SAC（System Access Controller）」の提供を開始しました。アクセス権限を管理し、操作履歴を記録できます。"],
+    ja: ["サーバーアクセス制御SACを提供開始", "データベースアクセスを管理するQueryPie DACに続き、サーバーアクセス制御「QueryPie SAC（System Access Controller）」の提供を開始しました。アクセス権限を管理し、操作履歴を記録できます。"],
   },
   "Salesforce Ventures·Z Venture Capital 투자 유치": {
     en: ["Salesforce Ventures and Z Venture Capital invest", "The two firms joined as strategic investors as QueryPie expanded its business with local partners in Japan."],
@@ -160,11 +160,11 @@ export const anniversaryHistoryLocales = {
   },
   "쿠버네티스 접근 제어 제품 KAC 출시": {
     en: ["KAC launches for Kubernetes access control", "KAC brings role and access policy management across Kubernetes environments together and makes API activity visible for each user."],
-    ja: ["Kubernetesアクセス制御製品KACを提供開始", "複数のKubernetes環境を一元管理する「QueryPie KAC（Kubernetes Access Controller）」の提供を開始しました。ロールとアクセスポリシーを管理し、ユーザーごとのAPI操作を確認できます。"],
+    ja: ["Kubernetesアクセス制御KACを提供開始", "複数のKubernetes環境を一元管理する「QueryPie KAC（Kubernetes Access Controller）」の提供を開始しました。ロールとアクセスポリシーを管理し、ユーザーごとのAPI操作を確認できます。"],
   },
   "민감정보 탐지 솔루션 AIDD 출시": {
     en: ["AIDD launches for sensitive data discovery", "AIDD finds personal and other sensitive information in enterprise data and systems, so teams can use the findings in security policies and audits."],
-    ja: ["機密情報検出ソリューションAIDDを提供開始", "機密情報検出ソリューション「AIDD」の提供を開始しました。企業のデータやシステム資産から個人情報などの機密データを検出し、その結果をセキュリティポリシーや監査に活用できます。"],
+    ja: ["機密情報検出ソリューションAIDDを提供開始", "機密情報検出ソリューション「AI Data Discovery (AIDD)」の提供を開始しました。企業のデータやシステム資産から個人情報などの機密データを検出し、その結果をセキュリティポリシーや監査に活用できます。"],
   },
   "레알 마드리드 액셀러레이터 선정": {
     en: ["Selected for the Real Madrid accelerator", "The Real Madrid Next Accelerator for Asia selected QueryPie for a program that brings Asian startups and the sports industry together."],
@@ -180,7 +180,7 @@ export const anniversaryHistoryLocales = {
   },
   "웹 애플리케이션 접근 제어 WAC 초기 버전 공개": {
     en: ["First version of WAC released", "With QueryPie 10.2.0, we introduced the first version of WAC, which controls who can access internal web applications."],
-    ja: ["Webアプリケーションアクセス制御WACの初期版を提供開始", "Webアプリケーションへのアクセスを管理する「QueryPie WAC（Web Access Controller）」の初期版を、QueryPie 10.2.0で提供開始しました。"],
+    ja: ["Webアプリケーションアクセス制御WACの初期版を提供開始", "Webアプリケーションへのアクセスを管理する「QueryPie WAC（Web Access Controller）」の初期版の提供を、QueryPie 10.2.0で開始しました。"],
   },
   "황인서 대표, 소프트웨어 CEO 50인 선정": {
     en: ["Brant Hwang named a top 50 software CEO", "The Software Report included QueryPie founder Brant Hwang in its Top 50 Software CEOs of 2024."],
@@ -196,7 +196,7 @@ export const anniversaryHistoryLocales = {
   },
   "접근 제어 커뮤니티 버전 공개": {
     en: ["Community edition of access control released", "We released a free edition for startups and small businesses to try access control and auditing for databases, servers, Kubernetes, and web applications."],
-    ja: ["アクセス制御製品のコミュニティ版を提供開始", "スタートアップや中小企業が、データベース、サーバー、Kubernetes、Webアプリケーションのアクセス制御と監査を試せるコミュニティ版の提供を開始しました。"],
+    ja: ["アクセス制御のコミュニティ版を提供開始", "スタートアップや中小企業が、データベース、サーバー、Kubernetes、Webアプリケーションのアクセス制御と監査を試せるコミュニティ版の提供を開始しました。"],
   },
   "일본 HR 기업 Payroll과 보안 협력": {
     en: ["Security partnership with Japan’s Payroll", "We began working with Japanese payroll provider Payroll on AI security technology to help protect HR data."],
@@ -204,7 +204,7 @@ export const anniversaryHistoryLocales = {
   },
   "QueryPie AIP와 FDE 서비스 출시": {
     en: ["QueryPie AIP and FDE Services launch", "We launched AIP to connect AI with enterprise tools. We also introduced FDE Services, where engineers work with customers on site to put AI into practice."],
-    ja: ["QueryPie AIPとFDEサービスの提供開始", "企業の業務ツールとAIをつなぐプラットフォーム「QueryPie AIP」の提供を開始しました。エンジニアがお客様の現場で導入と実装を支援するFDEサービスも始めました。"],
+    ja: ["QueryPie AIPとFDEサービスを提供開始", "企業の業務ツールとAIをつなぐプラットフォーム「QueryPie AIP」と、FDE（Forward Deployed Engineer）サービスの提供を開始しました。FDEサービスでは、エンジニアがお客様の現場で導入・実装を支援します。"],
   },
   "TerraSky, mitoco Buddy에 AIP 채택": {
     en: ["TerraSky chooses AIP for mitoco Buddy", "Japanese cloud provider TerraSky announced mitoco Buddy, an AI agent for work. It uses QueryPie AIP to connect AI with enterprise tools and data."],
@@ -216,7 +216,7 @@ export const anniversaryHistoryLocales = {
   },
   "AIP, LRQA 한국 1호 고객으로 ISO/IEC 42001 인증 획득": {
     en: ["AIP becomes LRQA Korea’s first ISO/IEC 42001 client", "AIP earned ISO/IEC 42001 certification as LRQA Korea’s first client, recognizing its system for identifying and managing risks in AI development and operations."],
-    ja: ["AIPがISO/IEC 42001認証を取得", "QueryPie AIPがISO/IEC 42001認証を取得し、AIマネジメントシステムが認証されました。"],
+    ja: ["AIPがISO/IEC 42001認証を取得", "QueryPie AIPがISO/IEC 42001認証を取得しました。AIマネジメントシステムに関する国際規格に基づく認証です。"],
   },
   "실시간 통역 서비스 Lingo 공개": {
     en: ["Lingo introduces real-time interpretation", "Lingo provides live captions and translation for multilingual meetings, then helps teams summarize the discussion and follow up afterward."],
@@ -260,6 +260,6 @@ export const anniversaryHistoryLocales = {
   },
   "AI 모의해킹 서비스 공개": {
     en: ["AI penetration testing service unveiled", "We unveiled an AI-powered penetration testing service. Our in-house security AI model QLM helps assess websites and APIs, from reporting and remediation support to retesting."],
-    ja: ["AIペネトレーションテストサービスを提供開始", "AIペネトレーションテストサービスの提供を開始しました。自社開発のセキュリティAIモデルQLMを活用し、WebサービスやAPIの診断から結果報告、修正支援、再検証まで支援します。"],
+    ja: ["AIペネトレーションテストサービスを提供開始", "AIペネトレーションテストサービスの提供を開始しました。自社開発のセキュリティAIモデルQLMを活用し、WebサービスやAPIの診断から結果報告、修正、再検証までを支援します。"],
   },
 } satisfies Record<AnniversaryMilestoneTitle, LocalizedStory>;
