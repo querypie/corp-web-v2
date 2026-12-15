@@ -1,9 +1,8 @@
 import type { Locale } from "@/constants/i18n";
-import { penetrationTestingMenuLabels } from "./penetrationTestingMenu";
 
 export const solutionsMenuCopy = {
   en: {
-    "penetration-testing": penetrationTestingMenuLabels.en,
+    "penetration-testing": "AI Penetration Loop",
     lingo: "Real-time Translation - Lingo",
     aru: "AI Agent for Work - Aru",
     qlm: "Enterprise LLM - QLM",
@@ -12,7 +11,7 @@ export const solutionsMenuCopy = {
     dlp: "Data Loss Prevention - DLP",
   },
   ko: {
-    "penetration-testing": penetrationTestingMenuLabels.ko,
+    "penetration-testing": "AI Penetration Loop",
     lingo: "실시간 번역 - Lingo",
     aru: "업무 지원 AI 에이전트 - Aru",
     qlm: "기업용 LLM - QLM",
@@ -21,7 +20,7 @@ export const solutionsMenuCopy = {
     dlp: "데이터 손실 방지 - DLP",
   },
   ja: {
-    "penetration-testing": penetrationTestingMenuLabels.ja,
+    "penetration-testing": "ペネトレループ",
     lingo: "リアルタイム翻訳 - Lingo",
     aru: "業務を支援するAIエージェント - Aru",
     qlm: "企業向けLLM - QLM",

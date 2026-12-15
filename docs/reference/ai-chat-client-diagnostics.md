@@ -22,7 +22,7 @@ URL query/hash를 제거하고 각 텍스트 길이를 제한한다.
 
 ## 조회 및 판단
 
-Vercel 스킬의 토큰·프로젝트 설정으로 다음 명령을 실행한다.
+[배포 문서의 CLI 조회](vercel-deployment.md#cli-조회)에서 인증·프로젝트를 확인한 뒤 다음 명령을 실행한다.
 
 ```bash
 vercel logs --environment production --search 'ai-chat-client-error' --since 24h --expand
@@ -42,4 +42,3 @@ vercel logs --environment production --search 'ai-chat-client-error' --since 24h
 이벤트 핸들러·비동기 콜백의 처리되지 않은 예외와 앱 전체의 오류를 수집하는 전역 모니터링은 아니다.
 모델/API 응답 실패는 기존 상담창의 오류 처리로 관리한다.
 브라우저가 오프라인이거나 진단 요청 자체가 차단되면 서버 기록이 남지 않을 수 있다.
-원인을 추적할 수 있는 자동 기록은 이 변경이 배포된 이후의 오류부터 적용된다.

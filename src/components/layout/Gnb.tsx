@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
+import ExternalLinkIcon from "@/components/ui/ExternalLinkIcon";
 import { GnbLanguageIcon, GnbLanguagePopover, gnbLanguageOptionClassName } from "./GnbLanguageMenu";
 import {
   getCompanySubItems,
@@ -327,7 +328,7 @@ export default function Gnb({
                           {section.items.map((sub) => (
                             <Link
                               key={sub.label}
-                              className="pressable flex items-center whitespace-nowrap py-1 type-body-md text-fg hover:text-mute"
+                              className="pressable flex items-center gap-1.5 whitespace-nowrap py-1 type-body-md text-fg hover:text-mute"
                               href={sub.href}
                               target={sub.href.startsWith("https://") ? "_blank" : undefined}
                               rel={sub.href.startsWith("https://") ? "noreferrer noopener" : undefined}
@@ -335,6 +336,9 @@ export default function Gnb({
                               onPointerDown={handleDesktopPopoverItemPointerDown}
                             >
                               {sub.label}
+                              {sub.href.startsWith("https://") ? (
+                                <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0 text-mute" />
+                              ) : null}
                             </Link>
                           ))}
                         </div>
@@ -458,6 +462,9 @@ export default function Gnb({
                 variant="primary"
               >
                 {actionLabel ?? getShellMenuCopy(locale).navActionLabel}
+                {locale !== "en" && locale !== "ko" ? (
+                  <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+                ) : null}
               </Button>
             </a>
           </div>
@@ -483,13 +490,16 @@ export default function Gnb({
                   {section.items.map((item) => (
                     <Link
                       key={item.label}
-                      className="pressable type-h3 text-fg"
+                      className="pressable flex items-center gap-1.5 type-h3 text-fg"
                       href={item.href}
                       target={item.href.startsWith("https://") ? "_blank" : undefined}
                       rel={item.href.startsWith("https://") ? "noreferrer noopener" : undefined}
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {item.label}
+                      {item.href.startsWith("https://") ? (
+                        <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0 text-mute" />
+                      ) : null}
                     </Link>
                   ))}
                 </div>

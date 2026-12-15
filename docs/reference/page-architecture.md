@@ -13,11 +13,13 @@
 | 공용 섹션 / 콘텐츠 UI / 작은 페이지 공통 요소 | `components/sections/common`, `components/content`, `components/pages/shared` |
 | 정적 문구 | `src/copy` |
 
+메뉴 표시명은 `src/copy/platformNavigation.ts`, `solutionsNavigation.ts`, 그룹과 순서는 `navigation.ts`에서 관리한다. 외부 서비스 URL도 메뉴 설정에 두며 내부 제품 경로 헬퍼를 적용하지 않는다. GNB·푸터의 외부 메뉴는 새 탭으로 열고 외부 링크 아이콘을 표시한다.
+
 ## URL 규칙
 
 제품과 서비스는 `/aip`, `/acp`, `/ai-gateway`, `/penetration-testing`, `/fde-services`처럼 고유 주소를 유지한다. AI Crew·AI Dashi·Local LLM·COBOL도 같은 기준을 따른다. 메뉴에서 제품을 플랫폼으로 표시하거나 솔루션 그룹으로 옮겨도 주소는 바꾸지 않는다.
 
-제품의 통합 목록 등 실제 종속 내용만 `/aip/integrations`, `/acp/integrations`처럼 계층을 사용한다. 데모·블로그·자료는 콘텐츠 유형에 따른 기존 경로를 유지한다. 정적 자산 경로는 공개 페이지 경로와 별개이며 이번 이전에서 바꾸지 않는다.
+제품의 통합 목록 등 실제 종속 내용만 `/aip/integrations`, `/acp/integrations`처럼 계층을 사용한다. 데모·블로그·자료는 콘텐츠 유형에 따른 기존 경로를 유지한다. 정적 자산 경로는 공개 페이지 경로와 별개다.
 
 다국어 사이트는 locale prefix를 유지한다. 일본어 도메인의 prefix 없는 주소와 도메인별 정규화는 [사이트 도메인 라우팅](site-domain-routing.md)을 따른다.
 
@@ -38,3 +40,9 @@ AI Crew·AI Dashi의 일본어 전용 본문과 영어·한국어 본문은 해�
 ## 이전 검증
 
 기존 주소에서 새 주소로의 308 응답, 새 페이지의 canonical, locale 전환, 사이트맵, GNB·푸터를 함께 검증한다. `npm run typecheck`, `npm run test:run`, `npm run build`를 실행하며, dev 서버와 build를 동시에 실행하지 않는다.
+
+## 언어별 홈
+
+`src/app/[locale]/page.tsx`는 영어·한국어에 `pages/home/HomePage`, 일본어에 `pages/home/japan/JapanHomePage`를 연결한다. 일본어 전용 섹션도 `pages/home/japan`에 두고, 문구·metadata는 `src/copy/homeJapan.ts`에서 관리한다.
+
+공통 GNB·Footer는 유지하며, 시장별 홈 구조 차이를 공통 `HomePage`의 locale 옵션으로 합치지 않는다. 다국어 공용 제품 코드는 `japan` 폴더에 두지 않는다.

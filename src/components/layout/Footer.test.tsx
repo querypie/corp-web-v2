@@ -5,6 +5,19 @@ import Footer from "./Footer";
 
 describe("Footer", () => {
   it.each([
+    ["en", "AI Penetration Loop", "ko"],
+    ["ko", "AI Penetration Loop", "ko"],
+    ["ja", "ペネトレループ", "ja"],
+  ])("%s Penetration Loop는 외부 링크 아이콘과 함께 새 탭으로 연다", (locale, label, targetLocale) => {
+    render(<Footer locale={locale} />);
+    const link = screen.getByRole("link", { name: label });
+    expect(link).toHaveAttribute("href", `https://peneloop.querypie.ai/${targetLocale}`);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noreferrer noopener");
+    expect(link.querySelector("svg")).toHaveClass("text-mute");
+  });
+
+  it.each([
     ["en", "Real-time Translation - Lingo", "AI Agent for Work - Aru"],
     ["ko", "실시간 번역 - Lingo", "업무 지원 AI 에이전트 - Aru"],
     ["ja", "リアルタイム翻訳 - Lingo", "業務を支援するAIエージェント - Aru"],
@@ -31,7 +44,7 @@ describe("Footer", () => {
     ]);
     const solutions = screen.getByText(solutionsLabel).parentElement!;
     expect(within(solutions).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      `/${locale}/penetration-testing`, `https://lingo.querypie.ai/${locale}`, `https://aru.querypie.ai/${locale}`, `/${locale}/qlm`, `/${locale}/qev`, `/${locale}/fde-services`, `/${locale}/dlp`,
+      "https://peneloop.querypie.ai/ko", `https://lingo.querypie.ai/${locale}`, `https://aru.querypie.ai/${locale}`, `/${locale}/qlm`, `/${locale}/qev`, `/${locale}/fde-services`, `/${locale}/dlp`,
     ]);
   });
 
@@ -75,7 +88,7 @@ describe("Footer", () => {
     rerender(<Footer locale="ja" sections={japaneseCopy.footerSections} />);
 
     expect(screen.queryByText("価格・プラン")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "AI ペネトレーション・ループ" })).toHaveAttribute("href", "/ja/penetration-testing");
+    expect(screen.getByRole("link", { name: "ペネトレループ" })).toHaveAttribute("href", "https://peneloop.querypie.ai/ja");
     expect(screen.getByRole("link", { name: "意思決定AIモデル - QEV" })).toHaveAttribute("href", "/ja/qev");
     expect(screen.getByRole("link", { name: "企業向けLLM - QLM" })).toHaveAttribute("href", "/ja/qlm");
     expect(screen.getByRole("link", { name: "社内業務効率化 - AI Crew" })).toBeInTheDocument();

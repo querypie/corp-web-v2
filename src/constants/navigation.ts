@@ -117,6 +117,7 @@ export function getSolutionsSubItems(
   { includeDlpPlatform = false }: PlatformMenuOptions = {},
 ): NavigationSubItem[] {
   const copy = solutionsMenuCopy[locale as Locale];
+  const penetrationLoopHref = `https://peneloop.querypie.ai/${locale === "ja" ? "ja" : "ko"}`;
   const externalItems = [
     { label: copy.lingo, href: `https://lingo.querypie.ai/${locale}` },
     { label: copy.aru, href: `https://aru.querypie.ai/${locale}` },
@@ -124,7 +125,7 @@ export function getSolutionsSubItems(
   if (locale !== "ja") {
     const items = [{
       label: copy["penetration-testing"],
-      href: getOfferingHref(locale as Locale, "penetration-testing"),
+      href: penetrationLoopHref,
     }, ...externalItems, {
       label: copy.qlm,
       href: getOfferingHref(locale as Locale, "qlm"),
@@ -145,7 +146,7 @@ export function getSolutionsSubItems(
   }
 
   return [
-    { label: copy["penetration-testing"], href: getOfferingHref(locale, "penetration-testing") },
+    { label: copy["penetration-testing"], href: penetrationLoopHref },
     ...externalItems,
     { label: copy.qlm, href: getOfferingHref(locale, "qlm") },
     { label: copy.qev, href: getOfferingHref(locale, "qev") },

@@ -2,24 +2,21 @@
 
 `/contact-us` 페이지 폼 제출 기능의 설계 및 동작 방식.
 
-> **파일 구조·폼 필드·다국어 정보:** [`docs/reference/lead-capture-forms.md`](./lead-capture-forms.md) 참조
->
-> **UTM attribution 시스템 설계:** [`docs/reference/utm-attribution.md`](./utm-attribution.md) 참조
+다른 리드폼은 [리드 수집](lead-capture-forms.md), UTM 쿠키와 필드 변환은 [UTM](utm-attribution.md)을 참조한다.
 
 ---
 
-## 목적과 범위
+## 폼과 구현 위치
 
-비즈니스 문의(데모 요청, 요금제 상담, 기술 문의, 파트너십 등)를 수신하는 폼이다.
-제출 시 Slack 채널로 알림을 보내고, DeskPie Lead API에 리드 데이터를 저장한다.
+| 파일 | 역할 |
+|---|---|
+| `src/copy/contact.ts` | locale별 필드·선택지·제품 옵션·메시지 (`getContactPageCopy`) |
+| `src/components/pages/contact/ContactUsPage.tsx` | 서버 페이지 |
+| `src/components/pages/contact/ContactForm.tsx` | 클라이언트 폼 상태·제출 |
+| `src/components/forms/ContactFormParts.tsx` | 공유 필드·개인정보 안내 |
+| `src/app/api/contact-us/route.ts` | API 처리 |
 
-**범위에 포함:**
-- `POST /api/contact-us` 서버 처리
-- UTM attribution 쿠키 수집 및 DeskPie/Slack payload 포함
-- 성공/실패 UI (다국어)
-
-**범위 제외:**
-- 비즈니스 이메일 도메인 차단 (전역 비활성화 상태)
+브라우저 폼은 이름·성·이메일·회사·부서/직책, 문의 종류·도입 예정 시기·제품 1개 이상·문의 내용을 요구한다. 전화번호와 마케팅 동의는 선택이다. 아래 API 표의 필수 여부는 서버 검증 기준이며 폼의 제출 조건과 구분한다. 비즈니스 이메일 도메인 차단은 비활성화돼 있다.
 
 ---
 

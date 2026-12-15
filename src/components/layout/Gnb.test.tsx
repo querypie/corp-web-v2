@@ -12,10 +12,27 @@ vi.mock("next/navigation", () => ({
 
 describe("Gnb", () => {
   it.each([
+    ["en", "AI Penetration Loop", "ko"],
+    ["ko", "AI Penetration Loop", "ko"],
+    ["ja", "ペネトレループ", "ja"],
+  ])("%s Penetration Loop는 데스크톱과 모바일에서 새 탭으로 연다", (locale, label, targetLocale) => {
+    render(<Gnb locale={locale} />);
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    const links = screen.getAllByRole("link", { name: label });
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href", `https://peneloop.querypie.ai/${targetLocale}`);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noreferrer noopener");
+      expect(link.querySelector("svg")).toHaveClass("text-mute");
+    }
+  });
+
+  it.each([
     ["en", "Real-time Translation - Lingo", "AI Agent for Work - Aru"],
     ["ko", "실시간 번역 - Lingo", "업무 지원 AI 에이전트 - Aru"],
     ["ja", "リアルタイム翻訳 - Lingo", "業務を支援するAIエージェント - Aru"],
-  ])("%s Lingo·Aru는 데스크톱과 모바일에서 아이콘 없이 새 탭으로 연다", (locale, lingo, aru) => {
+  ])("%s Lingo·Aru는 데스크톱과 모바일에서 외부 링크 아이콘과 함께 새 탭으로 연다", (locale, lingo, aru) => {
     render(<Gnb locale={locale} />);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     for (const [label, host] of [[lingo, "lingo"], [aru, "aru"]]) {
@@ -25,7 +42,7 @@ describe("Gnb", () => {
         expect(link).toHaveAttribute("href", `https://${host}.querypie.ai/${locale}`);
         expect(link).toHaveAttribute("target", "_blank");
         expect(link).toHaveAttribute("rel", "noreferrer noopener");
-        expect(link.querySelector("svg")).toBeNull();
+        expect(link.querySelector("svg")).toHaveClass("text-mute");
       }
     }
   });
@@ -42,7 +59,7 @@ describe("Gnb", () => {
     ]);
     const solutions = within(nav).getByRole("button", { name: solutionsLabel }).parentElement!;
     expect(within(solutions).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      `/${locale}/penetration-testing`, `https://lingo.querypie.ai/${locale}`, `https://aru.querypie.ai/${locale}`, `/${locale}/qlm`, `/${locale}/qev`, `/${locale}/fde-services`, `/${locale}/dlp`,
+      "https://peneloop.querypie.ai/ko", `https://lingo.querypie.ai/${locale}`, `https://aru.querypie.ai/${locale}`, `/${locale}/qlm`, `/${locale}/qev`, `/${locale}/fde-services`, `/${locale}/dlp`,
     ]);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
     for (const item of [...getPlatformSubItems(locale), ...getSolutionsSubItems(locale, { includeDlpPlatform: true })]) {
@@ -61,6 +78,7 @@ describe("Gnb", () => {
     expect(link).toHaveAttribute("href", href);
     if (locale === "ja") {
       expect(link).toHaveAttribute("target", "_blank");
+      expect(link.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     } else {
       expect(link).not.toHaveAttribute("target");
     }
@@ -78,10 +96,10 @@ describe("Gnb", () => {
     ]);
     const solutions = within(nav).getByRole("button", { name: "ソリューション" }).parentElement!;
     expect(within(solutions).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      "/ja/penetration-testing", "https://lingo.querypie.ai/ja", "https://aru.querypie.ai/ja", "/ja/qlm", "/ja/qev", "/ja/local-llm", "/ja/fde-services", "/ja/as400-cobol", "/ja/ai-crew", "/ja/ai-dashi",
+      "https://peneloop.querypie.ai/ja", "https://lingo.querypie.ai/ja", "https://aru.querypie.ai/ja", "/ja/qlm", "/ja/qev", "/ja/local-llm", "/ja/fde-services", "/ja/as400-cobol", "/ja/ai-crew", "/ja/ai-dashi",
     ]);
     fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(screen.getAllByRole("link", { name: "AI ペネトレーション・ループ" })).toHaveLength(2);
+    expect(screen.getAllByRole("link", { name: "ペネトレループ" })).toHaveLength(2);
     expect(screen.getAllByRole("link", { name: "意思決定AIモデル - QEV" })).toHaveLength(2);
     expect(screen.getAllByRole("link", { name: "企業向けLLM - QLM" })).toHaveLength(2);
     expect(screen.getAllByRole("link", { name: "専任エンジニア支援 - FDEサービス" })).toHaveLength(2);
