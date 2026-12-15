@@ -128,7 +128,7 @@ export const anniversaryHistoryLocales = {
   },
   "데이터 거버넌스 솔루션 출시": {
     en: ["Data governance solution launches", "We released QueryPie to help companies manage who can access data and track how it’s used. Yanolja and Kakao Pay were among its first customers."],
-    ja: ["DAC", "データベースアクセス制御製品「QueryPie DAC（Database Access Controller）」の提供を開始しました。企業がデータへのアクセス権限と利用状況を管理できます。YanoljaやKakao Payが初期の導入企業となりました。"],
+    ja: ["データベースアクセス制御製品DACを提供開始", "データベースアクセス制御製品「QueryPie DAC（Database Access Controller）」の提供を開始しました。企業がデータへのアクセス権限と利用状況を管理できます。YanoljaやKakao Payが初期の導入企業となりました。"],
   },
   "Okta Integration Network 합류": {
     en: ["Joining the Okta Integration Network", "As an integration partner, we connected Okta’s identity authentication with QueryPie’s data access controls."],
@@ -144,7 +144,7 @@ export const anniversaryHistoryLocales = {
   },
   "DAC에 이어 서버 접근 제어 제품 SAC 출시": {
     en: ["From DAC to SAC: access control expands to servers", "After building DAC to manage database access, we released SAC to control server access and record user activity."],
-    ja: ["SAC", "データベースアクセスを管理するQueryPie DACに続き、サーバーアクセス制御製品「QueryPie SAC（System Access Controller）」の提供を開始しました。アクセス権限を管理し、操作履歴を記録できます。"],
+    ja: ["サーバーアクセス制御製品SACを提供開始", "データベースアクセスを管理するQueryPie DACに続き、サーバーアクセス制御製品「QueryPie SAC（System Access Controller）」の提供を開始しました。アクセス権限を管理し、操作履歴を記録できます。"],
   },
   "Salesforce Ventures·Z Venture Capital 투자 유치": {
     en: ["Salesforce Ventures and Z Venture Capital invest", "The two firms joined as strategic investors as QueryPie expanded its business with local partners in Japan."],
@@ -156,15 +156,15 @@ export const anniversaryHistoryLocales = {
   },
   "일본 법인 QueryPie Japan 출범": {
     en: ["QueryPie Japan opens", "We established a local presence to better support customers and partners in Japan."],
-    ja: ["日本法人を設立", "日本のお客様とパートナーを現地で支援する拠点として、QueryPie Japan合同会社（現 QueryPie AI合同会社）を設立しました。"],
+    ja: ["日本法人QueryPie Japanを設立", "日本のお客様とパートナーを現地で支援する拠点として、QueryPie Japan合同会社（現 QueryPie AI合同会社）を設立しました。"],
   },
   "쿠버네티스 접근 제어 제품 KAC 출시": {
     en: ["KAC launches for Kubernetes access control", "KAC brings role and access policy management across Kubernetes environments together and makes API activity visible for each user."],
-    ja: ["KAC", "複数のKubernetes環境を一元管理する「QueryPie KAC（Kubernetes Access Controller）」の提供を開始しました。ロールとアクセスポリシーを管理し、ユーザーごとのAPI操作を確認できます。"],
+    ja: ["Kubernetesアクセス制御製品KACを提供開始", "複数のKubernetes環境を一元管理する「QueryPie KAC（Kubernetes Access Controller）」の提供を開始しました。ロールとアクセスポリシーを管理し、ユーザーごとのAPI操作を確認できます。"],
   },
   "민감정보 탐지 솔루션 AIDD 출시": {
     en: ["AIDD launches for sensitive data discovery", "AIDD finds personal and other sensitive information in enterprise data and systems, so teams can use the findings in security policies and audits."],
-    ja: ["AIDD", "機密情報検出ソリューション「AIDD」の提供を開始しました。企業のデータやシステム資産から個人情報などの機密データを検出し、その結果をセキュリティポリシーや監査に活用できます。"],
+    ja: ["機密情報検出ソリューションAIDDを提供開始", "機密情報検出ソリューション「AIDD」の提供を開始しました。企業のデータやシステム資産から個人情報などの機密データを検出し、その結果をセキュリティポリシーや監査に活用できます。"],
   },
   "레알 마드리드 액셀러레이터 선정": {
     en: ["Selected for the Real Madrid accelerator", "The Real Madrid Next Accelerator for Asia selected QueryPie for a program that brings Asian startups and the sports industry together."],
@@ -180,7 +180,7 @@ export const anniversaryHistoryLocales = {
   },
   "웹 애플리케이션 접근 제어 WAC 초기 버전 공개": {
     en: ["First version of WAC released", "With QueryPie 10.2.0, we introduced the first version of WAC, which controls who can access internal web applications."],
-    ja: ["WAC", "Webアプリケーションへのアクセスを管理する「QueryPie WAC（Web Access Controller）」の初期版を、QueryPie 10.2.0で提供開始しました。"],
+    ja: ["Webアプリケーションアクセス制御WACの初期版を提供開始", "Webアプリケーションへのアクセスを管理する「QueryPie WAC（Web Access Controller）」の初期版を、QueryPie 10.2.0で提供開始しました。"],
   },
   "황인서 대표, 소프트웨어 CEO 50인 선정": {
     en: ["Brant Hwang named a top 50 software CEO", "The Software Report included QueryPie founder Brant Hwang in its Top 50 Software CEOs of 2024."],
@@ -204,7 +204,7 @@ export const anniversaryHistoryLocales = {
   },
   "QueryPie AIP와 FDE 서비스 출시": {
     en: ["QueryPie AIP and FDE Services launch", "We launched AIP to connect AI with enterprise tools. We also introduced FDE Services, where engineers work with customers on site to put AI into practice."],
-    ja: ["AIPとFDEサービスの提供開始", "企業の業務ツールとAIをつなぐプラットフォーム「QueryPie AIP」の提供を開始しました。エンジニアがお客様の現場で導入と実装を支援するFDEサービスも始めました。"],
+    ja: ["QueryPie AIPとFDEサービスの提供開始", "企業の業務ツールとAIをつなぐプラットフォーム「QueryPie AIP」の提供を開始しました。エンジニアがお客様の現場で導入と実装を支援するFDEサービスも始めました。"],
   },
   "TerraSky, mitoco Buddy에 AIP 채택": {
     en: ["TerraSky chooses AIP for mitoco Buddy", "Japanese cloud provider TerraSky announced mitoco Buddy, an AI agent for work. It uses QueryPie AIP to connect AI with enterprise tools and data."],
@@ -212,23 +212,23 @@ export const anniversaryHistoryLocales = {
   },
   "AIP, 한국 AI 서비스 중 최초 ISMS-P 인증": {
     en: ["AIP earns Korea’s first ISMS-P certification for an AI service", "AIP became the first AI service in Korea to earn ISMS-P certification, which evaluates both personal data protection and information security management."],
-    ja: ["AIP", "QueryPie AIPがISMS-P認証を取得しました。個人情報保護と情報セキュリティ管理の両面が評価されました。"],
+    ja: ["AIPがISMS-P認証を取得", "QueryPie AIPがISMS-P認証を取得しました。個人情報保護と情報セキュリティ管理の両面が評価されました。"],
   },
   "AIP, LRQA 한국 1호 고객으로 ISO/IEC 42001 인증 획득": {
     en: ["AIP becomes LRQA Korea’s first ISO/IEC 42001 client", "AIP earned ISO/IEC 42001 certification as LRQA Korea’s first client, recognizing its system for identifying and managing risks in AI development and operations."],
-    ja: ["AIP", "QueryPie AIPがISO/IEC 42001認証を取得し、AIマネジメントシステムが認証されました。"],
+    ja: ["AIPがISO/IEC 42001認証を取得", "QueryPie AIPがISO/IEC 42001認証を取得し、AIマネジメントシステムが認証されました。"],
   },
   "실시간 통역 서비스 Lingo 공개": {
     en: ["Lingo introduces real-time interpretation", "Lingo provides live captions and translation for multilingual meetings, then helps teams summarize the discussion and follow up afterward."],
-    ja: ["Lingo", "多言語会議向けにリアルタイム字幕と翻訳を提供するサービス「Lingo」の提供を開始しました。会議後の要約やフォローアップにも活用できます。"],
+    ja: ["リアルタイム通訳サービスLingoを提供開始", "多言語会議向けにリアルタイム字幕と翻訳を提供するサービス「Lingo」の提供を開始しました。会議後の要約やフォローアップにも活用できます。"],
   },
   "문서 기반 AI 어시스턴트 NotePie 공개": {
     en: ["NotePie introduces a source-based AI assistant", "NotePie finds answers in the documents and web sources users select, shows where those answers come from, and helps turn them into reports or slides."],
-    ja: ["NotePie", "資料をもとに回答するAIアシスタント「NotePie」の提供を開始しました。選択した文書やWeb資料をもとに、根拠を示しながら回答し、レポートやスライドの作成を支援します。"],
+    ja: ["資料をもとに回答するAIアシスタントNotePieを提供開始", "資料をもとに回答するAIアシスタント「NotePie」の提供を開始しました。選択した文書やWeb資料をもとに、根拠を示しながら回答し、レポートやスライドの作成を支援します。"],
   },
   "ACP AI Pack 출시": {
     en: ["ACP AI Pack launches", "We added AI capabilities to ACP, which controls access to databases, servers, and Kubernetes. AI agents can analyze data and operate systems under existing approval and audit policies."],
-    ja: ["ACP AI Pack", "QueryPie ACPにAI Packを追加しました。AIエージェントによるデータ分析やシステム運用を、既存の承認・監査ポリシーのもとで統制できます。"],
+    ja: ["ACP AI Packを提供開始", "QueryPie ACPにAI Packを追加しました。AIエージェントによるデータ分析やシステム運用を、既存の承認・監査ポリシーのもとで統制できます。"],
   },
   "일본에서 FDE 기반 AI 전환 지원 확대": {
     en: ["Expanding AI adoption support in Japan with FDE Services", "We expanded local support by placing engineers on site to design, build, and help Japanese companies adopt AI for their day-to-day work."],
@@ -252,7 +252,7 @@ export const anniversaryHistoryLocales = {
   },
   "기업 AI 통합 관리 솔루션 AI Gateway 출시": {
     en: ["AI Gateway launches as a unified enterprise AI management solution", "We launched AI Gateway to connect and manage AI models and MCP tools in one place. It centralizes API key management, access permissions, and security policies, while providing visibility into usage, costs, and activity logs to support secure and efficient enterprise AI operations."],
-    ja: ["AI Gateway", "企業向けAI統合管理ソリューション「AI Gateway」の提供を開始しました。AIモデルとMCPツールを一か所で接続・管理し、APIキー、アクセス権限、セキュリティポリシーを一元管理できます。"],
+    ja: ["企業向けAI統合管理ソリューションAI Gatewayを提供開始", "企業向けAI統合管理ソリューション「AI Gateway」の提供を開始しました。AIモデルとMCPツールを一か所で接続・管理し、APIキー、アクセス権限、セキュリティポリシーを一元管理できます。"],
   },
   "자체 개발 LLM 'QLM' 출시": {
     en: ["In-house LLM 'QLM' launched", "QLM is a frontier-class LLM developed in-house by QueryPie and operated in our own data centers, minimizing the risk of data leaving the company. It delivers excellent AI performance at a reasonable cost while complying with enterprise security policies."],

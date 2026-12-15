@@ -399,20 +399,12 @@
 }
 @media (min-width: 768px) {
   .page:lang(ja) .entryCopy {
-    max-inline-size: 100%;
-  }
-  .page:lang(ja) .entryCopy > p {
-    text-wrap: wrap;
-  }
-  .page:lang(ja) .entrySentence {
-    display: inline-block;
-    max-inline-size: 100%;
-    vertical-align: top;
+    max-inline-size: min(100%, 42ic);
   }
   .page:lang(ja) .entryHeader h3 {
     max-inline-size: 100%;
-    white-space: nowrap;
-    font-size: clamp(16px, 2vw, 24px);
+    font-size: clamp(26px, 2.5vw, 32px);
+    line-height: 1.4;
   }
 }
 .entry[data-align="right"] { text-align: right; }

@@ -66,11 +66,7 @@ export default function AnniversaryArchive({ entries, label }: {
                   </figure>
                 )}
                 <div className={styles.entryCopy}>
-                  <p className="type-body-md text-mute">
-                    {milestone.body.split(/(?<=。)/u).map((sentence, index) => (
-                      <span className={styles.entrySentence} key={index}>{sentence}</span>
-                    ))}
-                  </p>
+                  <p className="type-body-md text-mute">{milestone.body}</p>
                 </div>
               </div>
             </article>
