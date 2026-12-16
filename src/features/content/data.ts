@@ -35,6 +35,8 @@ export type ManagedContentEntry = {
   publishAt?: string;
   /** Final session end, with an explicit timezone; promotions stop at this instant. */
   eventEndsAt?: string;
+  /** List under the event archive section; absent/false means the upcoming events section. */
+  eventArchive?: boolean;
   /** Opt in to the large event-list spotlight; absent/false means off. */
   eventFeatured?: boolean;
   downloadCoverImageSrc: string;

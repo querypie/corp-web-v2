@@ -4,6 +4,7 @@
   "categorySlug": "events",
   "contentType": "content",
   "dateIso": "2024-11-29",
+  "eventArchive": true,
   "downloadCoverImageSrc": "/resources/events/wb-thumb-1.webp",
   "downloadPdfFileName": "",
   "downloadPdfSrc": "",

@@ -18,12 +18,18 @@ describe("event promotion deadlines", () => {
     expect(canShowInHomeNotice({ categorySlug: "events", eventEndsAt: end }, instant)).toBe(false);
     expect(canShowInHomeNotice({ categorySlug: "events" }, instant)).toBe(false);
     expect(canShowInHomeNotice({ categorySlug: "events", eventEndsAt: end }, instant - 1)).toBe(true);
+    expect(canShowInHomeNotice({ categorySlug: "events", eventEndsAt: end, eventArchive: true }, instant - 1)).toBe(false);
     expect(canShowInHomeNotice({ categorySlug: "news" }, instant)).toBe(true);
   });
   it("requires a timezone-aware deadline to turn on the spotlight", () => {
     expect(validateEventPromotion({ categorySlug: "events", eventFeatured: true })).toBeTruthy();
     expect(validateEventPromotion({ categorySlug: "events", eventFeatured: false })).toBeNull();
     expect(validateEventPromotion({ categorySlug: "events", eventFeatured: true, eventEndsAt: end })).toBeNull();
+  });
+  it("keeps archived events out of the spotlight", () => {
+    expect(validateEventPromotion({ categorySlug: "events", eventArchive: true })).toBeNull();
+    expect(validateEventPromotion({ categorySlug: "events", eventArchive: true, eventFeatured: false })).toBeNull();
+    expect(validateEventPromotion({ categorySlug: "events", eventArchive: true, eventFeatured: true, eventEndsAt: end })).toBeTruthy();
   });
   it("edits Japan time regardless of the browser timezone", () => {
     expect(eventEndToJstInput("2027-01-20T04:45:00Z")).toBe("2027-01-20T13:45");

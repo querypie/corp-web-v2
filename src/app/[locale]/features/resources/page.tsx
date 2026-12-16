@@ -68,6 +68,7 @@ export default async function ResourcesPage({ params, searchParams }: DocsPagePr
     date: item.categorySlug === "blogs" || item.categorySlug === "voc" || item.categorySlug === "events"
       ? formatPublicDate(locale, item.dateIso)
       : undefined,
+    eventArchive: item.eventArchive,
     eventEndsAt: item.eventEndsAt,
     eventFeatured: item.eventFeatured,
     description: getLocalizedContent(item.summary, locale),

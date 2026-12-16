@@ -29,6 +29,7 @@ type AuthoredContentMeta = {
   dateIso: string;
   publishAt?: string;
   eventEndsAt?: string;
+  eventArchive?: boolean;
   eventFeatured?: boolean;
   downloadCoverImageSrc?: string;
   downloadPdfFileName?: string;
@@ -70,6 +71,7 @@ type SaveAuthoredContentInput = Pick<
   | "dateIso"
   | "publishAt"
   | "eventEndsAt"
+  | "eventArchive"
   | "eventFeatured"
   | "downloadCoverImageSrc"
   | "downloadPdfFileName"
@@ -489,6 +491,7 @@ async function createManagedContentEntry(
     dateIso: normalizeDateIso(meta.dateIso),
     publishAt: meta.publishAt,
     eventEndsAt: meta.eventEndsAt,
+    eventArchive: meta.eventArchive,
     eventFeatured: meta.eventFeatured,
     downloadCoverImageSrc: meta.downloadCoverImageSrc ?? "",
     downloadPdfFileName: meta.downloadPdfFileName ?? "",
@@ -735,6 +738,7 @@ export async function saveAuthoredContent(
     dateIso: normalizedDateIso,
     publishAt: input.publishAt,
     eventEndsAt: input.eventEndsAt,
+    eventArchive: input.eventArchive,
     eventFeatured: input.eventFeatured,
     downloadCoverImageSrc: input.downloadCoverImageSrc,
     downloadPdfFileName: input.downloadPdfFileName,

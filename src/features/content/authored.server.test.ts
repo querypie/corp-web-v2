@@ -179,6 +179,9 @@ describe("saveAuthoredContent", () => {
     const read = await readAuthoredManagedContentItem("resources", entry.id);
     expect(read?.eventFeatured).toBe(false);
     expect(read?.eventEndsAt).toBe(entry.eventEndsAt);
+    await saveAuthoredContent({ ...read!, eventArchive: true });
+    const archived = await readAuthoredManagedContentItem("resources", entry.id);
+    expect(archived?.eventArchive).toBe(true);
   });
 
   it("dateIso를 YYYY-MM-DD 형식으로 정규화해서 저장한다", async () => {

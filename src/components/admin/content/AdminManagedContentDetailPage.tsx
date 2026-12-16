@@ -1,5 +1,6 @@
 "use client";
 
+import { eventListingCopy } from "@/copy/eventListing";
 import { eventPromotionCopy } from "@/copy/eventPromotion";
 import { eventEndFromJstInput, eventEndToJstInput, validateEventPromotion } from "@/features/content/eventPromotion";
 
@@ -242,6 +243,7 @@ function serializeDirtyCheckTarget(form: ManagedContentEntry) {
     bodyRichText: form.bodyRichText,
     contentType: form.contentType,
     dateIso: form.dateIso,
+    eventArchive: form.eventArchive,
     eventEndsAt: form.eventEndsAt,
     eventFeatured: form.eventFeatured,
     downloadCoverImageSrc: form.downloadCoverImageSrc,
@@ -978,6 +980,14 @@ export default function AdminManagedContentDetailPage({
 
   function updateForm<K extends keyof ManagedContentEntry>(key: K, value: ManagedContentEntry[K]) {
     setForm((current) => ({ ...current, [key]: value }));
+  }
+
+  function updateEventArchive(checked: boolean) {
+    setForm((current) => ({
+      ...current,
+      eventArchive: checked,
+      eventFeatured: checked ? false : current.eventFeatured,
+    }));
   }
 
   function updateLocalizedField(
@@ -2322,19 +2332,30 @@ export default function AdminManagedContentDetailPage({
               </div>
             </InlineField>
             {categorySlug === "events" ? (
-              <InlineField label={eventPromotionCopy[activeLocale].label}>
-                <div className="flex flex-col gap-3">
-                  <label className="flex items-center gap-2 type-body-md" htmlFor="event-featured">
-                    <input id="event-featured" type="checkbox" checked={form.eventFeatured ?? false} onChange={(event) => updateForm("eventFeatured", event.target.checked)} />
-                    {eventPromotionCopy[activeLocale].enabledLabel}
-                  </label>
-                  <label className="flex flex-col gap-2 type-body-md" htmlFor="event-ends-at">
-                    {eventPromotionCopy[activeLocale].endsLabel}
-                    <input id="event-ends-at" type="datetime-local" className="rounded-button border border-border bg-bg-content px-3 py-2 text-fg" value={eventEndToJstInput(form.eventEndsAt)} onChange={(event) => updateForm("eventEndsAt", eventEndFromJstInput(event.target.value))} />
-                  </label>
-                  <p className="m-0 type-body-sm text-mute">{eventPromotionCopy[activeLocale].help}</p>
-                </div>
-              </InlineField>
+              <>
+                <InlineField label={eventListingCopy[activeLocale].archiveTitle}>
+                  <div className="flex flex-col gap-3">
+                    <label className="flex items-center gap-2 type-body-md" htmlFor="event-archive">
+                      <input id="event-archive" type="checkbox" checked={form.eventArchive ?? false} onChange={(event) => updateEventArchive(event.target.checked)} />
+                      {eventPromotionCopy[activeLocale].archiveEnabledLabel}
+                    </label>
+                    <p className="m-0 type-body-sm text-mute">{eventPromotionCopy[activeLocale].archiveHelp}</p>
+                  </div>
+                </InlineField>
+                <InlineField label={eventPromotionCopy[activeLocale].label}>
+                  <div className="flex flex-col gap-3">
+                    <label className="flex items-center gap-2 type-body-md" htmlFor="event-featured">
+                      <input id="event-featured" type="checkbox" checked={form.eventFeatured ?? false} disabled={form.eventArchive === true} onChange={(event) => updateForm("eventFeatured", event.target.checked)} />
+                      {eventPromotionCopy[activeLocale].enabledLabel}
+                    </label>
+                    <label className="flex flex-col gap-2 type-body-md" htmlFor="event-ends-at">
+                      {eventPromotionCopy[activeLocale].endsLabel}
+                      <input id="event-ends-at" type="datetime-local" className="rounded-button border border-border bg-bg-content px-3 py-2 text-fg" value={eventEndToJstInput(form.eventEndsAt)} onChange={(event) => updateForm("eventEndsAt", eventEndFromJstInput(event.target.value))} />
+                    </label>
+                    <p className="m-0 type-body-sm text-mute">{eventPromotionCopy[activeLocale].help}</p>
+                  </div>
+                </InlineField>
+              </>
             ) : null}
             {supportsLeadGate && pdfButtonMode === "single" ? (
               <InlineField label="PDF">

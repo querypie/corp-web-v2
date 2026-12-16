@@ -4,6 +4,7 @@
   "categorySlug": "events",
   "contentType": "content",
   "dateIso": "2024-11-29",
+  "eventArchive": true,
   "downloadCoverImageSrc": "/resources/events/3dk-ep1-ja.webp",
   "downloadPdfFileName": "",
   "downloadPdfFileNameByLocale": {
