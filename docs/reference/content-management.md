@@ -14,6 +14,13 @@ Admin 저장은 `/api/admin/content/state` → `src/features/content/authored.se
 
 콘텐츠 변경 후 Admin과 공개 화면이 같은 원본을 읽는지 확인합니다. 공개 목록 누락은 게시 상태·locale 본문·`isPublishedContentVisible()`를, Admin 누락은 state API·`meta.json`·`clientStore.ts`를 확인합니다.
 
+## 일본어 웨비나 공개 상태
+
+- 개최 예정인 웨비나와 시청 가능한 아카이브 영상이 있는 웨비나는 공개 상태를 유지합니다.
+- 개최가 끝났고 신청 안내만 남은 웨비나는 Admin에서 `hidden`으로 전환합니다. 원본 HTML·Tiptap·이미지는 삭제하지 않습니다. 비공개 상태는 목록뿐 아니라 공개 상세 페이지에도 적용됩니다.
+- 아카이브를 추가할 때는 같은 콘텐츠의 본문에 영상 또는 시청 링크를 넣고, Admin에서 미리보기를 확인한 뒤 `published`로 전환합니다. 기존 ID·slug·게시일은 유지합니다.
+- 상태 전환은 수동입니다. 제목·게시일이나 본문 내 영상 링크의 유무로 자동 판단하지 않습니다. 반복 개최·다회차 이벤트는 마지막 회차가 종료된 뒤 확인합니다.
+
 ## 개인정보처리방침
 
 - 원본은 `src/content/legal/privacy-policy/{en|ko}/YYYY-MM-DD.md`입니다. 적용일별 파일을 추가하며 기존 버전을 덮어쓰지 않습니다.
