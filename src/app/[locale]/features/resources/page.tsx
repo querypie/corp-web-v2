@@ -68,6 +68,8 @@ export default async function ResourcesPage({ params, searchParams }: DocsPagePr
     date: item.categorySlug === "blogs" || item.categorySlug === "voc" || item.categorySlug === "events"
       ? formatPublicDate(locale, item.dateIso)
       : undefined,
+    eventEndsAt: item.eventEndsAt,
+    eventFeatured: item.eventFeatured,
     description: getLocalizedContent(item.summary, locale),
     href: item.contentType === "outlink" ? getLocalizedExternalHref(item.externalUrl, locale) : getPublicDetailHref("resources", locale, item.id, item.categorySlug),
     imageSrc: item.imageSrc,

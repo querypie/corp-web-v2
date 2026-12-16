@@ -168,6 +168,19 @@ describe("saveAuthoredContent", () => {
     expect(updated?.publishAt).toBe(entry.publishAt);
   });
 
+  it("persists event spotlight settings in list/detail reads and supports switching it off", async () => {
+    const { saveAuthoredContent, readAuthoredManagedContents, readAuthoredManagedContentItem } = await import("./authored.server");
+    const entry = makeEntry({ section: "resources", categorySlug: "events", eventEndsAt: "2027-01-20T13:45:00+09:00", eventFeatured: true });
+    const saved = await saveAuthoredContent(entry);
+    const list = await readAuthoredManagedContents({ includeBodies: false });
+    expect(list[0].eventEndsAt).toBe(entry.eventEndsAt);
+    expect(list[0].eventFeatured).toBe(true);
+    await saveAuthoredContent({ ...saved, eventFeatured: false });
+    const read = await readAuthoredManagedContentItem("resources", entry.id);
+    expect(read?.eventFeatured).toBe(false);
+    expect(read?.eventEndsAt).toBe(entry.eventEndsAt);
+  });
+
   it("dateIso를 YYYY-MM-DD 형식으로 정규화해서 저장한다", async () => {
     const existing = makeEntry({ dateIso: "2026-1-15", storageId: "cnt_000001" });
     const entryDir = await writeExistingContent(existing);

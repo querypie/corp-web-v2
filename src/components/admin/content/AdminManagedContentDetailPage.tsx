@@ -1,5 +1,8 @@
 "use client";
 
+import { eventPromotionCopy } from "@/copy/eventPromotion";
+import { eventEndFromJstInput, eventEndToJstInput, validateEventPromotion } from "@/features/content/eventPromotion";
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -239,6 +242,8 @@ function serializeDirtyCheckTarget(form: ManagedContentEntry) {
     bodyRichText: form.bodyRichText,
     contentType: form.contentType,
     dateIso: form.dateIso,
+    eventEndsAt: form.eventEndsAt,
+    eventFeatured: form.eventFeatured,
     downloadCoverImageSrc: form.downloadCoverImageSrc,
     downloadPdfFileName: form.downloadPdfFileName,
     downloadPdfFileNameByLocale: form.downloadPdfFileNameByLocale,
@@ -1750,6 +1755,7 @@ export default function AdminManagedContentDetailPage({
   function validateForm(targetForm: ManagedContentEntry = form) {
     /* 저장/게시 전 필수 입력값만 간단히 검증한다 */
     const missing: string[] = [];
+    if (validateEventPromotion(targetForm)) missing.push(eventPromotionCopy[activeLocale].endsLabel);
     if (!hasAnyLocalizedTitle(targetForm.title)) missing.push("제목 (KO/JA/EN 중 1개)");
     for (const locale of targetForm.visibleLocales) {
       if (!targetForm.title[locale]?.trim()) {
@@ -2315,6 +2321,21 @@ export default function AdminManagedContentDetailPage({
                 <input className="sr-only" onChange={(event) => updateForm("dateIso", event.target.value)} ref={dateInputRef} type="date" value={form.dateIso} />
               </div>
             </InlineField>
+            {categorySlug === "events" ? (
+              <InlineField label={eventPromotionCopy[activeLocale].label}>
+                <div className="flex flex-col gap-3">
+                  <label className="flex items-center gap-2 type-body-md" htmlFor="event-featured">
+                    <input id="event-featured" type="checkbox" checked={form.eventFeatured ?? false} onChange={(event) => updateForm("eventFeatured", event.target.checked)} />
+                    {eventPromotionCopy[activeLocale].enabledLabel}
+                  </label>
+                  <label className="flex flex-col gap-2 type-body-md" htmlFor="event-ends-at">
+                    {eventPromotionCopy[activeLocale].endsLabel}
+                    <input id="event-ends-at" type="datetime-local" className="rounded-button border border-border bg-bg-content px-3 py-2 text-fg" value={eventEndToJstInput(form.eventEndsAt)} onChange={(event) => updateForm("eventEndsAt", eventEndFromJstInput(event.target.value))} />
+                  </label>
+                  <p className="m-0 type-body-sm text-mute">{eventPromotionCopy[activeLocale].help}</p>
+                </div>
+              </InlineField>
+            ) : null}
             {supportsLeadGate && pdfButtonMode === "single" ? (
               <InlineField label="PDF">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center">

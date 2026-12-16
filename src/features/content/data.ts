@@ -33,6 +33,10 @@ export type ManagedContentEntry = {
   dateIso: string;
   /** Optional publication instant with an explicit timezone; dateIso remains the display date. */
   publishAt?: string;
+  /** Final session end, with an explicit timezone; promotions stop at this instant. */
+  eventEndsAt?: string;
+  /** Opt in to the large event-list spotlight; absent/false means off. */
+  eventFeatured?: boolean;
   downloadCoverImageSrc: string;
   downloadPdfFileName: string;
   downloadPdfFileNameByLocale: LocalizedContent;

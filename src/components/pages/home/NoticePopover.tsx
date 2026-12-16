@@ -4,8 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type React from "react";
 import Button from "@/components/ui/Button";
 import type { Locale } from "@/constants/i18n";
+import usePromotionClock from "@/hooks/usePromotionClock";
+import { isEventPromotionActive } from "@/features/content/eventPromotion";
 
 export type NoticeItem = {
+  expiresAt?: string;
   category: string;
   href: string;
   imageSrc: string;
@@ -59,7 +62,9 @@ function setHiddenCookie() {
   document.cookie = `${NOTICE_COOKIE_NAME}=1; max-age=${NOTICE_COOKIE_MAX_AGE_SECONDS}; path=/; samesite=lax`;
 }
 
-export default function NoticePopover({ items, locale }: NoticePopoverProps) {
+export default function NoticePopover({ items: candidates, locale }: NoticePopoverProps) {
+  const now = usePromotionClock(candidates.map((item) => item.expiresAt));
+  const items = candidates.filter((item) => item.expiresAt === undefined || isEventPromotionActive(item.expiresAt, now));
   const [activeIndex, setActiveIndex] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
@@ -242,7 +247,7 @@ export default function NoticePopover({ items, locale }: NoticePopoverProps) {
               width: `${imageIndexes.length * 100}%`,
             }}
           >
-            {imageIndexes.map((imageIndex) => {
+            {imageIndexes.map((imageIndex, trackIndex) => {
               const imageItem = items[imageIndex];
 
               return (
@@ -251,7 +256,7 @@ export default function NoticePopover({ items, locale }: NoticePopoverProps) {
                   className="block h-full object-cover"
                   decoding="async"
                   draggable={false}
-                  key={`${imageItem.href}-${imageIndex}`}
+                  key={`${imageItem.href}-${imageIndex}-${trackIndex}`}
                   loading="lazy"
                   src={imageItem.imageSrc}
                   style={{ width: `${100 / imageIndexes.length}%` }}
