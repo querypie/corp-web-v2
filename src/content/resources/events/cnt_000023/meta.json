@@ -27,7 +27,7 @@
   "relatedIds": [],
   "section": "resources",
   "sortOrder": 15,
-  "status": "published",
+  "status": "hidden",
   "storageId": "cnt_000023",
   "summary": {
     "en": "Learn how to build an MCP server in just 10 minutes! We'll walk you through it with a live coding session in Korean. If you're curious about AI or MCP, don't miss out!",

@@ -4,6 +4,8 @@
   "categorySlug": "events",
   "contentType": "content",
   "dateIso": "2026-12-14",
+  "eventEndsAt": "2026-12-24T13:30:00+09:00",
+  "eventFeatured": false,
   "downloadCoverImageSrc": "",
   "downloadPdfFileName": "",
   "downloadPdfFileNameByLocale": { "en": "", "ko": "", "ja": "" },

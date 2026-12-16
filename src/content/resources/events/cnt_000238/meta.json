@@ -19,7 +19,7 @@
   "relatedIds": ["air-company-multi-agent-a2a-webinar", "air-company-ai-agent-use-cases-webinar-2"],
   "section": "resources",
   "sortOrder": 0,
-  "status": "published",
+  "status": "hidden",
   "storageId": "cnt_000238",
   "summary": { "en": "", "ko": "", "ja": "業務で使えるAIツール5選の特徴や違いを徹底比較。自社に合ったツールの選び方、便利な機能、導入の進め方とリスクを30分で解説します。" },
   "title": { "en": "", "ko": "", "ja": "【2026年最新版】業務で使えるAIツール5選 徹底比較ウェビナー｜11/19(木)開催" },

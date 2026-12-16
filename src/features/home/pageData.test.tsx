@@ -1,11 +1,21 @@
 import { describe, expect, it, vi } from "vitest";
 import { getHomePageProps } from "./pageData";
+import { readContentState } from "@/features/content/contentState.server";
+import { createEmptyManagedContentDraft, createLocalizedContent } from "@/features/content/data";
 
 vi.mock("@/features/content/contentState.server", () => ({
   readContentState: vi.fn(async () => []),
 }));
 
 describe("getHomePageProps", () => {
+  it("omits expired and unscheduled events before selecting the three notices", async () => {
+    const createEvent = (id: string, eventEndsAt?: string) => ({ ...createEmptyManagedContentDraft("resources", "events"), id, status: "published" as const, title: createLocalizedContent(id), visibleLocales: ["ja" as const], dateIso: "2026-12-14", eventEndsAt });
+    const upcoming = createEvent("upcoming", "2099-01-20T13:45:00+09:00");
+    vi.mocked(readContentState).mockResolvedValueOnce([createEvent("expired", "2020-01-01T00:00:00Z"), createEvent("unknown"), upcoming]);
+    const props = await getHomePageProps("ja");
+    expect(props.noticeItems.map(item => item.title)).toEqual(["upcoming"]);
+    expect(props.noticeItems[0].expiresAt).toBe(upcoming.eventEndsAt);
+  });
   it.each(["en", "ko"] as const)("%s 홈은 ACP 히어로와 교차 배치된 앱 3개를 제공한다", async (locale) => {
     const props = await getHomePageProps(locale);
 

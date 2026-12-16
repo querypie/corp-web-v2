@@ -28,6 +28,9 @@ type AuthoredContentMeta = {
   contentType: "content" | "outlink";
   dateIso: string;
   publishAt?: string;
+  eventEndsAt?: string;
+  eventArchive?: boolean;
+  eventFeatured?: boolean;
   downloadCoverImageSrc?: string;
   downloadPdfFileName?: string;
   downloadPdfFileNameByLocale?: Partial<Record<Locale, string>>;
@@ -67,6 +70,9 @@ type SaveAuthoredContentInput = Pick<
   | "contentType"
   | "dateIso"
   | "publishAt"
+  | "eventEndsAt"
+  | "eventArchive"
+  | "eventFeatured"
   | "downloadCoverImageSrc"
   | "downloadPdfFileName"
   | "downloadPdfFileNameByLocale"
@@ -484,6 +490,9 @@ async function createManagedContentEntry(
     contentType: meta.contentType ?? "content",
     dateIso: normalizeDateIso(meta.dateIso),
     publishAt: meta.publishAt,
+    eventEndsAt: meta.eventEndsAt,
+    eventArchive: meta.eventArchive,
+    eventFeatured: meta.eventFeatured,
     downloadCoverImageSrc: meta.downloadCoverImageSrc ?? "",
     downloadPdfFileName: meta.downloadPdfFileName ?? "",
     downloadPdfFileNameByLocale: normalizeLocalizedRecord(meta.downloadPdfFileNameByLocale),
@@ -728,6 +737,9 @@ export async function saveAuthoredContent(
     contentType: input.contentType,
     dateIso: normalizedDateIso,
     publishAt: input.publishAt,
+    eventEndsAt: input.eventEndsAt,
+    eventArchive: input.eventArchive,
+    eventFeatured: input.eventFeatured,
     downloadCoverImageSrc: input.downloadCoverImageSrc,
     downloadPdfFileName: input.downloadPdfFileName,
     downloadPdfFileNameByLocale: input.downloadPdfFileNameByLocale,

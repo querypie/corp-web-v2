@@ -8,6 +8,7 @@ import {
   updateAuthoredContentMeta,
 } from "@/features/content/authored.server";
 import { readContentState } from "@/features/content/contentState.server";
+import { validateEventPromotion } from "@/features/content/eventPromotion";
 import { getPublicDetailHref, getPublicListHref, stripManagedContentBodies } from "@/features/content/data";
 import type {
   ManagedContentCategorySlug,
@@ -142,6 +143,8 @@ function isCategorySlugAllowedForSection(
 }
 
 function validateManagedContentItem(item: ManagedContentEntry) {
+  const eventError = validateEventPromotion(item);
+  if (eventError) return eventError;
   if (!isManagedContentSection(item.section)) {
     return "Invalid section";
   }
@@ -284,6 +287,7 @@ function revalidateAdminPaths(item: Pick<ManagedContentEntry, "section" | "categ
 
 function revalidatePublicPaths(item: Pick<ManagedContentEntry, "section" | "categorySlug" | "id">) {
   for (const locale of locales) {
+    revalidatePath(getLocalePath(locale));
     if (item.section === "resources") {
       const detailHref = getPublicDetailHref(item.section, locale, item.id, item.categorySlug);
       revalidatePath(getPublicListHref(item.section, locale));

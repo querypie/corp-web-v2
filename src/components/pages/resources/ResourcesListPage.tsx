@@ -7,13 +7,20 @@ import ContentPreviewImage from "@/components/content/ContentPreviewImage";
 import Cta from "@/components/sections/common/Cta";
 import ExternalLinkIcon from "@/components/ui/ExternalLinkIcon";
 
-type DocsListItem = {
+export type DocsListItem = {
   category: string;
   date?: string;
   description?: string;
   href: string;
   imageSrc: string;
   isExternal?: boolean;
+  title: string;
+};
+
+export type DocsListSection = {
+  description?: string;
+  id: string;
+  items: DocsListItem[];
   title: string;
 };
 
@@ -24,6 +31,7 @@ type DocsListPageProps = {
   items: DocsListItem[];
   locale: Locale;
   menu: PublicMenuItem[];
+  sections?: DocsListSection[];
   showCategory?: boolean;
   title: string;
 };
@@ -85,6 +93,32 @@ export function DocsListCard({
   );
 }
 
+function DocsListGrid({
+  emptyMessage,
+  imageClassName,
+  items,
+  showCategory,
+}: {
+  emptyMessage: string;
+  imageClassName?: string;
+  items: DocsListItem[];
+  showCategory: boolean;
+}) {
+  return (
+    <div className="grid min-w-0 w-full grid-cols-1 gap-x-[40px] gap-y-[60px] md:grid-cols-2 md:gap-y-16">
+      {items.length > 0 ? (
+        items.map((item, index) => (
+          <DocsListCard key={`${item.title}-${index}`} {...item} showCategory={showCategory} imageClassName={imageClassName} />
+        ))
+      ) : (
+        <div className="col-span-full flex min-h-[240px] items-center justify-center px-5 py-6 text-center">
+          <p className="m-0 type-body-md text-mute">{emptyMessage}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function DocsListPage({
   filters,
   cardImageClassName,
@@ -92,6 +126,7 @@ export default function DocsListPage({
   items,
   locale,
   menu,
+  sections,
   showCategory = true,
   title,
 }: DocsListPageProps) {
@@ -157,17 +192,38 @@ export default function DocsListPage({
 
             <div className="flex min-w-0 w-full flex-col gap-6 md:max-w-[840px]">
               {filters}
-              <div className="grid min-w-0 w-full grid-cols-1 gap-x-[40px] gap-y-[60px] md:grid-cols-2 md:gap-y-16">
-                {items.length > 0 ? (
-                  items.map((item, index) => (
-                    <DocsListCard key={`${item.title}-${index}`} {...item} showCategory={showCategory} imageClassName={cardImageClassName} />
-                  ))
-                ) : (
-                  <div className="col-span-full flex min-h-[240px] items-center justify-center px-5 py-6 text-center">
-                    <p className="m-0 type-body-md text-mute">{resolvedEmptyMessage}</p>
-                  </div>
-                )}
-              </div>
+              {sections ? (
+                <div className="flex w-full flex-col gap-10 md:gap-12">
+                  {sections.map((section, index) => (
+                    <section
+                      aria-labelledby={`docs-section-${section.id}`}
+                      className={cx(
+                        "flex w-full flex-col gap-6 md:gap-8",
+                        index > 0 && "border-t border-border pt-10 md:pt-12",
+                      )}
+                      key={section.id}
+                    >
+                      <div className="flex flex-col gap-2">
+                        <h2 className="m-0 type-h2 text-fg" id={`docs-section-${section.id}`}>{section.title}</h2>
+                        {section.description ? <p className="m-0 type-body-md text-mute">{section.description}</p> : null}
+                      </div>
+                      <DocsListGrid
+                        emptyMessage={resolvedEmptyMessage}
+                        imageClassName={cardImageClassName}
+                        items={section.items}
+                        showCategory={showCategory}
+                      />
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <DocsListGrid
+                  emptyMessage={resolvedEmptyMessage}
+                  imageClassName={cardImageClassName}
+                  items={items}
+                  showCategory={showCategory}
+                />
+              )}
             </div>
           </div>
         </div>

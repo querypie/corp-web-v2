@@ -15,6 +15,7 @@ import {
 } from "@/features/content/data";
 import { readContentState } from "@/features/content/contentState.server";
 import { homeHeroCopyByLocale } from "@/copy/home";
+import { canShowInHomeNotice } from "@/features/content/eventPromotion";
 
 type HomePageProps = ComponentProps<typeof HomePage>;
 
@@ -70,6 +71,7 @@ export async function getHomePageProps(locale: Locale): Promise<HomePageProps> {
       isPublishedContentVisible(item, locale),
     );
     const noticeItems = visiblePublishedItems
+      .filter((item) => canShowInHomeNotice(item, Date.now()))
       .map((item) => {
         const title = getLocalizedContent(item.title, locale);
         const isExternal = item.contentType === "outlink" && Boolean(item.externalUrl.trim());
@@ -85,6 +87,7 @@ export async function getHomePageProps(locale: Locale): Promise<HomePageProps> {
           isExternal,
           title,
           dateIso: item.dateIso,
+          expiresAt: item.categorySlug === "events" ? item.eventEndsAt : undefined,
         };
       })
       .filter((item): item is NonNullable<typeof item> => Boolean(item))
