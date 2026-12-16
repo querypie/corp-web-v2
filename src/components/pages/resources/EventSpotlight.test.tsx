@@ -31,7 +31,7 @@ describe("event spotlight", () => {
     render(<ResourcesListClientPage {...props} />);
     expect(screen.getByRole("region", { name: "注目イベント" })).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "開催予定のイベント" })).not.toBeInTheDocument();
-    const archives = screen.getByRole("region", { name: "イベントアーカイブ" });
+    const archives = screen.getByRole("region", { name: "アーカイブ動画" });
     expect(within(archives).getByText("過去に開催したイベントのアーカイブ動画をご視聴いただけます。")).toBeInTheDocument();
     expect(within(archives).getByRole("listitem")).toHaveTextContent(archive.title);
     act(() => vi.advanceTimersByTime(1001));
@@ -59,16 +59,16 @@ describe("event spotlight", () => {
     const upcoming = screen.getByRole("region", { name: "開催予定のイベント" });
     expect(within(upcoming).getByRole("listitem")).toHaveTextContent(event.title);
     expect(within(upcoming).queryByText(archive.title)).not.toBeInTheDocument();
-    const archives = screen.getByRole("region", { name: "イベントアーカイブ" });
+    const archives = screen.getByRole("region", { name: "アーカイブ動画" });
     expect(within(archives).getByText("過去に開催したイベントのアーカイブ動画をご視聴いただけます。")).toBeInTheDocument();
     expect(within(archives).getByRole("listitem")).toHaveTextContent(archive.title);
     rerender(<ResourcesListClientPage {...props} fallbackItems={[archive]} />);
     expect(screen.queryByRole("region", { name: "開催予定のイベント" })).not.toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "イベントアーカイブ" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "アーカイブ動画" })).toBeInTheDocument();
   });
   it("never promotes an event that is already in the archive", () => {
     render(<ResourcesListClientPage {...props} fallbackItems={[{ ...event, eventArchive: true }]} />);
     expect(screen.queryByRole("region", { name: "注目イベント" })).not.toBeInTheDocument();
-    expect(within(screen.getByRole("region", { name: "イベントアーカイブ" })).getByRole("listitem")).toHaveTextContent(event.title);
+    expect(within(screen.getByRole("region", { name: "アーカイブ動画" })).getByRole("listitem")).toHaveTextContent(event.title);
   });
 });
